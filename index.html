@@ -151,6 +151,16 @@
             margin-bottom: 1.5rem;
         }
 
+        /* Shake animation for wrong PIN */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
         /* Custom pastel scrollbar */
         ::-webkit-scrollbar {
             width: 9px;
@@ -172,34 +182,61 @@
     <!-- Ambient Floating Pastel Hearts Container -->
     <div id="ambientHearts" aria-hidden="true"></div>
 
-    <!-- ==================== SURPRISE REVEAL OVERLAY ==================== -->
-    <div id="revealOverlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-pink-100/90 backdrop-blur-xl p-6 text-center transition-opacity duration-700">
-        <div class="max-w-lg w-full bg-white/95 border-4 border-pink-300 rounded-[2rem] p-8 sm:p-10 shadow-2xl relative overflow-hidden">
-            <div class="absolute -top-6 -left-6 text-5xl opacity-40 animate-float">💖</div>
-            <div class="absolute -top-4 -right-4 text-5xl opacity-40 animate-float-delayed">📚</div>
-            <div class="absolute -bottom-6 -left-4 text-5xl opacity-40 animate-float-delayed">🎤</div>
-            <div class="absolute -bottom-6 -right-6 text-5xl opacity-40 animate-float">🕺</div>
+    <!-- ==================== REVEAL TO SATISH / SECRET CODE GATE MODAL ==================== -->
+    <div id="revealOverlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-pink-100/90 backdrop-blur-xl p-6 text-center transition-opacity duration-500">
+        <div id="codeModalBox" class="max-w-md w-full bg-white/95 border-4 border-pink-300 rounded-[2rem] p-7 sm:p-9 shadow-2xl relative overflow-hidden">
+            <div class="absolute -top-5 -left-5 text-4xl opacity-40 animate-float">💖</div>
+            <div class="absolute -bottom-5 -right-5 text-4xl opacity-40 animate-float-delayed">🔐</div>
 
-            <span class="inline-block px-4 py-1.5 rounded-full bg-pink-100 text-roseHeart font-display font-extrabold text-xs uppercase tracking-widest mb-4 border border-pink-200">
-                💕 Wrapped With Loads of Love 💕
+            <span class="inline-block px-4 py-1.5 rounded-full bg-pink-100 text-roseHeart font-display font-extrabold text-xs uppercase tracking-widest mb-3 border border-pink-200">
+                🔐 VIP Birthday Vault
             </span>
-            <h2 class="font-display text-3xl sm:text-4xl font-black text-plumDark mb-3">
-                Hey Satish Surabhi! Ready for Your Birthday Surprise? 🎂
+            <h2 class="font-display text-2xl sm:text-3xl font-black text-plumDark mb-2">
+                Reveal to Satish Surabhi 🎂
             </h2>
-            <p class="text-slate-600 text-sm sm:text-base mb-8 leading-relaxed">
-                Your family, friends, and loved ones came together to celebrate our favorite <strong class="text-roseHeart">inspiring teacher</strong>, <strong class="text-purple-600">dancing & singing star</strong>, and the <strong class="text-pink-600">handsome man with the sweetest dimple</strong>!
+            <p class="text-slate-600 text-xs sm:text-sm mb-5 leading-relaxed">
+                All secret wishes, sender names, comments, photos & videos are locked inside! Enter Satish's secret code to unlock the birthday surprise.
             </p>
 
-            <!-- Interactive Gift Box Button -->
-            <button id="unwrapBtn" onclick="unwrapSurprise()" class="group relative inline-flex flex-col items-center justify-center w-44 h-44 mx-auto rounded-3xl bg-gradient-to-br from-pink-400 via-roseHeart to-purple-400 p-1.5 shadow-[0_12px_35px_rgba(255,92,138,0.4)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
-                <div class="w-full h-full bg-white rounded-[1.35rem] flex flex-col items-center justify-center gap-2 group-hover:bg-pink-50 transition">
-                    <span class="text-6xl animate-wiggle">🎁</span>
-                    <span class="font-display font-black text-roseHeart text-sm tracking-wide uppercase">Tap to Unwrap! 💖</span>
+            <!-- Secret Code Input Form -->
+            <form onsubmit="verifySatishCode(event)" class="space-y-4">
+                <div>
+                    <label for="secretCodeInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Enter Secret Birthday Code
+                    </label>
+                    <input type="password" id="secretCodeInput" inputmode="numeric" maxlength="12" required
+                        placeholder="Enter secret code..."
+                        class="w-full text-center tracking-[0.35em] font-display font-black text-xl px-4 py-3.5 rounded-2xl bg-pink-50 border-2 border-pink-300 focus:border-roseHeart focus:bg-white focus:outline-none text-plumDark transition">
+                    <p id="codeErrorMsg" class="hidden text-xs font-bold text-roseHeart mt-2">
+                        ❌ Oops! Wrong secret code. Only Satish has the key!
+                    </p>
                 </div>
-            </button>
 
-            <button onclick="closeRevealMode()" class="mt-8 block mx-auto text-xs text-slate-500 hover:text-roseHeart underline cursor-pointer">
-                Back to Birthday Wall
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-roseHeart via-pink-500 to-purple-500 hover:brightness-105 active:scale-95 text-white font-display font-extrabold text-base shadow-lg shadow-pink-300/60 flex items-center justify-center gap-2 transition cursor-pointer">
+                    <span>🔓</span>
+                    <span>Unlock & Reveal All Wishes</span>
+                </button>
+            </form>
+
+            <!-- Organizer Helper Hint -->
+            <div class="mt-5 pt-4 border-t border-pink-100 text-[11px] text-slate-500 flex flex-col items-center gap-1.5">
+                <div class="flex items-center gap-2">
+                    <span>Default Code: <strong id="displayCodeHint" class="text-roseHeart font-mono bg-pink-50 px-2 py-0.5 rounded">SATISH2026</strong></span>
+                    <button type="button" onclick="copySecretCode()" class="text-purple-600 hover:underline font-bold cursor-pointer">
+                        📋 Copy Code for Satish
+                    </button>
+                </div>
+                <button type="button" onclick="toggleChangeCodeBox()" class="text-slate-400 hover:text-plumDark underline cursor-pointer">
+                    Customize secret code
+                </button>
+                <div id="changeCodeBox" class="hidden w-full mt-2 flex gap-2">
+                    <input type="text" id="newSecretCodeInput" placeholder="New code (e.g. 1432)" class="flex-1 px-3 py-1.5 rounded-xl border border-pink-200 text-xs font-bold text-center uppercase">
+                    <button type="button" onclick="saveNewSecretCode()" class="px-3 py-1.5 rounded-xl bg-plumDark text-white text-xs font-bold cursor-pointer">Save</button>
+                </div>
+            </div>
+
+            <button onclick="closeRevealMode()" class="mt-5 block mx-auto text-xs text-slate-400 hover:text-roseHeart underline cursor-pointer">
+                Cancel & Stay in Guest Mode
             </button>
         </div>
     </div>
@@ -213,7 +250,7 @@
     </div>
 
     <!-- ==================== TOP BAR ==================== -->
-    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-pink-200/80 shadow-sm">
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-pink-200/80 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
             <!-- Brand / Title -->
             <div class="flex items-center gap-2.5">
@@ -232,12 +269,13 @@
             <div class="flex items-center gap-2 sm:gap-3">
                 <button onclick="copyShareLink()" class="px-3.5 py-2 rounded-xl bg-pink-100/80 hover:bg-pink-200/80 active:scale-95 text-plumDark text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer border border-pink-200">
                     <span>🔗</span>
-                    <span>Share Link</span>
+                    <span class="hidden sm:inline">Share Link</span>
                 </button>
 
-                <button onclick="openRevealMode()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-pink-400 via-roseHeart to-purple-400 hover:brightness-105 active:scale-95 text-white text-xs sm:text-sm font-display font-extrabold flex items-center gap-1.5 shadow-md shadow-pink-300/50 transition cursor-pointer">
-                    <span>🎁</span>
-                    <span>Surprise Reveal</span>
+                <!-- Dynamic Unlock / Lock Button -->
+                <button id="revealNavBtn" onclick="handleRevealButtonClick()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-400 via-roseHeart to-purple-400 hover:brightness-105 active:scale-95 text-white text-xs sm:text-sm font-display font-extrabold flex items-center gap-1.5 shadow-md shadow-pink-300/50 transition cursor-pointer">
+                    <span id="revealNavIcon">🔐</span>
+                    <span id="revealNavText">Reveal to Satish</span>
                 </button>
             </div>
         </div>
@@ -250,8 +288,6 @@
         <div class="hidden sm:block absolute top-20 right-14 text-4xl opacity-75 animate-float-delayed select-none">📚</div>
         <div class="hidden md:block absolute bottom-12 left-20 text-4xl opacity-70 animate-float-delayed select-none">🕺</div>
         <div class="hidden md:block absolute bottom-10 right-24 text-4xl opacity-70 animate-float select-none">🎤</div>
-        <div class="hidden lg:block absolute top-36 left-1/4 text-2xl opacity-60 animate-float select-none">🩷</div>
-        <div class="hidden lg:block absolute top-32 right-1/4 text-2xl opacity-60 animate-float-delayed select-none">💜</div>
 
         <div class="max-w-4xl mx-auto text-center relative z-10">
             <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border-2 border-pink-200 text-roseHeart text-xs sm:text-sm font-extrabold mb-6 shadow-sm">
@@ -287,14 +323,14 @@
             </div>
 
             <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
-                Whether he's inspiring minds in the classroom, lighting up the stage with dance & song, or melting hearts with that signature dimple smile—Satish Surabhi deserves all the love in the world! Drop your wish below 💕
+                Drop a secret wish, photo, or video below! Everything you post stays <strong class="text-roseHeart">privately locked</strong> so only Satish Surabhi can open and read who posted what using his special code! 🔐💕
             </p>
 
             <!-- Primary CTA Buttons -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
                 <a href="#post-wish-section" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-roseHeart via-pink-500 to-purple-500 hover:brightness-105 active:scale-95 text-white font-display font-extrabold text-base shadow-lg shadow-pink-300/60 flex items-center justify-center gap-2 transition">
                     <span>💌</span>
-                    <span>Send Love, Photo or Video</span>
+                    <span>Send Secret Wish, Photo or Video</span>
                 </a>
 
                 <button onclick="triggerHeartShower()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-pink-50 active:scale-95 text-roseHeart border-2 border-pink-300 font-display font-extrabold text-base shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
@@ -390,18 +426,18 @@
         </div>
     </section>
 
-    <!-- ==================== ADD A WISH / PHOTO / VIDEO FORM ==================== -->
+    <!-- ==================== ADD A SECRET WISH / PHOTO / VIDEO FORM ==================== -->
     <section id="post-wish-section" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 scroll-mt-20 relative z-10">
         <div class="bg-white/95 backdrop-blur-md text-plumDark rounded-[2rem] p-6 sm:p-10 shadow-xl border-4 border-pastelPink">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-pink-100">
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-roseHeart">💖 Share Your Heart 💖</span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-roseHeart">🔒 Private Surprise Vault</span>
                     <h2 class="font-display text-2xl sm:text-3xl font-black text-plumDark">
-                        Write a Birthday Wish for Satish 💌
+                        Send a Secret Wish for Satish 💌
                     </h2>
                 </div>
-                <span class="text-xs bg-pastelButter text-amber-900 font-extrabold px-3.5 py-1.5 rounded-full self-start sm:self-center border border-amber-200">
-                    ✨ Add Text, Photo or Video
+                <span class="text-xs bg-pastelLavender text-purple-950 font-extrabold px-3.5 py-1.5 rounded-full self-start sm:self-center border border-purple-200">
+                    👁️‍🗨️ Hidden From Other Guests
                 </span>
             </div>
 
@@ -410,7 +446,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="senderName" class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
-                            Your Name *
+                            Your Name (Only Satish Will See This) *
                         </label>
                         <input type="text" id="senderName" required placeholder="e.g., Priya, Mom & Dad, Rahul"
                             class="w-full px-4 py-3 rounded-2xl bg-pink-50/60 border-2 border-pink-200/80 focus:border-roseHeart focus:bg-white focus:outline-none text-sm font-medium transition">
@@ -460,16 +496,16 @@
                 <!-- Message Textarea -->
                 <div>
                     <label for="wishMessage" class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
-                        Your Birthday Wish or Favorite Memory *
+                        Your Secret Birthday Message or Memory *
                     </label>
-                    <textarea id="wishMessage" rows="3" required placeholder="Send loads of love to Satish Surabhi! Mention his teaching, dance moves, singing, or that charming dimple..."
+                    <textarea id="wishMessage" rows="3" required placeholder="Your message & photos are locked safely until Satish enters his code..."
                         class="w-full px-4 py-3 rounded-2xl bg-pink-50/60 border-2 border-pink-200/80 focus:border-roseHeart focus:bg-white focus:outline-none text-sm font-medium transition"></textarea>
                 </div>
 
                 <!-- Media Upload -->
                 <div class="bg-gradient-to-r from-pastelPink/35 via-pastelLavender/35 to-pastelSky/35 rounded-2xl p-4 border-2 border-dashed border-pink-300">
                     <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-2">
-                        Attach a Photo or Video (Optional) 📷
+                        Attach a Secret Photo or Video (Only Satish Can View) 📷
                     </label>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -495,8 +531,8 @@
 
                 <!-- Submit Button -->
                 <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-roseHeart via-pink-500 to-purple-500 hover:brightness-105 active:scale-[0.99] text-white font-display font-extrabold text-base tracking-wide shadow-lg shadow-pink-300/60 transition-all duration-300 cursor-pointer flex items-center justify-center gap-2">
-                    <span>💖</span>
-                    <span>Post Wish With Loads of Love</span>
+                    <span>🔐</span>
+                    <span>Seal Wish Into Satish's Surprise Vault</span>
                     <span>💖</span>
                 </button>
             </form>
@@ -505,6 +541,24 @@
 
     <!-- ==================== MEMORY WALL / TRIBUTE FEED ==================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 relative z-10">
+        <!-- Privacy Status Banner -->
+        <div id="privacyStatusBanner" class="mb-6 p-4 rounded-2xl bg-white/90 border-2 border-pink-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <span class="text-2xl">🎁</span>
+                <div>
+                    <p class="font-display font-extrabold text-sm sm:text-base text-plumDark">
+                        Surprise Vault is Currently Sealed!
+                    </p>
+                    <p class="text-xs text-slate-600">
+                        Sender names, comments, and shared photos/videos are hidden from guests—<strong>anyone can tap the emojis below</strong> to send love! Only Satish can unlock the contents with his code.
+                    </p>
+                </div>
+            </div>
+            <button onclick="openRevealMode()" class="shrink-0 px-4 py-2 rounded-xl bg-roseHeart text-white text-xs font-extrabold hover:brightness-110 transition cursor-pointer shadow-xs">
+                🔓 Enter Satish's Code
+            </button>
+        </div>
+
         <!-- Header & Filter Tabs -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
@@ -512,24 +566,24 @@
                     <span>Wall of Love for Satish Surabhi</span>
                     <span id="postCountBadge" class="text-xs bg-roseHeart text-white font-extrabold px-3 py-1 rounded-full shadow-xs">4</span>
                 </h2>
-                <p class="text-slate-600 text-xs sm:text-sm mt-1 font-medium">
-                    Heartfelt wishes, classroom cheers, dance memories & endless love 💕
+                <p id="wallSubtext" class="text-slate-600 text-xs sm:text-sm mt-1 font-medium">
+                    Tap 👍 ❤️ 🔥 😍 🥳 on any gift box to cheer for Satish!
                 </p>
             </div>
 
-            <!-- Filter Pills -->
+            <!-- Filter Pills (Shown fully when unlocked, or All/Media when locked) -->
             <div class="flex flex-wrap gap-2" id="filterBar">
                 <button onclick="filterPosts('all', this)" class="filter-btn active px-4 py-2 rounded-xl text-xs font-extrabold bg-roseHeart text-white shadow-sm transition cursor-pointer">
-                    💖 All Wishes
+                    💖 All Surprises
                 </button>
-                <button onclick="filterPosts('family', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-plumDark border border-pink-200 hover:bg-pink-50 transition cursor-pointer">
+                <button id="filterFamilyBtn" onclick="filterPosts('family', this)" class="filter-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-white text-plumDark border border-pink-200 hover:bg-pink-50 transition cursor-pointer">
                     🏡 Family
                 </button>
-                <button onclick="filterPosts('friends', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-plumDark border border-pink-200 hover:bg-pink-50 transition cursor-pointer">
+                <button id="filterFriendsBtn" onclick="filterPosts('friends', this)" class="filter-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-white text-plumDark border border-pink-200 hover:bg-pink-50 transition cursor-pointer">
                     🌸 Friends & Students
                 </button>
                 <button onclick="filterPosts('media', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-plumDark border border-pink-200 hover:bg-pink-50 transition cursor-pointer">
-                    🎬 Photos & Videos
+                    🎬 With Photo/Video
                 </button>
             </div>
         </div>
@@ -552,6 +606,13 @@
 
     <!-- ==================== APPLICATION LOGIC ==================== -->
     <script>
+        // --- Secret Code & Unlock State ---
+        let satishSecretCode = localStorage.getItem('satish_birthday_code') || 'SATISH2026';
+        let isUnlockedForSatish = false;
+        let currentFilter = 'all';
+        let uploadedMediaDataUrl = null;
+        let uploadedMediaType = null;
+
         // --- Ambient Floating Pastel Hearts ---
         function initAmbientHearts() {
             const container = document.getElementById('ambientHearts');
@@ -568,11 +629,7 @@
             }
         }
 
-        // --- State & Starter Tributes ---
-        let currentFilter = 'all';
-        let uploadedMediaDataUrl = null;
-        let uploadedMediaType = null;
-
+        // --- Starter Wishes (Locked until Satish enters code, except emoji reactions!) ---
         let wishes = [
             {
                 id: 1,
@@ -584,8 +641,8 @@
                 mediaType: "svg-card",
                 svgVariant: "family",
                 cardTheme: "from-pink-50 to-rose-50/70 border-pink-200",
-                reactions: { heart: 24, dance: 11, clap: 14 },
-                timestamp: "With Loads of Love"
+                reactions: { like: 15, heart: 28, fire: 12, dance: 11, party: 14 },
+                timestamp: "Secret Tribute #1"
             },
             {
                 id: 2,
@@ -597,8 +654,8 @@
                 mediaType: "svg-card",
                 svgVariant: "music",
                 cardTheme: "from-purple-50 to-pink-50/70 border-purple-200",
-                reactions: { heart: 19, dance: 21, clap: 12 },
-                timestamp: "With Loads of Love"
+                reactions: { like: 12, heart: 21, fire: 19, dance: 24, party: 10 },
+                timestamp: "Secret Tribute #2"
             },
             {
                 id: 3,
@@ -610,8 +667,8 @@
                 mediaType: "svg-card",
                 svgVariant: "teacher",
                 cardTheme: "from-sky-50 to-indigo-50/70 border-sky-200",
-                reactions: { heart: 22, dance: 9, clap: 25 },
-                timestamp: "Classroom Cheers"
+                reactions: { like: 22, heart: 25, fire: 16, dance: 9, party: 18 },
+                timestamp: "Secret Tribute #3"
             },
             {
                 id: 4,
@@ -622,10 +679,151 @@
                 message: "Happy Birthday Satish! A brilliant teacher by day, a singing & dancing rockstar by night, and the most honest, helpful friend all year round! May your life always be filled with music, laughter, and loads of love!",
                 mediaType: "none",
                 cardTheme: "from-emerald-50 to-teal-50/70 border-emerald-200",
-                reactions: { heart: 18, dance: 15, clap: 13 },
-                timestamp: "Forever Friends"
+                reactions: { like: 14, heart: 19, fire: 17, dance: 15, party: 13 },
+                timestamp: "Secret Tribute #4"
             }
         ];
+
+        // --- Reveal / Secret Code Logic ---
+        function handleRevealButtonClick() {
+            if (isUnlockedForSatish) {
+                // Re-lock privacy mode
+                isUnlockedForSatish = false;
+                updateLockUI();
+                renderWall();
+                showToast("🔒", "Privacy mode enabled! Sender names, comments & photos are hidden again.");
+            } else {
+                openRevealMode();
+            }
+        }
+
+        function openRevealMode() {
+            document.getElementById('displayCodeHint').textContent = satishSecretCode;
+            document.getElementById('secretCodeInput').value = '';
+            document.getElementById('codeErrorMsg').classList.add('hidden');
+            const overlay = document.getElementById('revealOverlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            setTimeout(() => document.getElementById('secretCodeInput').focus(), 100);
+        }
+
+        function closeRevealMode() {
+            const overlay = document.getElementById('revealOverlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        function verifySatishCode(event) {
+            event.preventDefault();
+            const entered = document.getElementById('secretCodeInput').value.trim();
+            const modalBox = document.getElementById('codeModalBox');
+            const errMsg = document.getElementById('codeErrorMsg');
+
+            if (entered.toUpperCase() === satishSecretCode.toUpperCase()) {
+                isUnlockedForSatish = true;
+                closeRevealMode();
+                updateLockUI();
+                renderWall();
+                triggerHeartShower();
+                showToast("🎉", "Welcome Satish Surabhi! All secret wishes, photos & videos are now unlocked!");
+            } else {
+                errMsg.classList.remove('hidden');
+                modalBox.classList.remove('animate-shake');
+                void modalBox.offsetWidth; // trigger reflow
+                modalBox.classList.add('animate-shake');
+            }
+        }
+
+        function copySecretCode() {
+            const tempInput = document.createElement('input');
+            tempInput.value = satishSecretCode;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast("🔑", `Code "${satishSecretCode}" copied! Send this privately to Satish.`);
+        }
+
+        function toggleChangeCodeBox() {
+            document.getElementById('changeCodeBox').classList.toggle('hidden');
+        }
+
+        function saveNewSecretCode() {
+            const newCode = document.getElementById('newSecretCodeInput').value.trim().toUpperCase();
+            if (newCode.length >= 3) {
+                satishSecretCode = newCode;
+                localStorage.setItem('satish_birthday_code', satishSecretCode);
+                document.getElementById('displayCodeHint').textContent = satishSecretCode;
+                document.getElementById('newSecretCodeInput').value = '';
+                document.getElementById('changeCodeBox').classList.add('hidden');
+                showToast("✅", `Secret code updated to "${satishSecretCode}"!`);
+            }
+        }
+
+        function updateLockUI() {
+            const navBtn = document.getElementById('revealNavBtn');
+            const navIcon = document.getElementById('revealNavIcon');
+            const navText = document.getElementById('revealNavText');
+            const banner = document.getElementById('privacyStatusBanner');
+            const familyBtn = document.getElementById('filterFamilyBtn');
+            const friendsBtn = document.getElementById('filterFriendsBtn');
+            const subtext = document.getElementById('wallSubtext');
+
+            if (isUnlockedForSatish) {
+                navIcon.textContent = '🔒';
+                navText.textContent = 'Lock Wishes Again';
+                navBtn.classList.remove('from-pink-400', 'via-roseHeart', 'to-purple-400');
+                navBtn.classList.add('from-emerald-500', 'to-teal-500');
+
+                banner.innerHTML = `
+                    <div class="flex items-center gap-3 text-center sm:text-left">
+                        <span class="text-2xl">💖</span>
+                        <div>
+                            <p class="font-display font-extrabold text-sm sm:text-base text-emerald-800">
+                                Unlocked for Satish Surabhi! 🎉
+                            </p>
+                            <p class="text-xs text-emerald-700">
+                                All secret messages, sender names, photos, and videos are now revealed with loads of love!
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="handleRevealButtonClick()" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 transition cursor-pointer">
+                        🔒 Hide / Lock Again
+                    </button>
+                `;
+                familyBtn.classList.remove('hidden');
+                friendsBtn.classList.remove('hidden');
+                subtext.textContent = "Read every heartfelt message, photo & video sent just for you!";
+            } else {
+                navIcon.textContent = '🔐';
+                navText.textContent = 'Reveal to Satish';
+                navBtn.classList.remove('from-emerald-500', 'to-teal-500');
+                navBtn.classList.add('from-pink-400', 'via-roseHeart', 'to-purple-400');
+
+                banner.innerHTML = `
+                    <div class="flex items-center gap-3 text-center sm:text-left">
+                        <span class="text-2xl">🎁</span>
+                        <div>
+                            <p class="font-display font-extrabold text-sm sm:text-base text-plumDark">
+                                Surprise Vault is Currently Sealed!
+                            </p>
+                            <p class="text-xs text-slate-600">
+                                Sender names, comments, and shared photos/videos are hidden from guests—<strong>anyone can tap the emojis below</strong> to send love! Only Satish can unlock the contents with his code.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="openRevealMode()" class="shrink-0 px-4 py-2 rounded-xl bg-roseHeart text-white text-xs font-extrabold hover:brightness-110 transition cursor-pointer shadow-xs">
+                        🔓 Enter Satish's Code
+                    </button>
+                `;
+                familyBtn.classList.add('hidden');
+                friendsBtn.classList.add('hidden');
+                if (currentFilter === 'family' || currentFilter === 'friends') {
+                    currentFilter = 'all';
+                }
+                subtext.textContent = "Tap 👍 ❤️ 🔥 😍 🥳 on any gift box to cheer for Satish!";
+            }
+        }
 
         // --- Pastel Confetti & Heart Shower ---
         function triggerHeartShower() {
@@ -634,8 +832,7 @@
                 particleCount: 95,
                 spread: 80,
                 origin: { y: 0.6 },
-                colors: pastelColors,
-                shapes: ['circle', 'square']
+                colors: pastelColors
             });
 
             setTimeout(() => {
@@ -668,25 +865,6 @@
             } catch (e) {}
         }
 
-        // --- Surprise Reveal Mode ---
-        function openRevealMode() {
-            const overlay = document.getElementById('revealOverlay');
-            overlay.classList.remove('hidden');
-            overlay.classList.add('flex');
-        }
-
-        function closeRevealMode() {
-            const overlay = document.getElementById('revealOverlay');
-            overlay.classList.add('hidden');
-            overlay.classList.remove('flex');
-        }
-
-        function unwrapSurprise() {
-            closeRevealMode();
-            triggerHeartShower();
-            showToast("💖", "Happy Birthday Satish Surabhi! Sending you loads of love!");
-        }
-
         // --- Copy Share Link ---
         function copyShareLink() {
             const url = window.location.href;
@@ -696,7 +874,7 @@
             tempInput.select();
             document.execCommand('copy');
             document.body.removeChild(tempInput);
-            showToast("🔗", "Link copied! Share it with Satish Surabhi's loved ones!");
+            showToast("🔗", "Link copied! Share it so others can post secret wishes or react with emojis!");
         }
 
         // --- Toast Helper ---
@@ -823,20 +1001,25 @@
                 mediaType,
                 mediaSrc,
                 cardTheme: randomTheme,
-                reactions: { heart: 1, dance: 1, clap: 1 },
+                reactions: { like: 1, heart: 1, fire: 1, dance: 1, party: 1 },
                 timestamp: "Just now 💖"
             };
 
             wishes.unshift(newWish);
             renderWall();
             triggerHeartShower();
-            showToast("💌", `Your wish from ${name} is now live with loads of love!`);
+
+            if (isUnlockedForSatish) {
+                showToast("💌", `Your wish from ${name} is now live!`);
+            } else {
+                showToast("🔐", `Sealed safely! Your wish & media are hidden until Satish enters his code!`);
+            }
 
             document.getElementById('wishForm').reset();
             clearSelectedMedia();
         }
 
-        // --- React to a Wish Card ---
+        // --- Public Emoji Reactions (Available to Everyone, Locked or Unlocked!) ---
         function addReaction(id, type) {
             const post = wishes.find(w => w.id === id);
             if (post) {
@@ -845,8 +1028,9 @@
             }
         }
 
-        // --- Delete Post ---
+        // --- Delete Post (Only available when unlocked by Satish) ---
         function deletePost(id) {
+            if (!isUnlockedForSatish) return;
             wishes = wishes.filter(w => w.id !== id);
             renderWall();
             showToast("🌸", "Post removed from the wall.");
@@ -893,7 +1077,7 @@
                 </div>`;
             }
             return `
-            <div class="w-full h-36 rounded-2xl bg-gradient-to-r from-purple-100 via-pink-100 to-peach-100 flex items-center justify-center p-4 mb-4 border border-purple-200/80">
+            <div class="w-full h-36 rounded-2xl bg-gradient-to-r from-purple-100 via-pink-100 to-orange-100 flex items-center justify-center p-4 mb-4 border border-purple-200/80">
                 <svg viewBox="0 0 240 100" class="w-full h-full">
                     <circle cx="60" cy="50" r="30" fill="#E0C3FC" opacity="0.45"/>
                     <circle cx="180" cy="50" r="30" fill="#FFAFCC" opacity="0.35"/>
@@ -905,6 +1089,34 @@
             </div>`;
         }
 
+        // --- Render Public Emoji Reaction Bar (Shared in both Locked & Unlocked States) ---
+        function renderReactionBar(post) {
+            return `
+                <div class="pt-3 border-t border-pink-200/60 flex flex-wrap items-center gap-1.5">
+                    <button onclick="addReaction(${post.id}, 'like')" title="Like" class="px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-sky-100 active:scale-90 text-sky-700 border border-sky-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer shadow-2xs">
+                        <span>👍</span>
+                        <span>${post.reactions.like}</span>
+                    </button>
+                    <button onclick="addReaction(${post.id}, 'heart')" title="Heart" class="px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-pink-100 active:scale-90 text-roseHeart border border-pink-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer shadow-2xs">
+                        <span>❤️</span>
+                        <span>${post.reactions.heart}</span>
+                    </button>
+                    <button onclick="addReaction(${post.id}, 'fire')" title="Fire" class="px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-orange-100 active:scale-90 text-orange-600 border border-orange-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer shadow-2xs">
+                        <span>🔥</span>
+                        <span>${post.reactions.fire}</span>
+                    </button>
+                    <button onclick="addReaction(${post.id}, 'dance')" title="Dance / Dimple Charm" class="px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-purple-100 active:scale-90 text-purple-800 border border-purple-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer shadow-2xs">
+                        <span>😍</span>
+                        <span>${post.reactions.dance}</span>
+                    </button>
+                    <button onclick="addReaction(${post.id}, 'party')" title="Celebrate" class="px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-amber-100 active:scale-90 text-amber-800 border border-amber-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer shadow-2xs">
+                        <span>🥳</span>
+                        <span>${post.reactions.party}</span>
+                    </button>
+                </div>
+            `;
+        }
+
         // --- Render Memory Wall ---
         function renderWall() {
             const wall = document.getElementById('memoryWall');
@@ -912,8 +1124,8 @@
 
             const filtered = wishes.filter(post => {
                 if (currentFilter === 'all') return true;
-                if (currentFilter === 'family') return post.category === 'family';
-                if (currentFilter === 'friends') return post.category === 'friends';
+                if (isUnlockedForSatish && currentFilter === 'family') return post.category === 'family';
+                if (isUnlockedForSatish && currentFilter === 'friends') return post.category === 'friends';
                 if (currentFilter === 'media') {
                     return ['image', 'video', 'youtube', 'external-link'].includes(post.mediaType);
                 }
@@ -927,13 +1139,57 @@
                     <div class="col-span-full text-center py-12 bg-white/80 rounded-3xl border-2 border-pink-200">
                         <p class="text-3xl mb-2">💖</p>
                         <p class="font-display font-extrabold text-plumDark text-lg">No wishes in this filter yet!</p>
-                        <p class="text-slate-500 text-sm mt-1">Be the first to share a photo, video, or loving wish above.</p>
+                        <p class="text-slate-500 text-sm mt-1">Post a secret wish, photo, or video above.</p>
                     </div>
                 `;
                 return;
             }
 
-            wall.innerHTML = filtered.map(post => {
+            wall.innerHTML = filtered.map((post, index) => {
+                const themeClasses = post.cardTheme || "from-pink-50 to-purple-50/70 border-pink-200";
+                const hasAttachment = ['image', 'video', 'youtube', 'external-link'].includes(post.mediaType);
+
+                // ==================== LOCKED VIEW (FOR ALL GUESTS) ====================
+                // Hides sender name, relationship, comment text, and attached photos/videos!
+                // Allows anyone to click 👍 ❤️ 🔥 😍 🥳 reactions!
+                if (!isUnlockedForSatish) {
+                    return `
+                    <article class="masonry-item bg-gradient-to-br ${themeClasses} text-plumDark rounded-3xl p-6 shadow-md border-2 transition-all duration-300 relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-white border-2 border-pink-200 flex items-center justify-center text-lg shadow-2xs">
+                                    🎁
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-extrabold text-sm text-plumDark">
+                                        Secret Birthday Surprise #${filtered.length - index}
+                                    </h3>
+                                    <span class="text-[11px] font-bold text-roseHeart">
+                                        🔒 Hidden Until Satish Enters Code
+                                    </span>
+                                </div>
+                            </div>
+                            ${hasAttachment ? `<span class="px-2.5 py-1 rounded-full bg-white/90 border border-pink-200 text-[10px] font-extrabold text-purple-700">📷 Media Inside</span>` : ''}
+                        </div>
+
+                        <!-- Sealed Gift Envelope Preview -->
+                        <div onclick="openRevealMode()" class="mb-5 rounded-2xl bg-white/75 hover:bg-white/95 border-2 border-dashed border-pink-300 p-5 text-center cursor-pointer transition group">
+                            <div class="text-3xl mb-1.5 group-hover:scale-110 transition-transform">💌</div>
+                            <p class="font-display font-extrabold text-xs text-plumDark">
+                                Private Message & Memories Sealed
+                            </p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">
+                                Only Satish Surabhi can view who posted & read this!
+                            </p>
+                        </div>
+
+                        <!-- Public Emoji Reactions Anyone Can Give -->
+                        ${renderReactionBar(post)}
+                    </article>
+                    `;
+                }
+
+                // ==================== UNLOCKED VIEW (ONLY FOR SATISH WITH CODE) ====================
                 let mediaBlock = '';
                 if (post.mediaType === 'image') {
                     mediaBlock = `
@@ -963,10 +1219,8 @@
                     mediaBlock = getDecorativeIllustration(post.svgVariant);
                 }
 
-                const themeClasses = post.cardTheme || "from-pink-50 to-purple-50/70 border-pink-200";
-
                 return `
-                <article class="masonry-item bg-gradient-to-br ${themeClasses} text-plumDark rounded-3xl p-6 shadow-md border-2 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 relative group">
+                <article class="masonry-item bg-gradient-to-br ${themeClasses} text-plumDark rounded-3xl p-6 shadow-md border-2 hover:shadow-xl transition-all duration-300 relative group">
                     <!-- Top Author Row -->
                     <div class="flex items-start justify-between gap-2 mb-3">
                         <div class="flex items-center gap-3">
@@ -983,7 +1237,7 @@
                             </div>
                         </div>
 
-                        <button onclick="deletePost(${post.id})" title="Remove post" class="opacity-40 hover:opacity-100 text-slate-400 hover:text-roseHeart text-xs p-1 transition cursor-pointer">
+                        <button onclick="deletePost(${post.id})" title="Remove post" class="opacity-50 hover:opacity-100 text-slate-400 hover:text-roseHeart text-xs p-1 transition cursor-pointer">
                             ✕
                         </button>
                     </div>
@@ -1004,20 +1258,7 @@
                     </p>
 
                     <!-- Reaction Footer -->
-                    <div class="pt-3 border-t border-pink-200/60 flex items-center gap-2">
-                        <button onclick="addReaction(${post.id}, 'heart')" class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-pink-100 active:scale-95 text-roseHeart border border-pink-200 text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer">
-                            <span>💖</span>
-                            <span>${post.reactions.heart}</span>
-                        </button>
-                        <button onclick="addReaction(${post.id}, 'dance')" class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-purple-100 active:scale-95 text-purple-800 border border-purple-200 text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer">
-                            <span>🕺</span>
-                            <span>${post.reactions.dance}</span>
-                        </button>
-                        <button onclick="addReaction(${post.id}, 'clap')" class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-sky-100 active:scale-95 text-sky-800 border border-sky-200 text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer">
-                            <span>👏</span>
-                            <span>${post.reactions.clap}</span>
-                        </button>
-                    </div>
+                    ${renderReactionBar(post)}
                 </article>
                 `;
             }).join('');
@@ -1033,6 +1274,7 @@
         // Initialize Wall & Hearts on Load
         window.addEventListener('DOMContentLoaded', () => {
             initAmbientHearts();
+            updateLockUI();
             renderWall();
         });
     </script>
