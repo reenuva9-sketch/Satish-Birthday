@@ -182,61 +182,44 @@
     <!-- Ambient Floating Pastel Hearts Container -->
     <div id="ambientHearts" aria-hidden="true"></div>
 
-    <!-- ==================== REVEAL TO SATISH / SECRET CODE GATE MODAL ==================== -->
+    <!-- ==================== SURPRISE REVEAL CODE GATE MODAL (CODE: 25121985) ==================== -->
     <div id="revealOverlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-pink-100/90 backdrop-blur-xl p-6 text-center transition-opacity duration-500">
         <div id="codeModalBox" class="max-w-md w-full bg-white/95 border-4 border-pink-300 rounded-[2rem] p-7 sm:p-9 shadow-2xl relative overflow-hidden">
             <div class="absolute -top-5 -left-5 text-4xl opacity-40 animate-float">💖</div>
             <div class="absolute -bottom-5 -right-5 text-4xl opacity-40 animate-float-delayed">🔐</div>
 
             <span class="inline-block px-4 py-1.5 rounded-full bg-pink-100 text-roseHeart font-display font-extrabold text-xs uppercase tracking-widest mb-3 border border-pink-200">
-                🔐 VIP Birthday Vault
+                🔐 Satish's Private Surprise Vault
             </span>
             <h2 class="font-display text-2xl sm:text-3xl font-black text-plumDark mb-2">
-                Reveal to Satish Surabhi 🎂
+                Surprise Reveal 🎂💖
             </h2>
             <p class="text-slate-600 text-xs sm:text-sm mb-5 leading-relaxed">
-                All secret wishes, sender names, comments, photos & videos are locked inside! Enter Satish's secret code to unlock the birthday surprise.
+                This surprise only opens when Satish enters his secret code! Only Satish can view all comments, sender names, photos, and videos shared by everyone.
             </p>
 
             <!-- Secret Code Input Form -->
             <form onsubmit="verifySatishCode(event)" class="space-y-4">
                 <div>
                     <label for="secretCodeInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
-                        Enter Secret Birthday Code
+                        Enter Satish's Secret Code
                     </label>
                     <input type="password" id="secretCodeInput" inputmode="numeric" maxlength="12" required
-                        placeholder="Enter secret code..."
+                        placeholder="••••••••"
                         class="w-full text-center tracking-[0.35em] font-display font-black text-xl px-4 py-3.5 rounded-2xl bg-pink-50 border-2 border-pink-300 focus:border-roseHeart focus:bg-white focus:outline-none text-plumDark transition">
                     <p id="codeErrorMsg" class="hidden text-xs font-bold text-roseHeart mt-2">
-                        ❌ Oops! Wrong secret code. Only Satish has the key!
+                        ❌ Incorrect code! Only Satish Surabhi can unlock the surprise wishes, photos & videos.
                     </p>
                 </div>
 
                 <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-roseHeart via-pink-500 to-purple-500 hover:brightness-105 active:scale-95 text-white font-display font-extrabold text-base shadow-lg shadow-pink-300/60 flex items-center justify-center gap-2 transition cursor-pointer">
                     <span>🔓</span>
-                    <span>Unlock & Reveal All Wishes</span>
+                    <span>Open Satish's Surprise</span>
                 </button>
             </form>
 
-            <!-- Organizer Helper Hint -->
-            <div class="mt-5 pt-4 border-t border-pink-100 text-[11px] text-slate-500 flex flex-col items-center gap-1.5">
-                <div class="flex items-center gap-2">
-                    <span>Default Code: <strong id="displayCodeHint" class="text-roseHeart font-mono bg-pink-50 px-2 py-0.5 rounded">SATISH2026</strong></span>
-                    <button type="button" onclick="copySecretCode()" class="text-purple-600 hover:underline font-bold cursor-pointer">
-                        📋 Copy Code for Satish
-                    </button>
-                </div>
-                <button type="button" onclick="toggleChangeCodeBox()" class="text-slate-400 hover:text-plumDark underline cursor-pointer">
-                    Customize secret code
-                </button>
-                <div id="changeCodeBox" class="hidden w-full mt-2 flex gap-2">
-                    <input type="text" id="newSecretCodeInput" placeholder="New code (e.g. 1432)" class="flex-1 px-3 py-1.5 rounded-xl border border-pink-200 text-xs font-bold text-center uppercase">
-                    <button type="button" onclick="saveNewSecretCode()" class="px-3 py-1.5 rounded-xl bg-plumDark text-white text-xs font-bold cursor-pointer">Save</button>
-                </div>
-            </div>
-
-            <button onclick="closeRevealMode()" class="mt-5 block mx-auto text-xs text-slate-400 hover:text-roseHeart underline cursor-pointer">
-                Cancel & Stay in Guest Mode
+            <button onclick="closeRevealMode()" class="mt-6 block mx-auto text-xs text-slate-400 hover:text-roseHeart underline cursor-pointer">
+                Close & Stay Locked
             </button>
         </div>
     </div>
@@ -272,10 +255,10 @@
                     <span class="hidden sm:inline">Share Link</span>
                 </button>
 
-                <!-- Dynamic Unlock / Lock Button -->
+                <!-- Dynamic Surprise Reveal / Lock Button -->
                 <button id="revealNavBtn" onclick="handleRevealButtonClick()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-400 via-roseHeart to-purple-400 hover:brightness-105 active:scale-95 text-white text-xs sm:text-sm font-display font-extrabold flex items-center gap-1.5 shadow-md shadow-pink-300/50 transition cursor-pointer">
-                    <span id="revealNavIcon">🔐</span>
-                    <span id="revealNavText">Reveal to Satish</span>
+                    <span id="revealNavIcon">🎁</span>
+                    <span id="revealNavText">Surprise Reveal</span>
                 </button>
             </div>
         </div>
@@ -323,14 +306,14 @@
             </div>
 
             <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
-                Drop a secret wish, photo, or video below! Everything you post stays <strong class="text-roseHeart">privately locked</strong> so only Satish Surabhi can open and read who posted what using his special code! 🔐💕
+                Drop your birthday comment, photo, or video below! Everything stays <strong class="text-roseHeart">strictly hidden</strong> from others—only Satish can open and view all comments, photos, and videos using his secret code! 🔐💕
             </p>
 
             <!-- Primary CTA Buttons -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
                 <a href="#post-wish-section" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-roseHeart via-pink-500 to-purple-500 hover:brightness-105 active:scale-95 text-white font-display font-extrabold text-base shadow-lg shadow-pink-300/60 flex items-center justify-center gap-2 transition">
                     <span>💌</span>
-                    <span>Send Secret Wish, Photo or Video</span>
+                    <span>Post Comment, Photo or Video</span>
                 </a>
 
                 <button onclick="triggerHeartShower()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-pink-50 active:scale-95 text-roseHeart border-2 border-pink-300 font-display font-extrabold text-base shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
@@ -426,18 +409,18 @@
         </div>
     </section>
 
-    <!-- ==================== ADD A SECRET WISH / PHOTO / VIDEO FORM ==================== -->
+    <!-- ==================== ADD A SECRET COMMENT / PHOTO / VIDEO FORM ==================== -->
     <section id="post-wish-section" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 scroll-mt-20 relative z-10">
         <div class="bg-white/95 backdrop-blur-md text-plumDark rounded-[2rem] p-6 sm:p-10 shadow-xl border-4 border-pastelPink">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-pink-100">
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-roseHeart">🔒 Private Surprise Vault</span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-roseHeart">🔒 Private For Satish Only</span>
                     <h2 class="font-display text-2xl sm:text-3xl font-black text-plumDark">
-                        Send a Secret Wish for Satish 💌
+                        Post Comment, Photo or Video 💌
                     </h2>
                 </div>
                 <span class="text-xs bg-pastelLavender text-purple-950 font-extrabold px-3.5 py-1.5 rounded-full self-start sm:self-center border border-purple-200">
-                    👁️‍🗨️ Hidden From Other Guests
+                    👁️‍🗨️ Only Satish Can View
                 </span>
             </div>
 
@@ -446,7 +429,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="senderName" class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
-                            Your Name (Only Satish Will See This) *
+                            Your Name (Visible Only to Satish) *
                         </label>
                         <input type="text" id="senderName" required placeholder="e.g., Priya, Mom & Dad, Rahul"
                             class="w-full px-4 py-3 rounded-2xl bg-pink-50/60 border-2 border-pink-200/80 focus:border-roseHeart focus:bg-white focus:outline-none text-sm font-medium transition">
@@ -493,19 +476,19 @@
                     <input type="hidden" id="selectedTrait" value="Dimple Handsome 😍">
                 </div>
 
-                <!-- Message Textarea -->
+                <!-- Comment / Wish Textarea -->
                 <div>
                     <label for="wishMessage" class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
-                        Your Secret Birthday Message or Memory *
+                        Your Birthday Comment or Memory *
                     </label>
-                    <textarea id="wishMessage" rows="3" required placeholder="Your message & photos are locked safely until Satish enters his code..."
+                    <textarea id="wishMessage" rows="3" required placeholder="Write your comment for Satish... Only Satish can read it after entering his code!"
                         class="w-full px-4 py-3 rounded-2xl bg-pink-50/60 border-2 border-pink-200/80 focus:border-roseHeart focus:bg-white focus:outline-none text-sm font-medium transition"></textarea>
                 </div>
 
                 <!-- Media Upload -->
                 <div class="bg-gradient-to-r from-pastelPink/35 via-pastelLavender/35 to-pastelSky/35 rounded-2xl p-4 border-2 border-dashed border-pink-300">
                     <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-2">
-                        Attach a Secret Photo or Video (Only Satish Can View) 📷
+                        Attach a Photo or Video (Hidden From Others — Only Satish Can View) 📷
                     </label>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -532,7 +515,7 @@
                 <!-- Submit Button -->
                 <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-roseHeart via-pink-500 to-purple-500 hover:brightness-105 active:scale-[0.99] text-white font-display font-extrabold text-base tracking-wide shadow-lg shadow-pink-300/60 transition-all duration-300 cursor-pointer flex items-center justify-center gap-2">
                     <span>🔐</span>
-                    <span>Seal Wish Into Satish's Surprise Vault</span>
+                    <span>Post Privately For Satish</span>
                     <span>💖</span>
                 </button>
             </form>
@@ -544,18 +527,18 @@
         <!-- Privacy Status Banner -->
         <div id="privacyStatusBanner" class="mb-6 p-4 rounded-2xl bg-white/90 border-2 border-pink-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="flex items-center gap-3 text-center sm:text-left">
-                <span class="text-2xl">🎁</span>
+                <span class="text-2xl">🔐</span>
                 <div>
                     <p class="font-display font-extrabold text-sm sm:text-base text-plumDark">
-                        Surprise Vault is Currently Sealed!
+                        Comments, Photos & Videos Are Hidden From Others!
                     </p>
                     <p class="text-xs text-slate-600">
-                        Sender names, comments, and shared photos/videos are hidden from guests—<strong>anyone can tap the emojis below</strong> to send love! Only Satish can unlock the contents with his code.
+                        Only Satish can view who posted and read all comments, photos, and videos by clicking <strong>Surprise Reveal</strong> and entering his code. Anyone can tap emojis below!
                     </p>
                 </div>
             </div>
             <button onclick="openRevealMode()" class="shrink-0 px-4 py-2 rounded-xl bg-roseHeart text-white text-xs font-extrabold hover:brightness-110 transition cursor-pointer shadow-xs">
-                🔓 Enter Satish's Code
+                🔓 Enter Code
             </button>
         </div>
 
@@ -567,11 +550,11 @@
                     <span id="postCountBadge" class="text-xs bg-roseHeart text-white font-extrabold px-3 py-1 rounded-full shadow-xs">4</span>
                 </h2>
                 <p id="wallSubtext" class="text-slate-600 text-xs sm:text-sm mt-1 font-medium">
-                    Tap 👍 ❤️ 🔥 😍 🥳 on any gift box to cheer for Satish!
+                    Tap 👍 ❤️ 🔥 😍 🥳 on any card to send love!
                 </p>
             </div>
 
-            <!-- Filter Pills (Shown fully when unlocked, or All/Media when locked) -->
+            <!-- Filter Pills -->
             <div class="flex flex-wrap gap-2" id="filterBar">
                 <button onclick="filterPosts('all', this)" class="filter-btn active px-4 py-2 rounded-xl text-xs font-extrabold bg-roseHeart text-white shadow-sm transition cursor-pointer">
                     💖 All Surprises
@@ -582,8 +565,8 @@
                 <button id="filterFriendsBtn" onclick="filterPosts('friends', this)" class="filter-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-white text-plumDark border border-pink-200 hover:bg-pink-50 transition cursor-pointer">
                     🌸 Friends & Students
                 </button>
-                <button onclick="filterPosts('media', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-plumDark border border-pink-200 hover:bg-pink-50 transition cursor-pointer">
-                    🎬 With Photo/Video
+                <button id="filterMediaBtn" onclick="filterPosts('media', this)" class="filter-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-white text-plumDark border border-pink-200 hover:bg-pink-50 transition cursor-pointer">
+                    🎬 Photos & Videos
                 </button>
             </div>
         </div>
@@ -606,8 +589,8 @@
 
     <!-- ==================== APPLICATION LOGIC ==================== -->
     <script>
-        // --- Secret Code & Unlock State ---
-        let satishSecretCode = localStorage.getItem('satish_birthday_code') || 'SATISH2026';
+        // --- Secret Code Set to 25121985 ---
+        const SATISH_SECRET_CODE = '25121985';
         let isUnlockedForSatish = false;
         let currentFilter = 'all';
         let uploadedMediaDataUrl = null;
@@ -629,7 +612,7 @@
             }
         }
 
-        // --- Starter Wishes (Locked until Satish enters code, except emoji reactions!) ---
+        // --- Starter Wishes (Locked until Satish enters code 25121985) ---
         let wishes = [
             {
                 id: 1,
@@ -642,7 +625,7 @@
                 svgVariant: "family",
                 cardTheme: "from-pink-50 to-rose-50/70 border-pink-200",
                 reactions: { like: 15, heart: 28, fire: 12, dance: 11, party: 14 },
-                timestamp: "Secret Tribute #1"
+                timestamp: "Private Tribute #1"
             },
             {
                 id: 2,
@@ -655,7 +638,7 @@
                 svgVariant: "music",
                 cardTheme: "from-purple-50 to-pink-50/70 border-purple-200",
                 reactions: { like: 12, heart: 21, fire: 19, dance: 24, party: 10 },
-                timestamp: "Secret Tribute #2"
+                timestamp: "Private Tribute #2"
             },
             {
                 id: 3,
@@ -668,7 +651,7 @@
                 svgVariant: "teacher",
                 cardTheme: "from-sky-50 to-indigo-50/70 border-sky-200",
                 reactions: { like: 22, heart: 25, fire: 16, dance: 9, party: 18 },
-                timestamp: "Secret Tribute #3"
+                timestamp: "Private Tribute #3"
             },
             {
                 id: 4,
@@ -680,25 +663,23 @@
                 mediaType: "none",
                 cardTheme: "from-emerald-50 to-teal-50/70 border-emerald-200",
                 reactions: { like: 14, heart: 19, fire: 17, dance: 15, party: 13 },
-                timestamp: "Secret Tribute #4"
+                timestamp: "Private Tribute #4"
             }
         ];
 
         // --- Reveal / Secret Code Logic ---
         function handleRevealButtonClick() {
             if (isUnlockedForSatish) {
-                // Re-lock privacy mode
                 isUnlockedForSatish = false;
                 updateLockUI();
                 renderWall();
-                showToast("🔒", "Privacy mode enabled! Sender names, comments & photos are hidden again.");
+                showToast("🔒", "Locked again! Comments, sender names, photos & videos are hidden from others.");
             } else {
                 openRevealMode();
             }
         }
 
         function openRevealMode() {
-            document.getElementById('displayCodeHint').textContent = satishSecretCode;
             document.getElementById('secretCodeInput').value = '';
             document.getElementById('codeErrorMsg').classList.add('hidden');
             const overlay = document.getElementById('revealOverlay');
@@ -719,44 +700,18 @@
             const modalBox = document.getElementById('codeModalBox');
             const errMsg = document.getElementById('codeErrorMsg');
 
-            if (entered.toUpperCase() === satishSecretCode.toUpperCase()) {
+            if (entered === SATISH_SECRET_CODE) {
                 isUnlockedForSatish = true;
                 closeRevealMode();
                 updateLockUI();
                 renderWall();
                 triggerHeartShower();
-                showToast("🎉", "Welcome Satish Surabhi! All secret wishes, photos & videos are now unlocked!");
+                showToast("🎉", "Welcome Satish Surabhi! All comments, photos & videos are now revealed!");
             } else {
                 errMsg.classList.remove('hidden');
                 modalBox.classList.remove('animate-shake');
-                void modalBox.offsetWidth; // trigger reflow
+                void modalBox.offsetWidth;
                 modalBox.classList.add('animate-shake');
-            }
-        }
-
-        function copySecretCode() {
-            const tempInput = document.createElement('input');
-            tempInput.value = satishSecretCode;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast("🔑", `Code "${satishSecretCode}" copied! Send this privately to Satish.`);
-        }
-
-        function toggleChangeCodeBox() {
-            document.getElementById('changeCodeBox').classList.toggle('hidden');
-        }
-
-        function saveNewSecretCode() {
-            const newCode = document.getElementById('newSecretCodeInput').value.trim().toUpperCase();
-            if (newCode.length >= 3) {
-                satishSecretCode = newCode;
-                localStorage.setItem('satish_birthday_code', satishSecretCode);
-                document.getElementById('displayCodeHint').textContent = satishSecretCode;
-                document.getElementById('newSecretCodeInput').value = '';
-                document.getElementById('changeCodeBox').classList.add('hidden');
-                showToast("✅", `Secret code updated to "${satishSecretCode}"!`);
             }
         }
 
@@ -767,11 +722,12 @@
             const banner = document.getElementById('privacyStatusBanner');
             const familyBtn = document.getElementById('filterFamilyBtn');
             const friendsBtn = document.getElementById('filterFriendsBtn');
+            const mediaBtn = document.getElementById('filterMediaBtn');
             const subtext = document.getElementById('wallSubtext');
 
             if (isUnlockedForSatish) {
                 navIcon.textContent = '🔒';
-                navText.textContent = 'Lock Wishes Again';
+                navText.textContent = 'Lock Vault';
                 navBtn.classList.remove('from-pink-400', 'via-roseHeart', 'to-purple-400');
                 navBtn.classList.add('from-emerald-500', 'to-teal-500');
 
@@ -783,45 +739,45 @@
                                 Unlocked for Satish Surabhi! 🎉
                             </p>
                             <p class="text-xs text-emerald-700">
-                                All secret messages, sender names, photos, and videos are now revealed with loads of love!
+                                You are now viewing every comment, sender name, photo, and video shared with loads of love!
                             </p>
                         </div>
                     </div>
                     <button onclick="handleRevealButtonClick()" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 transition cursor-pointer">
-                        🔒 Hide / Lock Again
+                        🔒 Lock Again
                     </button>
                 `;
                 familyBtn.classList.remove('hidden');
                 friendsBtn.classList.remove('hidden');
-                subtext.textContent = "Read every heartfelt message, photo & video sent just for you!";
+                mediaBtn.classList.remove('hidden');
+                subtext.textContent = "Every comment, photo & video unlocked just for Satish!";
             } else {
-                navIcon.textContent = '🔐';
-                navText.textContent = 'Reveal to Satish';
+                navIcon.textContent = '🎁';
+                navText.textContent = 'Surprise Reveal';
                 navBtn.classList.remove('from-emerald-500', 'to-teal-500');
                 navBtn.classList.add('from-pink-400', 'via-roseHeart', 'to-purple-400');
 
                 banner.innerHTML = `
                     <div class="flex items-center gap-3 text-center sm:text-left">
-                        <span class="text-2xl">🎁</span>
+                        <span class="text-2xl">🔐</span>
                         <div>
                             <p class="font-display font-extrabold text-sm sm:text-base text-plumDark">
-                                Surprise Vault is Currently Sealed!
+                                Comments, Photos & Videos Are Hidden From Others!
                             </p>
                             <p class="text-xs text-slate-600">
-                                Sender names, comments, and shared photos/videos are hidden from guests—<strong>anyone can tap the emojis below</strong> to send love! Only Satish can unlock the contents with his code.
+                                Only Satish can view who posted and read all comments, photos, and videos by clicking <strong>Surprise Reveal</strong> and entering his code. Anyone can tap emojis below!
                             </p>
                         </div>
                     </div>
                     <button onclick="openRevealMode()" class="shrink-0 px-4 py-2 rounded-xl bg-roseHeart text-white text-xs font-extrabold hover:brightness-110 transition cursor-pointer shadow-xs">
-                        🔓 Enter Satish's Code
+                        🔓 Enter Code
                     </button>
                 `;
                 familyBtn.classList.add('hidden');
                 friendsBtn.classList.add('hidden');
-                if (currentFilter === 'family' || currentFilter === 'friends') {
-                    currentFilter = 'all';
-                }
-                subtext.textContent = "Tap 👍 ❤️ 🔥 😍 🥳 on any gift box to cheer for Satish!";
+                mediaBtn.classList.add('hidden');
+                currentFilter = 'all';
+                subtext.textContent = "Tap 👍 ❤️ 🔥 😍 🥳 on any card to send love!";
             }
         }
 
@@ -874,7 +830,7 @@
             tempInput.select();
             document.execCommand('copy');
             document.body.removeChild(tempInput);
-            showToast("🔗", "Link copied! Share it so others can post secret wishes or react with emojis!");
+            showToast("🔗", "Link copied! Share it so others can post wishes or react with emojis!");
         }
 
         // --- Toast Helper ---
@@ -1010,9 +966,9 @@
             triggerHeartShower();
 
             if (isUnlockedForSatish) {
-                showToast("💌", `Your wish from ${name} is now live!`);
+                showToast("💌", `Your comment from ${name} is now visible!`);
             } else {
-                showToast("🔐", `Sealed safely! Your wish & media are hidden until Satish enters his code!`);
+                showToast("🔐", `Posted privately! Only Satish can view your comment & media with his code.`);
             }
 
             document.getElementById('wishForm').reset();
@@ -1089,7 +1045,7 @@
             </div>`;
         }
 
-        // --- Render Public Emoji Reaction Bar (Shared in both Locked & Unlocked States) ---
+        // --- Render Public Emoji Reaction Bar ---
         function renderReactionBar(post) {
             return `
                 <div class="pt-3 border-t border-pink-200/60 flex flex-wrap items-center gap-1.5">
@@ -1105,7 +1061,7 @@
                         <span>🔥</span>
                         <span>${post.reactions.fire}</span>
                     </button>
-                    <button onclick="addReaction(${post.id}, 'dance')" title="Dance / Dimple Charm" class="px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-purple-100 active:scale-90 text-purple-800 border border-purple-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer shadow-2xs">
+                    <button onclick="addReaction(${post.id}, 'dance')" title="Dimple Charm" class="px-2.5 py-1.5 rounded-xl bg-white/95 hover:bg-purple-100 active:scale-90 text-purple-800 border border-purple-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer shadow-2xs">
                         <span>😍</span>
                         <span>${post.reactions.dance}</span>
                     </button>
@@ -1123,9 +1079,9 @@
             const badge = document.getElementById('postCountBadge');
 
             const filtered = wishes.filter(post => {
-                if (currentFilter === 'all') return true;
-                if (isUnlockedForSatish && currentFilter === 'family') return post.category === 'family';
-                if (isUnlockedForSatish && currentFilter === 'friends') return post.category === 'friends';
+                if (!isUnlockedForSatish || currentFilter === 'all') return true;
+                if (currentFilter === 'family') return post.category === 'family';
+                if (currentFilter === 'friends') return post.category === 'friends';
                 if (currentFilter === 'media') {
                     return ['image', 'video', 'youtube', 'external-link'].includes(post.mediaType);
                 }
@@ -1139,7 +1095,7 @@
                     <div class="col-span-full text-center py-12 bg-white/80 rounded-3xl border-2 border-pink-200">
                         <p class="text-3xl mb-2">💖</p>
                         <p class="font-display font-extrabold text-plumDark text-lg">No wishes in this filter yet!</p>
-                        <p class="text-slate-500 text-sm mt-1">Post a secret wish, photo, or video above.</p>
+                        <p class="text-slate-500 text-sm mt-1">Post a comment, photo, or video above.</p>
                     </div>
                 `;
                 return;
@@ -1147,49 +1103,42 @@
 
             wall.innerHTML = filtered.map((post, index) => {
                 const themeClasses = post.cardTheme || "from-pink-50 to-purple-50/70 border-pink-200";
-                const hasAttachment = ['image', 'video', 'youtube', 'external-link'].includes(post.mediaType);
 
-                // ==================== LOCKED VIEW (FOR ALL GUESTS) ====================
-                // Hides sender name, relationship, comment text, and attached photos/videos!
-                // Allows anyone to click 👍 ❤️ 🔥 😍 🥳 reactions!
+                // ==================== LOCKED VIEW (FOR EVERYONE EXCEPT SATISH) ====================
+                // Does NOT reveal sender name, comment text, or photo/video indicators to other visitors.
                 if (!isUnlockedForSatish) {
                     return `
                     <article class="masonry-item bg-gradient-to-br ${themeClasses} text-plumDark rounded-3xl p-6 shadow-md border-2 transition-all duration-300 relative">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-full bg-white border-2 border-pink-200 flex items-center justify-center text-lg shadow-2xs">
-                                    🎁
-                                </div>
-                                <div>
-                                    <h3 class="font-display font-extrabold text-sm text-plumDark">
-                                        Secret Birthday Surprise #${filtered.length - index}
-                                    </h3>
-                                    <span class="text-[11px] font-bold text-roseHeart">
-                                        🔒 Hidden Until Satish Enters Code
-                                    </span>
-                                </div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-white border-2 border-pink-200 flex items-center justify-center text-lg shadow-2xs">
+                                🔐
                             </div>
-                            ${hasAttachment ? `<span class="px-2.5 py-1 rounded-full bg-white/90 border border-pink-200 text-[10px] font-extrabold text-purple-700">📷 Media Inside</span>` : ''}
+                            <div>
+                                <h3 class="font-display font-extrabold text-sm text-plumDark">
+                                    Hidden Birthday Entry #${filtered.length - index}
+                                </h3>
+                                <span class="text-[11px] font-bold text-roseHeart">
+                                    Only Satish Can View With Code
+                                </span>
+                            </div>
                         </div>
 
-                        <!-- Sealed Gift Envelope Preview -->
                         <div onclick="openRevealMode()" class="mb-5 rounded-2xl bg-white/75 hover:bg-white/95 border-2 border-dashed border-pink-300 p-5 text-center cursor-pointer transition group">
-                            <div class="text-3xl mb-1.5 group-hover:scale-110 transition-transform">💌</div>
+                            <div class="text-3xl mb-1.5 group-hover:scale-110 transition-transform">🎁</div>
                             <p class="font-display font-extrabold text-xs text-plumDark">
-                                Private Message & Memories Sealed
+                                Comment & Media Locked
                             </p>
                             <p class="text-[11px] text-slate-500 mt-0.5">
-                                Only Satish Surabhi can view who posted & read this!
+                                Tap to enter Satish's secret code
                             </p>
                         </div>
 
-                        <!-- Public Emoji Reactions Anyone Can Give -->
                         ${renderReactionBar(post)}
                     </article>
                     `;
                 }
 
-                // ==================== UNLOCKED VIEW (ONLY FOR SATISH WITH CODE) ====================
+                // ==================== UNLOCKED VIEW (ONLY AFTER ENTERING 25121985) ====================
                 let mediaBlock = '';
                 if (post.mediaType === 'image') {
                     mediaBlock = `
