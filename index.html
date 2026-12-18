@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday, Satish Surabhi! 💖🎂</title>
+    <title>Happy Birthday, Prof. Satish Surabhi! 💖🎂</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <!-- Google Fonts: Outfit, Plus Jakarta Sans & Playfair Display for elegant equations -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- Tone.js for celebratory chime -->
+    <!-- Tone.js for Ilaiyaraaja-inspired melodic background music -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
     <script>
@@ -22,6 +22,7 @@
                     fontFamily: {
                         display: ['Outfit', 'sans-serif'],
                         sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serifMath: ['Playfair Display', 'serif'],
                     },
                     colors: {
                         pastelPink: '#FFD6E8',
@@ -35,25 +36,21 @@
                         plumDark: '#2B1E38',
                     },
                     animation: {
-                        'float': 'float 4s ease-in-out infinite',
-                        'float-delayed': 'float 4.8s ease-in-out 1.4s infinite',
-                        'heart-beat': 'heartBeat 1.5s ease-in-out infinite',
-                        'wiggle': 'wiggle 1.2s ease-in-out infinite',
+                        'float': 'float 4.5s ease-in-out infinite',
+                        'float-delayed': 'float 5.2s ease-in-out 1.5s infinite',
+                        'heart-beat': 'heartBeat 1.6s ease-in-out infinite',
+                        'spin-slow': 'spin 8s linear infinite',
                     },
                     keyframes: {
                         float: {
                             '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-                            '50%': { transform: 'translateY(-14px) rotate(8deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(4deg)' },
                         },
                         heartBeat: {
                             '0%, 100%': { transform: 'scale(1)' },
-                            '25%': { transform: 'scale(1.15)' },
+                            '25%': { transform: 'scale(1.14)' },
                             '50%': { transform: 'scale(1)' },
-                            '75%': { transform: 'scale(1.1)' },
-                        },
-                        wiggle: {
-                            '0%, 100%': { transform: 'rotate(-4deg)' },
-                            '50%': { transform: 'rotate(4deg)' },
+                            '75%': { transform: 'scale(1.08)' },
                         }
                     }
                 }
@@ -71,10 +68,10 @@
         /* Pastel Rainbow & Hearts Background */
         .bg-pastel-love {
             background:
-                radial-gradient(circle at 12% 12%, rgba(255, 182, 217, 0.55) 0%, transparent 42%),
-                radial-gradient(circle at 88% 18%, rgba(224, 195, 252, 0.55) 0%, transparent 45%),
-                radial-gradient(circle at 20% 65%, rgba(208, 232, 255, 0.55) 0%, transparent 48%),
-                radial-gradient(circle at 85% 80%, rgba(255, 229, 217, 0.65) 0%, transparent 45%),
+                radial-gradient(circle at 12% 12%, rgba(255, 182, 217, 0.5) 0%, transparent 42%),
+                radial-gradient(circle at 88% 18%, rgba(224, 195, 252, 0.5) 0%, transparent 45%),
+                radial-gradient(circle at 20% 65%, rgba(208, 232, 255, 0.5) 0%, transparent 48%),
+                radial-gradient(circle at 85% 80%, rgba(255, 229, 217, 0.6) 0%, transparent 45%),
                 #FFF8FB;
         }
 
@@ -104,7 +101,7 @@
             }
         }
 
-        /* Flip card styles for Satish Surabhi's Traits */
+        /* Flip card styles */
         .perspective {
             perspective: 1000px;
         }
@@ -161,6 +158,21 @@
             animation: shake 0.4s ease-in-out;
         }
 
+        /* Equalizer bars for Ilaiyaraaja music button */
+        .eq-bar {
+            width: 3px;
+            background-color: currentColor;
+            border-radius: 999px;
+            transition: height 0.2s ease;
+        }
+        .music-playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite alternate; }
+        .music-playing .eq-bar:nth-child(2) { animation: eqBounce 0.5s ease-in-out 0.2s infinite alternate; }
+        .music-playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s ease-in-out 0.1s infinite alternate; }
+        @keyframes eqBounce {
+            0% { height: 4px; }
+            100% { height: 14px; }
+        }
+
         /* Custom pastel scrollbar */
         ::-webkit-scrollbar {
             width: 9px;
@@ -177,49 +189,45 @@
         }
     </style>
 </head>
-<body class="bg-pastel-love font-sans antialiased selection:bg-pastelPink selection:text-plumDark relative">
+<body class="bg-pastel-love font-sans antialiased selection:bg-pastelPink selection:text-plumDark relative" onclick="autoStartMusicOnce()">
 
     <!-- Ambient Floating Pastel Hearts Container -->
     <div id="ambientHearts" aria-hidden="true"></div>
 
-    <!-- ==================== SURPRISE REVEAL CODE GATE MODAL (CODE: 25121985) ==================== -->
-    <div id="revealOverlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-pink-100/90 backdrop-blur-xl p-6 text-center transition-opacity duration-500">
+    <!-- ==================== SURPRISE REVEAL CODE MODAL ==================== -->
+    <div id="revealOverlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-pink-100/85 backdrop-blur-xl p-6 text-center transition-opacity duration-500">
         <div id="codeModalBox" class="max-w-md w-full bg-white/95 border-4 border-pink-300 rounded-[2rem] p-7 sm:p-9 shadow-2xl relative overflow-hidden">
-            <div class="absolute -top-5 -left-5 text-4xl opacity-40 animate-float">💖</div>
-            <div class="absolute -bottom-5 -right-5 text-4xl opacity-40 animate-float-delayed">🔐</div>
+            <div class="absolute -top-4 -left-4 text-3xl opacity-40 animate-float">💖</div>
+            <div class="absolute -bottom-4 -right-4 text-3xl opacity-40 animate-float-delayed">⚛️</div>
 
             <span class="inline-block px-4 py-1.5 rounded-full bg-pink-100 text-roseHeart font-display font-extrabold text-xs uppercase tracking-widest mb-3 border border-pink-200">
-                🔐 Satish's Private Surprise Vault
+                ✨ Birthday Surprise Vault
             </span>
             <h2 class="font-display text-2xl sm:text-3xl font-black text-plumDark mb-2">
-                Surprise Reveal 🎂💖
+                Happy Birthday, Satish! 🎂
             </h2>
             <p class="text-slate-600 text-xs sm:text-sm mb-5 leading-relaxed">
-                This surprise only opens when Satish enters his secret code! Only Satish can view all comments, sender names, photos, and videos shared by everyone.
+                Enter your special birthday passkey to unwrap all the heartfelt messages, photos, and videos waiting for you.
             </p>
 
-            <!-- Secret Code Input Form -->
             <form onsubmit="verifySatishCode(event)" class="space-y-4">
                 <div>
-                    <label for="secretCodeInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
-                        Enter Satish's Secret Code
-                    </label>
                     <input type="password" id="secretCodeInput" inputmode="numeric" maxlength="12" required
                         placeholder="••••••••"
                         class="w-full text-center tracking-[0.35em] font-display font-black text-xl px-4 py-3.5 rounded-2xl bg-pink-50 border-2 border-pink-300 focus:border-roseHeart focus:bg-white focus:outline-none text-plumDark transition">
                     <p id="codeErrorMsg" class="hidden text-xs font-bold text-roseHeart mt-2">
-                        ❌ Incorrect code! Only Satish Surabhi can unlock the surprise wishes, photos & videos.
+                        ❌ Incorrect passkey! Please try again.
                     </p>
                 </div>
 
                 <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-roseHeart via-pink-500 to-purple-500 hover:brightness-105 active:scale-95 text-white font-display font-extrabold text-base shadow-lg shadow-pink-300/60 flex items-center justify-center gap-2 transition cursor-pointer">
-                    <span>🔓</span>
-                    <span>Open Satish's Surprise</span>
+                    <span>🎁</span>
+                    <span>Unwrap Birthday Wishes</span>
                 </button>
             </form>
 
-            <button onclick="closeRevealMode()" class="mt-6 block mx-auto text-xs text-slate-400 hover:text-roseHeart underline cursor-pointer">
-                Close & Stay Locked
+            <button onclick="closeRevealMode()" class="mt-5 block mx-auto text-xs text-slate-400 hover:text-roseHeart underline cursor-pointer">
+                Cancel
             </button>
         </div>
     </div>
@@ -228,7 +236,7 @@
     <div id="toast" class="fixed bottom-5 right-5 z-50 max-w-md transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-white text-plumDark px-5 py-3.5 rounded-2xl shadow-xl border-2 border-pink-300 flex items-center gap-3 font-semibold text-sm">
             <span id="toastIcon" class="text-xl shrink-0">💖</span>
-            <span id="toastMsg">Link copied! Share it with Satish Surabhi's loved ones!</span>
+            <span id="toastMsg">Notification</span>
         </div>
     </div>
 
@@ -242,20 +250,31 @@
                 </span>
                 <div>
                     <span class="font-display font-black text-plumDark tracking-tight text-base sm:text-lg block leading-none">
-                        Satish Surabhi's Birthday 💖
+                        Prof. Satish Surabhi 🎂
                     </span>
-                    <span class="text-[11px] text-roseHeart font-bold">Teacher • Dancer • Singer • Dimple Charm</span>
+                    <span class="text-[11px] text-roseHeart font-bold">Professor of Physics • Dancer • Singer • Dimple Charm</span>
                 </div>
             </div>
 
             <!-- Action Controls -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                <button onclick="copyShareLink()" class="px-3.5 py-2 rounded-xl bg-pink-100/80 hover:bg-pink-200/80 active:scale-95 text-plumDark text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer border border-pink-200">
-                    <span>🔗</span>
-                    <span class="hidden sm:inline">Share Link</span>
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Ilaiyaraaja Melodic Music Toggle -->
+                <button id="musicToggleBtn" onclick="toggleIlaiyaraajaMusic(event)" class="px-3.5 py-2 rounded-xl bg-pastelLavender/70 hover:bg-pastelLavender active:scale-95 text-purple-950 text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer border border-purple-200 shadow-2xs" title="Play soulful Ilaiyaraaja-style melody">
+                    <span id="musicIcon">🎻</span>
+                    <span class="hidden md:inline" id="musicLabel">Ilaiyaraaja Melody</span>
+                    <span class="flex items-end gap-0.5 h-3.5" id="eqContainer">
+                        <span class="eq-bar h-1.5"></span>
+                        <span class="eq-bar h-3"></span>
+                        <span class="eq-bar h-2"></span>
+                    </span>
                 </button>
 
-                <!-- Dynamic Surprise Reveal / Lock Button -->
+                <button onclick="copyShareLink()" class="px-3.5 py-2 rounded-xl bg-pink-100/80 hover:bg-pink-200/80 active:scale-95 text-plumDark text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer border border-pink-200">
+                    <span>🔗</span>
+                    <span class="hidden sm:inline">Share</span>
+                </button>
+
+                <!-- Dynamic Surprise Reveal Button -->
                 <button id="revealNavBtn" onclick="handleRevealButtonClick()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-400 via-roseHeart to-purple-400 hover:brightness-105 active:scale-95 text-white text-xs sm:text-sm font-display font-extrabold flex items-center gap-1.5 shadow-md shadow-pink-300/50 transition cursor-pointer">
                     <span id="revealNavIcon">🎁</span>
                     <span id="revealNavText">Surprise Reveal</span>
@@ -266,16 +285,22 @@
 
     <!-- ==================== HERO SECTION ==================== -->
     <section class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden z-10">
-        <!-- Floating Pastel Icons -->
-        <div class="hidden sm:block absolute top-10 left-10 text-4xl opacity-75 animate-float select-none">💖</div>
-        <div class="hidden sm:block absolute top-20 right-14 text-4xl opacity-75 animate-float-delayed select-none">📚</div>
-        <div class="hidden md:block absolute bottom-12 left-20 text-4xl opacity-70 animate-float-delayed select-none">🕺</div>
-        <div class="hidden md:block absolute bottom-10 right-24 text-4xl opacity-70 animate-float select-none">🎤</div>
+        <!-- Floating Physics Equations & Hearts -->
+        <div class="hidden sm:flex items-center justify-center absolute top-8 left-8 px-4 py-2 rounded-2xl bg-white/80 backdrop-blur-xs border border-sky-200 shadow-sm text-sky-900 font-serifMath italic font-semibold text-lg animate-float select-none">
+            E = mc² ✨
+        </div>
+        <div class="hidden sm:flex items-center justify-center absolute top-14 right-10 px-4 py-2 rounded-2xl bg-white/80 backdrop-blur-xs border border-purple-200 shadow-sm text-purple-900 font-serifMath italic font-semibold text-base animate-float-delayed select-none">
+            iℏ ∂Ψ/∂t = ĤΨ ⚛️
+        </div>
+        <div class="hidden md:flex items-center justify-center absolute bottom-12 left-16 px-3.5 py-1.5 rounded-2xl bg-white/80 backdrop-blur-xs border border-pink-200 shadow-sm text-roseHeart font-serifMath italic font-semibold text-base animate-float-delayed select-none">
+            F = ma 💖
+        </div>
+        <div class="hidden md:block absolute bottom-10 right-20 text-4xl opacity-75 animate-float select-none">🎶</div>
 
         <div class="max-w-4xl mx-auto text-center relative z-10">
             <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border-2 border-pink-200 text-roseHeart text-xs sm:text-sm font-extrabold mb-6 shadow-sm">
                 <span>💕</span>
-                <span>Celebrating Our Favorite Teacher, Performer & Dimple Handsome!</span>
+                <span>Celebrating Our Favorite Physics Professor, Performer & Dimple Handsome!</span>
                 <span>💕</span>
             </div>
 
@@ -286,10 +311,25 @@
                 </span>
             </h1>
 
+            <!-- Elegant Physics Equation Ribbon -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 px-5 py-2.5 rounded-2xl bg-white/85 border border-pink-200/90 shadow-xs mb-6">
+                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-sky-900" title="Mass-Energy Equivalence">
+                    E = mc²
+                </span>
+                <span class="text-pink-300">•</span>
+                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-purple-900" title="Newton's Second Law">
+                    F = ma
+                </span>
+                <span class="text-pink-300">•</span>
+                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-rose-800" title="Schrödinger Wave Equation">
+                    iℏ ∂Ψ/∂t = ĤΨ
+                </span>
+            </div>
+
             <!-- Pastel Interest & Personality Badges -->
             <div class="flex flex-wrap items-center justify-center gap-2.5 max-w-2xl mx-auto mb-7">
                 <span class="px-3.5 py-1.5 rounded-full bg-pastelSky text-sky-900 font-bold text-xs sm:text-sm border border-sky-200 shadow-xs">
-                    📚 Inspiring Teacher
+                    ⚛️ Professor of Physics
                 </span>
                 <span class="px-3.5 py-1.5 rounded-full bg-pastelPeach text-orange-900 font-bold text-xs sm:text-sm border border-orange-200 shadow-xs">
                     🕺 Passionate Dancer
@@ -306,19 +346,19 @@
             </div>
 
             <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
-                Drop your birthday comment, photo, or video below! Everything stays <strong class="text-roseHeart">strictly hidden</strong> from others—only Satish can open and view all comments, photos, and videos using his secret code! 🔐💕
+                Where the laws of physics meet rhythm, melody, and a million-dollar dimple smile! Leave a birthday wish, photo, or video below to celebrate <strong class="text-roseHeart">Prof. Satish Surabhi</strong>. ✨💖
             </p>
 
             <!-- Primary CTA Buttons -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
                 <a href="#post-wish-section" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-roseHeart via-pink-500 to-purple-500 hover:brightness-105 active:scale-95 text-white font-display font-extrabold text-base shadow-lg shadow-pink-300/60 flex items-center justify-center gap-2 transition">
                     <span>💌</span>
-                    <span>Post Comment, Photo or Video</span>
+                    <span>Send a Birthday Wish</span>
                 </a>
 
                 <button onclick="triggerHeartShower()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-pink-50 active:scale-95 text-roseHeart border-2 border-pink-300 font-display font-extrabold text-base shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
                     <span>💖</span>
-                    <span>Shower Satish With Hearts!</span>
+                    <span>Celebrate With Hearts!</span>
                 </button>
             </div>
         </div>
@@ -329,79 +369,80 @@
         <div class="text-center mb-8">
             <span class="text-xs font-extrabold uppercase tracking-widest text-roseHeart">💕 All The Reasons We Adore Him 💕</span>
             <h2 class="font-display text-2xl sm:text-3xl font-black text-plumDark mt-1">
-                What Makes Satish Surabhi So Special
+                What Makes Prof. Satish Surabhi Extraordinary
             </h2>
-            <p class="text-slate-500 text-xs sm:text-sm mt-1">Tap or hover any pastel card to flip it ✨</p>
+            <p class="text-slate-500 text-xs sm:text-sm mt-1">Tap or hover any card to reveal more ✨</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <!-- Trait 1: Inspiring Teacher -->
-            <div onclick="this.classList.toggle('flipped')" class="perspective h-60 cursor-pointer group">
+            <!-- Trait 1: Professor of Physics -->
+            <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
                     <div class="flip-front bg-gradient-to-br from-pastelSky via-blue-50 to-white border-2 border-sky-200 p-6 flex flex-col items-center justify-center text-center shadow-md">
-                        <span class="text-4xl mb-3">📚🍎</span>
-                        <h3 class="font-display font-extrabold text-lg text-sky-900">Inspiring Teacher</h3>
-                        <p class="text-xs text-sky-800/80 mt-1.5 font-medium">Shaping young minds with patience, wisdom & heart</p>
-                        <span class="mt-4 text-[11px] text-sky-600 font-bold bg-white/80 px-3 py-1 rounded-full">Tap to flip 🩵</span>
+                        <span class="text-4xl mb-2">⚛️🔭</span>
+                        <h3 class="font-display font-extrabold text-lg text-sky-900">Professor of Physics</h3>
+                        <p class="font-serifMath italic font-semibold text-sm text-sky-700 mt-1">E = mc² &nbsp;•&nbsp; F = ma</p>
+                        <p class="text-xs text-sky-800/80 mt-1.5 font-medium">Turning complex laws of the universe into pure wonder</p>
+                        <span class="mt-3 text-[11px] text-sky-600 font-bold bg-white/80 px-3 py-1 rounded-full">Tap to flip 🩵</span>
                     </div>
-                    <div class="flip-back bg-gradient-to-br from-sky-400 to-indigo-400 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
-                        <h4 class="font-display font-black text-base mb-2">A Mentor Who Cares! 🎓</h4>
+                    <div class="flip-back bg-gradient-to-br from-sky-500 to-indigo-500 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
+                        <h4 class="font-display font-black text-base mb-2">Master of Space, Time & Minds! 🌌</h4>
                         <p class="text-xs sm:text-sm font-medium leading-relaxed">
-                            Teaching isn't just his profession—it's his passion! Satish Surabhi makes learning joyful, guides everyone with patience, and leaves a lasting mark on every student.
+                            From <span class="font-serifMath italic">E = mc²</span> to quantum waves, Prof. Satish Surabhi explains the universe with clarity, patience, and infectious enthusiasm that inspires every student.
                         </p>
                     </div>
                 </div>
             </div>
 
             <!-- Trait 2: Dancer & Singer -->
-            <div onclick="this.classList.toggle('flipped')" class="perspective h-60 cursor-pointer group">
+            <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
                     <div class="flip-front bg-gradient-to-br from-pastelLavender via-purple-50 to-white border-2 border-purple-200 p-6 flex flex-col items-center justify-center text-center shadow-md">
-                        <span class="text-4xl mb-3">🕺🎤</span>
+                        <span class="text-4xl mb-2">🕺🎤</span>
                         <h3 class="font-display font-extrabold text-lg text-purple-900">Dancer & Singer</h3>
-                        <p class="text-xs text-purple-800/80 mt-1.5 font-medium">Unstoppable rhythm, soulful songs & pure joy</p>
+                        <p class="text-xs text-purple-800/80 mt-2 font-medium">Unstoppable rhythm, soulful Ilaiyaraaja melodies & pure joy</p>
                         <span class="mt-4 text-[11px] text-purple-600 font-bold bg-white/80 px-3 py-1 rounded-full">Tap to flip 💜</span>
                     </div>
-                    <div class="flip-back bg-gradient-to-br from-purple-400 to-pink-400 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
-                        <h4 class="font-display font-black text-base mb-2">Born to Perform! 🎶</h4>
+                    <div class="flip-back bg-gradient-to-br from-purple-500 to-pink-500 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
+                        <h4 class="font-display font-black text-base mb-2">Harmonic Motion in Action! 🎶</h4>
                         <p class="text-xs sm:text-sm font-medium leading-relaxed">
-                            From effortless dance moves to singing everyone's favorite melodies, his hobbies turn every ordinary evening into an unforgettable celebration!
+                            Whether hitting the dance floor with effortless grace or humming timeless classics, his musical soul brings warmth and celebration wherever he goes!
                         </p>
                     </div>
                 </div>
             </div>
 
             <!-- Trait 3: Dimple Handsome & Charming -->
-            <div onclick="this.classList.toggle('flipped')" class="perspective h-60 cursor-pointer group">
+            <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
                     <div class="flip-front bg-gradient-to-br from-pastelPink via-rose-50 to-white border-2 border-pink-200 p-6 flex flex-col items-center justify-center text-center shadow-md">
-                        <span class="text-4xl mb-3">😍✨</span>
+                        <span class="text-4xl mb-2">😍✨</span>
                         <h3 class="font-display font-extrabold text-lg text-rose-900">Dimple Handsome</h3>
-                        <p class="text-xs text-rose-800/80 mt-1.5 font-medium">That signature cheek dimple, warm smile & effortless charm</p>
+                        <p class="text-xs text-rose-800/80 mt-2 font-medium">Signature cheek dimple, warm smile & effortless charm</p>
                         <span class="mt-4 text-[11px] text-roseHeart font-bold bg-white/80 px-3 py-1 rounded-full">Tap to flip 💖</span>
                     </div>
                     <div class="flip-back bg-gradient-to-br from-roseHeart to-pink-500 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
-                        <h4 class="font-display font-black text-base mb-2">Million-Dollar Dimple! 😊</h4>
+                        <h4 class="font-display font-black text-base mb-2">Gravitational Pull of Charm! 😊</h4>
                         <p class="text-xs sm:text-sm font-medium leading-relaxed">
-                            One flash of that dimple handsome smile, paired with his lively stories and witty humor, instantly brightens up the entire room!
+                            One flash of that dimple handsome smile, paired with his witty humor and lively stories, instantly brightens up the entire room!
                         </p>
                     </div>
                 </div>
             </div>
 
             <!-- Trait 4: Honest, Helpful & Loving -->
-            <div onclick="this.classList.toggle('flipped')" class="perspective h-60 cursor-pointer group">
+            <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
                     <div class="flip-front bg-gradient-to-br from-pastelMint via-emerald-50 to-white border-2 border-emerald-200 p-6 flex flex-col items-center justify-center text-center shadow-md">
-                        <span class="text-4xl mb-3">💝🏡</span>
+                        <span class="text-4xl mb-2">💝🏡</span>
                         <h3 class="font-display font-extrabold text-lg text-emerald-900">Heart of Gold</h3>
-                        <p class="text-xs text-emerald-800/80 mt-1.5 font-medium">Honest, helpful & deeply devoted to family and friends</p>
+                        <p class="text-xs text-emerald-800/80 mt-2 font-medium">Honest, helpful & deeply devoted to family and friends</p>
                         <span class="mt-4 text-[11px] text-emerald-700 font-bold bg-white/80 px-3 py-1 rounded-full">Tap to flip 💚</span>
                     </div>
-                    <div class="flip-back bg-gradient-to-br from-emerald-400 to-teal-500 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
+                    <div class="flip-back bg-gradient-to-br from-emerald-500 to-teal-500 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
                         <h4 class="font-display font-black text-base mb-2">Loved Beyond Measure! ❤️</h4>
                         <p class="text-xs sm:text-sm font-medium leading-relaxed">
-                            A loving son to Mom & Dad, an amazing brother to his siblings, and the most honest, helpful friend anyone could ever wish for.
+                            A devoted son to Mom & Dad, a wonderful brother, and the most honest, helpful friend anyone could ever wish for.
                         </p>
                     </div>
                 </div>
@@ -409,18 +450,18 @@
         </div>
     </section>
 
-    <!-- ==================== ADD A SECRET COMMENT / PHOTO / VIDEO FORM ==================== -->
+    <!-- ==================== ADD A BIRTHDAY WISH / PHOTO / VIDEO FORM ==================== -->
     <section id="post-wish-section" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 scroll-mt-20 relative z-10">
         <div class="bg-white/95 backdrop-blur-md text-plumDark rounded-[2rem] p-6 sm:p-10 shadow-xl border-4 border-pastelPink">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-pink-100">
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-roseHeart">🔒 Private For Satish Only</span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-roseHeart">✨ Birthday Guestbook</span>
                     <h2 class="font-display text-2xl sm:text-3xl font-black text-plumDark">
-                        Post Comment, Photo or Video 💌
+                        Share a Wish, Photo or Video 💌
                     </h2>
                 </div>
                 <span class="text-xs bg-pastelLavender text-purple-950 font-extrabold px-3.5 py-1.5 rounded-full self-start sm:self-center border border-purple-200">
-                    👁️‍🗨️ Only Satish Can View
+                    🎂 For Prof. Satish Surabhi
                 </span>
             </div>
 
@@ -429,7 +470,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="senderName" class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
-                            Your Name (Visible Only to Satish) *
+                            Your Name *
                         </label>
                         <input type="text" id="senderName" required placeholder="e.g., Priya, Mom & Dad, Rahul"
                             class="w-full px-4 py-3 rounded-2xl bg-pink-50/60 border-2 border-pink-200/80 focus:border-roseHeart focus:bg-white focus:outline-none text-sm font-medium transition">
@@ -442,7 +483,7 @@
                         <select id="relationship"
                             class="w-full px-4 py-3 rounded-2xl bg-pink-50/60 border-2 border-pink-200/80 focus:border-roseHeart focus:bg-white focus:outline-none text-sm font-medium transition">
                             <option value="Family 💖">Family 💖</option>
-                            <option value="Student / Colleague 📚">Student / Teaching Colleague 📚</option>
+                            <option value="Student / Physics Colleague ⚛️">Student / Physics Colleague ⚛️</option>
                             <option value="Dance & Singing Gang 🕺">Dance & Singing Gang 🕺</option>
                             <option value="Childhood Friend 🚲">Childhood Friend 🚲</option>
                             <option value="Close Friend 🌸" selected>Close Friend 🌸</option>
@@ -460,8 +501,8 @@
                         <button type="button" onclick="selectTrait(this, 'Dimple Handsome 😍')" class="trait-pill active px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer bg-roseHeart text-white border-roseHeart shadow-sm">
                             Dimple Handsome 😍
                         </button>
-                        <button type="button" onclick="selectTrait(this, 'Inspiring Teacher 📚')" class="trait-pill px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition cursor-pointer bg-pastelSky/60 text-sky-900 border-sky-200 hover:bg-pastelSky">
-                            Inspiring Teacher 📚
+                        <button type="button" onclick="selectTrait(this, 'Brilliant Physics Professor ⚛️')" class="trait-pill px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition cursor-pointer bg-pastelSky/60 text-sky-900 border-sky-200 hover:bg-pastelSky">
+                            Brilliant Physics Professor ⚛️
                         </button>
                         <button type="button" onclick="selectTrait(this, 'Dancing & Singing Star 🕺🎤')" class="trait-pill px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition cursor-pointer bg-pastelLavender/60 text-purple-900 border-purple-200 hover:bg-pastelLavender">
                             Dancing & Singing Star 🕺🎤
@@ -479,16 +520,16 @@
                 <!-- Comment / Wish Textarea -->
                 <div>
                     <label for="wishMessage" class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
-                        Your Birthday Comment or Memory *
+                        Your Birthday Message or Memory *
                     </label>
-                    <textarea id="wishMessage" rows="3" required placeholder="Write your comment for Satish... Only Satish can read it after entering his code!"
+                    <textarea id="wishMessage" rows="3" required placeholder="Write a warm birthday wish, favorite memory, or message for Satish..."
                         class="w-full px-4 py-3 rounded-2xl bg-pink-50/60 border-2 border-pink-200/80 focus:border-roseHeart focus:bg-white focus:outline-none text-sm font-medium transition"></textarea>
                 </div>
 
                 <!-- Media Upload -->
                 <div class="bg-gradient-to-r from-pastelPink/35 via-pastelLavender/35 to-pastelSky/35 rounded-2xl p-4 border-2 border-dashed border-pink-300">
                     <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-2">
-                        Attach a Photo or Video (Hidden From Others — Only Satish Can View) 📷
+                        Attach a Photo or Video Memory (Optional) 📷
                     </label>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -514,8 +555,8 @@
 
                 <!-- Submit Button -->
                 <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-roseHeart via-pink-500 to-purple-500 hover:brightness-105 active:scale-[0.99] text-white font-display font-extrabold text-base tracking-wide shadow-lg shadow-pink-300/60 transition-all duration-300 cursor-pointer flex items-center justify-center gap-2">
-                    <span>🔐</span>
-                    <span>Post Privately For Satish</span>
+                    <span>💌</span>
+                    <span>Add Wish to Birthday Wall</span>
                     <span>💖</span>
                 </button>
             </form>
@@ -524,40 +565,22 @@
 
     <!-- ==================== MEMORY WALL / TRIBUTE FEED ==================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 relative z-10">
-        <!-- Privacy Status Banner -->
-        <div id="privacyStatusBanner" class="mb-6 p-4 rounded-2xl bg-white/90 border-2 border-pink-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="flex items-center gap-3 text-center sm:text-left">
-                <span class="text-2xl">🔐</span>
-                <div>
-                    <p class="font-display font-extrabold text-sm sm:text-base text-plumDark">
-                        Comments, Photos & Videos Are Hidden From Others!
-                    </p>
-                    <p class="text-xs text-slate-600">
-                        Only Satish can view who posted and read all comments, photos, and videos by clicking <strong>Surprise Reveal</strong> and entering his code. Anyone can tap emojis below!
-                    </p>
-                </div>
-            </div>
-            <button onclick="openRevealMode()" class="shrink-0 px-4 py-2 rounded-xl bg-roseHeart text-white text-xs font-extrabold hover:brightness-110 transition cursor-pointer shadow-xs">
-                🔓 Enter Code
-            </button>
-        </div>
-
         <!-- Header & Filter Tabs -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
                 <h2 class="font-display text-2xl sm:text-3xl font-black text-plumDark flex items-center gap-2.5">
-                    <span>Wall of Love for Satish Surabhi</span>
+                    <span>Celebration Wall for Satish Surabhi</span>
                     <span id="postCountBadge" class="text-xs bg-roseHeart text-white font-extrabold px-3 py-1 rounded-full shadow-xs">4</span>
                 </h2>
                 <p id="wallSubtext" class="text-slate-600 text-xs sm:text-sm mt-1 font-medium">
-                    Tap 👍 ❤️ 🔥 😍 🥳 on any card to send love!
+                    Tap 👍 ❤️ 🔥 😍 🥳 on any card to send birthday love!
                 </p>
             </div>
 
-            <!-- Filter Pills -->
+            <!-- Filter Pills (Shown once unlocked) -->
             <div class="flex flex-wrap gap-2" id="filterBar">
                 <button onclick="filterPosts('all', this)" class="filter-btn active px-4 py-2 rounded-xl text-xs font-extrabold bg-roseHeart text-white shadow-sm transition cursor-pointer">
-                    💖 All Surprises
+                    💖 All Wishes
                 </button>
                 <button id="filterFamilyBtn" onclick="filterPosts('family', this)" class="filter-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-white text-plumDark border border-pink-200 hover:bg-pink-50 transition cursor-pointer">
                     🏡 Family
@@ -578,12 +601,15 @@
     </section>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-pink-200/80 bg-white/70 backdrop-blur-sm py-8 px-4 text-center text-slate-600 text-xs relative z-10">
+    <footer class="border-t border-pink-200/80 bg-white/75 backdrop-blur-sm py-8 px-4 text-center text-slate-600 text-xs relative z-10">
         <p class="font-display font-black text-plumDark text-base mb-1">
-            Made With Loads of Love 💖🩷💜🩵 for Satish Surabhi
+            Made With Loads of Love 💖🩷💜🩵 for Prof. Satish Surabhi
+        </p>
+        <p class="font-serifMath italic text-sm text-sky-900 mb-1">
+            "In all of space and time (<span class="font-semibold">E = mc²</span>), there is no one quite like you!"
         </p>
         <p class="font-medium">
-            Keep inspiring as a teacher, shining on the dance floor, singing your heart out, and flashing that dimple handsome smile! 🎂✨
+            Keep inspiring in Physics, shining on the dance floor, singing your heart out, and flashing that dimple handsome smile! 🎂✨
         </p>
     </footer>
 
@@ -596,14 +622,134 @@
         let uploadedMediaDataUrl = null;
         let uploadedMediaType = null;
 
-        // --- Ambient Floating Pastel Hearts ---
+        // --- Ilaiyaraaja-Inspired Melodic Music Engine (Tone.js) ---
+        let isMusicPlaying = false;
+        let musicLoop = null;
+        let melodySynth = null;
+        let padSynth = null;
+        let hasAttemptedAutoPlay = false;
+
+        function setupIlaiyaraajaSynth() {
+            if (melodySynth) return;
+
+            const reverb = new Tone.Reverb({ decay: 3.5, wet: 0.45 }).toDestination();
+
+            // Expressive flute / violin-like lead voice (Mayamalavagowla / Kalyani inspired lyrical phrasing)
+            melodySynth = new Tone.Synth({
+                oscillator: { type: 'sine' },
+                envelope: {
+                    attack: 0.14,
+                    decay: 0.25,
+                    sustain: 0.65,
+                    release: 0.9
+                }
+            }).connect(reverb);
+            melodySynth.volume.value = -9;
+
+            // Warm ambient string pad
+            padSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: 'triangle' },
+                envelope: {
+                    attack: 0.8,
+                    decay: 0.5,
+                    sustain: 0.7,
+                    release: 1.8
+                }
+            }).connect(reverb);
+            padSynth.volume.value = -18;
+
+            // Soulful South Indian classical-folk lyrical melody sequence
+            const melodyNotes = [
+                { time: '0:0:0', note: 'E4', dur: '4n' },
+                { time: '0:1:0', note: 'G#4', dur: '8n' },
+                { time: '0:1:2', note: 'A4', dur: '8n' },
+                { time: '0:2:0', note: 'B4', dur: '2n' },
+
+                { time: '1:0:0', note: 'C#5', dur: '4n' },
+                { time: '1:1:0', note: 'B4', dur: '8n' },
+                { time: '1:1:2', note: 'A4', dur: '8n' },
+                { time: '1:2:0', note: 'G#4', dur: '2n' },
+
+                { time: '2:0:0', note: 'A4', dur: '4n' },
+                { time: '2:1:0', note: 'B4', dur: '8n' },
+                { time: '2:1:2', note: 'C#5', dur: '8n' },
+                { time: '2:2:0', note: 'E5', dur: '4n.' },
+                { time: '2:3:2', note: 'D#5', dur: '8n' },
+
+                { time: '3:0:0', note: 'C#5', dur: '4n' },
+                { time: '3:1:0', note: 'B4', dur: '4n' },
+                { time: '3:2:0', note: 'E4', dur: '2n' }
+            ];
+
+            const chordProgression = [
+                { time: '0:0:0', chord: ['E3', 'G#3', 'B3'], dur: '1m' },
+                { time: '1:0:0', chord: ['C#3', 'E3', 'G#3'], dur: '1m' },
+                { time: '2:0:0', chord: ['A2', 'C#3', 'E3'], dur: '1m' },
+                { time: '3:0:0', chord: ['B2', 'D#3', 'F#3'], dur: '1m' }
+            ];
+
+            Tone.Transport.bpm.value = 76;
+
+            new Tone.Part((time, val) => {
+                melodySynth.triggerAttackRelease(val.note, val.dur, time);
+            }, melodyNotes).start(0);
+
+            new Tone.Part((time, val) => {
+                padSynth.triggerAttackRelease(val.chord, val.dur, time);
+            }, chordProgression).start(0);
+
+            Tone.Transport.loop = true;
+            Tone.Transport.loopEnd = '4m';
+        }
+
+        async function toggleIlaiyaraajaMusic(e) {
+            if (e) e.stopPropagation();
+            if (typeof Tone === 'undefined') return;
+
+            await Tone.start();
+            setupIlaiyaraajaSynth();
+
+            const btn = document.getElementById('musicToggleBtn');
+            const label = document.getElementById('musicLabel');
+
+            if (!isMusicPlaying) {
+                Tone.Transport.start();
+                isMusicPlaying = true;
+                btn.classList.add('music-playing', 'bg-pastelLavender');
+                label.textContent = 'Playing Melody';
+                showToast("🎻", "Playing soulful Ilaiyaraaja-inspired background melody!");
+            } else {
+                Tone.Transport.pause();
+                isMusicPlaying = false;
+                btn.classList.remove('music-playing');
+                label.textContent = 'Ilaiyaraaja Melody';
+            }
+        }
+
+        // Gentle first-interaction start so browser audio policy allows playback smoothly
+        async function autoStartMusicOnce() {
+            if (hasAttemptedAutoPlay || isMusicPlaying || typeof Tone === 'undefined') return;
+            hasAttemptedAutoPlay = true;
+            try {
+                await Tone.start();
+                setupIlaiyaraajaSynth();
+                Tone.Transport.start();
+                isMusicPlaying = true;
+                const btn = document.getElementById('musicToggleBtn');
+                const label = document.getElementById('musicLabel');
+                if (btn) btn.classList.add('music-playing');
+                if (label) label.textContent = 'Playing Melody';
+            } catch (err) {}
+        }
+
+        // --- Ambient Floating Pastel Hearts & Physics Symbols ---
         function initAmbientHearts() {
             const container = document.getElementById('ambientHearts');
-            const hearts = ['💖', '🩷', '💜', '🩵', '💛', '💕'];
-            for (let i = 0; i < 16; i++) {
+            const items = ['💖', '🩷', '💜', '🩵', '💛', '💕', '⚛️', '✨'];
+            for (let i = 0; i < 18; i++) {
                 const el = document.createElement('div');
                 el.className = 'floating-heart select-none';
-                el.textContent = hearts[i % hearts.length];
+                el.textContent = items[i % items.length];
                 el.style.left = `${Math.random() * 96}%`;
                 el.style.fontSize = `${16 + Math.random() * 18}px`;
                 el.style.animationDuration = `${10 + Math.random() * 12}s`;
@@ -612,7 +758,7 @@
             }
         }
 
-        // --- Starter Wishes (Locked until Satish enters code 25121985) ---
+        // --- Starter Wishes (Revealed when Satish enters 25121985) ---
         let wishes = [
             {
                 id: 1,
@@ -620,12 +766,12 @@
                 relationship: "Family 💖",
                 category: "family",
                 trait: "Family Love & Humor 🏡",
-                message: "Happy Birthday to our dearest Satish Surabhi! From the moment you smiled at us with that sweet dimple on your cheek, you brought endless sunshine into our lives. Watching you become such a dedicated teacher who inspires so many students—while staying the most honest, helpful, and loving son—fills our hearts with pride. Sending you loads of love and blessings always!",
+                message: "Happy Birthday to our dearest Satish Surabhi! From the moment you smiled at us with that sweet dimple on your cheek, you brought endless sunshine into our lives. Watching you become an inspiring Professor of Physics—while remaining the most honest, helpful, and loving son—fills our hearts with pride. Sending you loads of love and blessings always!",
                 mediaType: "svg-card",
                 svgVariant: "family",
                 cardTheme: "from-pink-50 to-rose-50/70 border-pink-200",
                 reactions: { like: 15, heart: 28, fire: 12, dance: 11, party: 14 },
-                timestamp: "Private Tribute #1"
+                timestamp: "Birthday Wish #1"
             },
             {
                 id: 2,
@@ -633,25 +779,25 @@
                 relationship: "Family 💖",
                 category: "family",
                 trait: "Dancing & Singing Star 🕺🎤",
-                message: "Happy Birthday to the coolest, most handsome brother with the best dimple in the family! Nobody can match your dance steps, your singing voice, or your non-stop funny stories. Thank you for always having our backs. Save a dance and a song for us tonight!",
+                message: "Happy Birthday to the coolest, most handsome brother with the best dimple in the family! Nobody can match your dance steps, your soulful Ilaiyaraaja humming, or your non-stop funny stories. Thank you for always having our backs. Save a dance and a song for us tonight!",
                 mediaType: "svg-card",
                 svgVariant: "music",
                 cardTheme: "from-purple-50 to-pink-50/70 border-purple-200",
                 reactions: { like: 12, heart: 21, fire: 19, dance: 24, party: 10 },
-                timestamp: "Private Tribute #2"
+                timestamp: "Birthday Wish #2"
             },
             {
                 id: 3,
-                name: "Students & Teaching Colleagues",
-                relationship: "Student / Colleague 📚",
+                name: "Students & Physics Colleagues",
+                relationship: "Student / Physics Colleague ⚛️",
                 category: "friends",
-                trait: "Inspiring Teacher 📚",
-                message: "Happy Birthday to our favorite teacher, Satish Surabhi Sir! You make every lesson engaging, clear, and full of warmth. Thank you for always guiding us with patience, honesty, and that encouraging dimple smile. Wishing you a year as wonderful as the knowledge you share!",
+                trait: "Brilliant Physics Professor ⚛️",
+                message: "Happy Birthday to our favorite Professor of Physics, Dr./Prof. Satish Surabhi! Whether deriving E = mc² or unraveling quantum mechanics, you make every lecture fascinating and full of warmth. Thank you for guiding us with patience, honesty, and that encouraging dimple smile!",
                 mediaType: "svg-card",
-                svgVariant: "teacher",
+                svgVariant: "physics",
                 cardTheme: "from-sky-50 to-indigo-50/70 border-sky-200",
                 reactions: { like: 22, heart: 25, fire: 16, dance: 9, party: 18 },
-                timestamp: "Private Tribute #3"
+                timestamp: "Birthday Wish #3"
             },
             {
                 id: 4,
@@ -659,11 +805,11 @@
                 relationship: "Close Friend 🌸",
                 category: "friends",
                 trait: "Dimple Handsome 😍",
-                message: "Happy Birthday Satish! A brilliant teacher by day, a singing & dancing rockstar by night, and the most honest, helpful friend all year round! May your life always be filled with music, laughter, and loads of love!",
+                message: "Happy Birthday Satish! A brilliant Physics Professor by day, a singing & dancing rockstar by night, and the most honest, helpful friend all year round! May your life always radiate positive energy (E = mc²) and endless happiness!",
                 mediaType: "none",
                 cardTheme: "from-emerald-50 to-teal-50/70 border-emerald-200",
                 reactions: { like: 14, heart: 19, fire: 17, dance: 15, party: 13 },
-                timestamp: "Private Tribute #4"
+                timestamp: "Birthday Wish #4"
             }
         ];
 
@@ -673,7 +819,7 @@
                 isUnlockedForSatish = false;
                 updateLockUI();
                 renderWall();
-                showToast("🔒", "Locked again! Comments, sender names, photos & videos are hidden from others.");
+                showToast("🎁", "Surprise wrapped back up!");
             } else {
                 openRevealMode();
             }
@@ -706,7 +852,8 @@
                 updateLockUI();
                 renderWall();
                 triggerHeartShower();
-                showToast("🎉", "Welcome Satish Surabhi! All comments, photos & videos are now revealed!");
+                autoStartMusicOnce();
+                showToast("🎉", "Happy Birthday Prof. Satish Surabhi! Enjoy all your birthday wishes!");
             } else {
                 errMsg.classList.remove('hidden');
                 modalBox.classList.remove('animate-shake');
@@ -719,65 +866,32 @@
             const navBtn = document.getElementById('revealNavBtn');
             const navIcon = document.getElementById('revealNavIcon');
             const navText = document.getElementById('revealNavText');
-            const banner = document.getElementById('privacyStatusBanner');
             const familyBtn = document.getElementById('filterFamilyBtn');
             const friendsBtn = document.getElementById('filterFriendsBtn');
             const mediaBtn = document.getElementById('filterMediaBtn');
             const subtext = document.getElementById('wallSubtext');
 
             if (isUnlockedForSatish) {
-                navIcon.textContent = '🔒';
-                navText.textContent = 'Lock Vault';
+                navIcon.textContent = '✨';
+                navText.textContent = 'Wrap Surprise';
                 navBtn.classList.remove('from-pink-400', 'via-roseHeart', 'to-purple-400');
                 navBtn.classList.add('from-emerald-500', 'to-teal-500');
 
-                banner.innerHTML = `
-                    <div class="flex items-center gap-3 text-center sm:text-left">
-                        <span class="text-2xl">💖</span>
-                        <div>
-                            <p class="font-display font-extrabold text-sm sm:text-base text-emerald-800">
-                                Unlocked for Satish Surabhi! 🎉
-                            </p>
-                            <p class="text-xs text-emerald-700">
-                                You are now viewing every comment, sender name, photo, and video shared with loads of love!
-                            </p>
-                        </div>
-                    </div>
-                    <button onclick="handleRevealButtonClick()" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 transition cursor-pointer">
-                        🔒 Lock Again
-                    </button>
-                `;
                 familyBtn.classList.remove('hidden');
                 friendsBtn.classList.remove('hidden');
                 mediaBtn.classList.remove('hidden');
-                subtext.textContent = "Every comment, photo & video unlocked just for Satish!";
+                subtext.textContent = "Every heartfelt wish, photo & video celebrating Prof. Satish Surabhi!";
             } else {
                 navIcon.textContent = '🎁';
                 navText.textContent = 'Surprise Reveal';
                 navBtn.classList.remove('from-emerald-500', 'to-teal-500');
                 navBtn.classList.add('from-pink-400', 'via-roseHeart', 'to-purple-400');
 
-                banner.innerHTML = `
-                    <div class="flex items-center gap-3 text-center sm:text-left">
-                        <span class="text-2xl">🔐</span>
-                        <div>
-                            <p class="font-display font-extrabold text-sm sm:text-base text-plumDark">
-                                Comments, Photos & Videos Are Hidden From Others!
-                            </p>
-                            <p class="text-xs text-slate-600">
-                                Only Satish can view who posted and read all comments, photos, and videos by clicking <strong>Surprise Reveal</strong> and entering his code. Anyone can tap emojis below!
-                            </p>
-                        </div>
-                    </div>
-                    <button onclick="openRevealMode()" class="shrink-0 px-4 py-2 rounded-xl bg-roseHeart text-white text-xs font-extrabold hover:brightness-110 transition cursor-pointer shadow-xs">
-                        🔓 Enter Code
-                    </button>
-                `;
                 familyBtn.classList.add('hidden');
                 friendsBtn.classList.add('hidden');
                 mediaBtn.classList.add('hidden');
                 currentFilter = 'all';
-                subtext.textContent = "Tap 👍 ❤️ 🔥 😍 🥳 on any card to send love!";
+                subtext.textContent = "Tap 👍 ❤️ 🔥 😍 🥳 on any card to send birthday love!";
             }
         }
 
@@ -807,18 +921,6 @@
                     colors: pastelColors
                 });
             }, 220);
-
-            try {
-                if (typeof Tone !== 'undefined') {
-                    Tone.start();
-                    const synth = new Tone.PolySynth(Tone.Synth).toDestination();
-                    synth.volume.value = -10;
-                    const now = Tone.now();
-                    synth.triggerAttackRelease(["C4", "E4", "G4"], "8n", now);
-                    synth.triggerAttackRelease(["F4", "A4", "C5"], "8n", now + 0.18);
-                    synth.triggerAttackRelease(["G4", "B4", "D5", "G5"], "4n", now + 0.36);
-                }
-            } catch (e) {}
         }
 
         // --- Copy Share Link ---
@@ -830,7 +932,7 @@
             tempInput.select();
             document.execCommand('copy');
             document.body.removeChild(tempInput);
-            showToast("🔗", "Link copied! Share it so others can post wishes or react with emojis!");
+            showToast("🔗", "Link copied! Share it to add more birthday wishes!");
         }
 
         // --- Toast Helper ---
@@ -842,7 +944,7 @@
             toast.classList.remove('translate-y-24', 'opacity-0');
             setTimeout(() => {
                 toast.classList.add('translate-y-24', 'opacity-0');
-            }, 4200);
+            }, 4000);
         }
 
         // --- Trait Pill Selection ---
@@ -964,18 +1066,13 @@
             wishes.unshift(newWish);
             renderWall();
             triggerHeartShower();
-
-            if (isUnlockedForSatish) {
-                showToast("💌", `Your comment from ${name} is now visible!`);
-            } else {
-                showToast("🔐", `Posted privately! Only Satish can view your comment & media with his code.`);
-            }
+            showToast("💌", `Thank you, ${name}! Your birthday surprise has been added to the wall!`);
 
             document.getElementById('wishForm').reset();
             clearSelectedMedia();
         }
 
-        // --- Public Emoji Reactions (Available to Everyone, Locked or Unlocked!) ---
+        // --- Public Emoji Reactions ---
         function addReaction(id, type) {
             const post = wishes.find(w => w.id === id);
             if (post) {
@@ -984,12 +1081,12 @@
             }
         }
 
-        // --- Delete Post (Only available when unlocked by Satish) ---
+        // --- Delete Post (Available when unlocked) ---
         function deletePost(id) {
             if (!isUnlockedForSatish) return;
             wishes = wishes.filter(w => w.id !== id);
             renderWall();
-            showToast("🌸", "Post removed from the wall.");
+            showToast("🌸", "Wish removed from the wall.");
         }
 
         // --- Filter Posts ---
@@ -1019,15 +1116,15 @@
                     </svg>
                 </div>`;
             }
-            if (variant === 'teacher') {
+            if (variant === 'physics') {
                 return `
                 <div class="w-full h-36 rounded-2xl bg-gradient-to-r from-sky-100 via-blue-100 to-purple-100 flex items-center justify-center p-4 mb-4 border border-sky-200/80">
                     <svg viewBox="0 0 240 100" class="w-full h-full">
                         <circle cx="55" cy="50" r="30" fill="#90E0EF" opacity="0.35"/>
                         <circle cx="185" cy="50" r="30" fill="#CDB4DB" opacity="0.35"/>
-                        <text x="120" y="46" text-anchor="middle" font-size="28">📚🍎🎓</text>
-                        <text x="120" y="74" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="12" fill="#3D2C4D">
-                            OUR FAVORITE INSPIRING TEACHER
+                        <text x="120" y="44" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="700" font-size="22" fill="#0C4A6E">E = mc² &nbsp;⚛️&nbsp; F = ma</text>
+                        <text x="120" y="74" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="11.5" fill="#3D2C4D">
+                            OUR FAVORITE PROFESSOR OF PHYSICS
                         </text>
                     </svg>
                 </div>`;
@@ -1095,7 +1192,7 @@
                     <div class="col-span-full text-center py-12 bg-white/80 rounded-3xl border-2 border-pink-200">
                         <p class="text-3xl mb-2">💖</p>
                         <p class="font-display font-extrabold text-plumDark text-lg">No wishes in this filter yet!</p>
-                        <p class="text-slate-500 text-sm mt-1">Post a comment, photo, or video above.</p>
+                        <p class="text-slate-500 text-sm mt-1">Share a birthday wish, photo, or video above.</p>
                     </div>
                 `;
                 return;
@@ -1104,32 +1201,31 @@
             wall.innerHTML = filtered.map((post, index) => {
                 const themeClasses = post.cardTheme || "from-pink-50 to-purple-50/70 border-pink-200";
 
-                // ==================== LOCKED VIEW (FOR EVERYONE EXCEPT SATISH) ====================
-                // Does NOT reveal sender name, comment text, or photo/video indicators to other visitors.
+                // ==================== GIFT-WRAPPED VIEW BEFORE SURPRISE REVEAL ====================
                 if (!isUnlockedForSatish) {
                     return `
                     <article class="masonry-item bg-gradient-to-br ${themeClasses} text-plumDark rounded-3xl p-6 shadow-md border-2 transition-all duration-300 relative">
                         <div class="flex items-center gap-3 mb-4">
                             <div class="w-10 h-10 rounded-full bg-white border-2 border-pink-200 flex items-center justify-center text-lg shadow-2xs">
-                                🔐
+                                💌
                             </div>
                             <div>
                                 <h3 class="font-display font-extrabold text-sm text-plumDark">
-                                    Hidden Birthday Entry #${filtered.length - index}
+                                    Birthday Wish #${filtered.length - index}
                                 </h3>
                                 <span class="text-[11px] font-bold text-roseHeart">
-                                    Only Satish Can View With Code
+                                    Wrapped Birthday Surprise ✨
                                 </span>
                             </div>
                         </div>
 
-                        <div onclick="openRevealMode()" class="mb-5 rounded-2xl bg-white/75 hover:bg-white/95 border-2 border-dashed border-pink-300 p-5 text-center cursor-pointer transition group">
-                            <div class="text-3xl mb-1.5 group-hover:scale-110 transition-transform">🎁</div>
-                            <p class="font-display font-extrabold text-xs text-plumDark">
-                                Comment & Media Locked
+                        <div onclick="openRevealMode()" class="mb-5 rounded-2xl bg-white/80 hover:bg-white border-2 border-dashed border-pink-300 p-6 text-center cursor-pointer transition group">
+                            <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">🎁</div>
+                            <p class="font-display font-extrabold text-sm text-plumDark">
+                                Special Birthday Envelope
                             </p>
-                            <p class="text-[11px] text-slate-500 mt-0.5">
-                                Tap to enter Satish's secret code
+                            <p class="text-[11px] text-slate-500 mt-1">
+                                Tap to unwrap with birthday passkey
                             </p>
                         </div>
 
@@ -1138,7 +1234,7 @@
                     `;
                 }
 
-                // ==================== UNLOCKED VIEW (ONLY AFTER ENTERING 25121985) ====================
+                // ==================== UNWRAPPED VIEW (AFTER ENTERING 25121985) ====================
                 let mediaBlock = '';
                 if (post.mediaType === 'image') {
                     mediaBlock = `
@@ -1186,7 +1282,7 @@
                             </div>
                         </div>
 
-                        <button onclick="deletePost(${post.id})" title="Remove post" class="opacity-50 hover:opacity-100 text-slate-400 hover:text-roseHeart text-xs p-1 transition cursor-pointer">
+                        <button onclick="deletePost(${post.id})" title="Remove wish" class="opacity-50 hover:opacity-100 text-slate-400 hover:text-roseHeart text-xs p-1 transition cursor-pointer">
                             ✕
                         </button>
                     </div>
