@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday,  Satish Surabhi! 💖🎂</title>
+    <title>Happy Birthday, Satish Surabhi! 💖🎂</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Outfit, Plus Jakarta Sans & Playfair Display for elegant equations -->
@@ -12,8 +12,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- Tone.js for Ilaiyaraaja-inspired melodic background music -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
     <script>
         tailwind.config = {
@@ -158,7 +156,7 @@
             animation: shake 0.4s ease-in-out;
         }
 
-        /* Equalizer bars for Ilaiyaraaja music button */
+        /* Equalizer bars for music button */
         .eq-bar {
             width: 3px;
             background-color: currentColor;
@@ -190,6 +188,11 @@
     </style>
 </head>
 <body class="bg-pastel-love font-sans antialiased selection:bg-pastelPink selection:text-plumDark relative" onclick="autoStartMusicOnce()">
+
+    <!-- Offscreen YouTube Shorts Player Container (keeps >=200px viewport for IFrame API) -->
+    <div style="position: fixed; left: -9999px; top: -9999px; width: 240px; height: 240px; overflow: hidden; pointer-events: none;" aria-hidden="true">
+        <div id="ytMusicPlayer"></div>
+    </div>
 
     <!-- Ambient Floating Pastel Hearts Container -->
     <div id="ambientHearts" aria-hidden="true"></div>
@@ -258,16 +261,21 @@
 
             <!-- Action Controls -->
             <div class="flex items-center gap-2 sm:gap-2.5">
-                <!-- Ilaiyaraaja Melodic Music Toggle -->
-                <button id="musicToggleBtn" onclick="toggleIlaiyaraajaMusic(event)" class="px-3.5 py-2 rounded-xl bg-pastelLavender/70 hover:bg-pastelLavender active:scale-95 text-purple-950 text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer border border-purple-200 shadow-2xs" title="Play soulful Ilaiyaraaja-style melody">
-                    <span id="musicIcon">🎻</span>
-                    <span class="hidden md:inline" id="musicLabel">Ilaiyaraaja Melody</span>
+                <!-- YouTube Shorts Background Music Toggle -->
+                <button id="musicToggleBtn" onclick="toggleShortsMusic(event)" class="px-3.5 py-2 rounded-xl bg-pastelLavender/70 hover:bg-pastelLavender active:scale-95 text-purple-950 text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer border border-purple-200 shadow-2xs" title="Play background music from YouTube Shorts">
+                    <span id="musicIcon">🎵</span>
+                    <span class="hidden md:inline" id="musicLabel">Shorts BGM</span>
                     <span class="flex items-end gap-0.5 h-3.5" id="eqContainer">
                         <span class="eq-bar h-1.5"></span>
                         <span class="eq-bar h-3"></span>
                         <span class="eq-bar h-2"></span>
                     </span>
                 </button>
+
+                <a href="https://youtube.com/shorts/3ggI5-zAh0Q?si=Qjh9CtsOsDVKVeeR" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/90 hover:bg-pink-50 text-roseHeart text-xs font-bold border border-pink-200 transition hidden sm:inline-flex items-center gap-1" title="Open original YouTube Short">
+                    <span>↗</span>
+                    <span>Short</span>
+                </a>
 
                 <button onclick="copyShareLink()" class="px-3.5 py-2 rounded-xl bg-pink-100/80 hover:bg-pink-200/80 active:scale-95 text-plumDark text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer border border-pink-200">
                     <span>🔗</span>
@@ -346,7 +354,7 @@
             </div>
 
             <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
-                Where the laws of physics meet rhythm, melody, and a million-dollar dimple smile! Leave a birthday wish, photo, or video below to celebrate <strong class="text-roseHeart">Satish Surabhi</strong>. ✨💖
+                Where the laws of physics meet rhythm, melody, and a million-dollar dimple smile! Leave a birthday wish, photo, or video below before <strong class="text-roseHeart">Dec 24, 2026 at 11:59 PM</strong> to celebrate <strong class="text-roseHeart">Satish Surabhi</strong>. ✨💖
             </p>
 
             <!-- Primary CTA Buttons -->
@@ -375,7 +383,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <!-- Trait 1: Professor of Physics -->
+            <!-- Trait 1 -->
             <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
                     <div class="flip-front bg-gradient-to-br from-pastelSky via-blue-50 to-white border-2 border-sky-200 p-6 flex flex-col items-center justify-center text-center shadow-md">
@@ -394,13 +402,13 @@
                 </div>
             </div>
 
-            <!-- Trait 2: Dancer & Singer -->
+            <!-- Trait 2 -->
             <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
                     <div class="flip-front bg-gradient-to-br from-pastelLavender via-purple-50 to-white border-2 border-purple-200 p-6 flex flex-col items-center justify-center text-center shadow-md">
                         <span class="text-4xl mb-2">🕺🎤</span>
                         <h3 class="font-display font-extrabold text-lg text-purple-900">Dancer & Singer</h3>
-                        <p class="text-xs text-purple-800/80 mt-2 font-medium">Unstoppable rhythm, soulful Ilaiyaraaja melodies & pure joy</p>
+                        <p class="text-xs text-purple-800/80 mt-2 font-medium">Unstoppable rhythm, soulful melodies & pure joy</p>
                         <span class="mt-4 text-[11px] text-purple-600 font-bold bg-white/80 px-3 py-1 rounded-full">Tap to flip 💜</span>
                     </div>
                     <div class="flip-back bg-gradient-to-br from-purple-500 to-pink-500 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
@@ -412,7 +420,7 @@
                 </div>
             </div>
 
-            <!-- Trait 3: Dimple Handsome & Charming -->
+            <!-- Trait 3 -->
             <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
                     <div class="flip-front bg-gradient-to-br from-pastelPink via-rose-50 to-white border-2 border-pink-200 p-6 flex flex-col items-center justify-center text-center shadow-md">
@@ -430,7 +438,7 @@
                 </div>
             </div>
 
-            <!-- Trait 4: Honest, Helpful & Loving -->
+            <!-- Trait 4 -->
             <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
                     <div class="flip-front bg-gradient-to-br from-pastelMint via-emerald-50 to-white border-2 border-emerald-200 p-6 flex flex-col items-center justify-center text-center shadow-md">
@@ -452,6 +460,43 @@
 
     <!-- ==================== ADD A BIRTHDAY WISH / PHOTO / VIDEO FORM ==================== -->
     <section id="post-wish-section" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 scroll-mt-20 relative z-10">
+        <!-- Countdown Timer Banner -->
+        <div class="mb-5 rounded-[1.75rem] bg-gradient-to-r from-roseHeart via-pink-500 to-purple-500 p-[2px] shadow-lg shadow-pink-200/70">
+            <div class="rounded-[1.65rem] bg-white/95 px-5 py-4 sm:px-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-roseHeart">
+                        <span>⏳</span>
+                        <span id="deadlineStatusLabel">Submission Window Open</span>
+                    </span>
+                    <h3 class="font-display text-lg sm:text-xl font-black text-plumDark mt-0.5">
+                        Time Left to Post Video, Photo & Comment
+                    </h3>
+                    <p class="text-xs text-slate-500 font-medium">
+                        Deadline: <strong class="text-plumDark">24 Dec 2026, 11:59 PM</strong>
+                    </p>
+                </div>
+
+                <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-2.5 text-center shrink-0">
+                    <div class="bg-pastelPink/60 border border-pink-200 rounded-2xl px-3 py-2 min-w-[64px]">
+                        <div id="cdDays" class="font-display font-black text-xl sm:text-2xl text-plumDark leading-none">00</div>
+                        <div class="text-[10px] font-extrabold uppercase text-roseHeart mt-1">Days</div>
+                    </div>
+                    <div class="bg-pastelLavender/60 border border-purple-200 rounded-2xl px-3 py-2 min-w-[64px]">
+                        <div id="cdHours" class="font-display font-black text-xl sm:text-2xl text-plumDark leading-none">00</div>
+                        <div class="text-[10px] font-extrabold uppercase text-purple-800 mt-1">Hours</div>
+                    </div>
+                    <div class="bg-pastelSky/60 border border-sky-200 rounded-2xl px-3 py-2 min-w-[64px]">
+                        <div id="cdMinutes" class="font-display font-black text-xl sm:text-2xl text-plumDark leading-none">00</div>
+                        <div class="text-[10px] font-extrabold uppercase text-sky-900 mt-1">Mins</div>
+                    </div>
+                    <div class="bg-pastelMint/70 border border-emerald-200 rounded-2xl px-3 py-2 min-w-[64px]">
+                        <div id="cdSeconds" class="font-display font-black text-xl sm:text-2xl text-plumDark leading-none">00</div>
+                        <div class="text-[10px] font-extrabold uppercase text-emerald-900 mt-1">Secs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="bg-white/95 backdrop-blur-md text-plumDark rounded-[2rem] p-6 sm:p-10 shadow-xl border-4 border-pastelPink">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-pink-100">
                 <div>
@@ -463,6 +508,10 @@
                 <span class="text-xs bg-pastelLavender text-purple-950 font-extrabold px-3.5 py-1.5 rounded-full self-start sm:self-center border border-purple-200">
                     🎂 For Satish Surabhi
                 </span>
+            </div>
+
+            <div id="deadlineClosedNotice" class="hidden mb-5 p-4 rounded-2xl bg-rose-50 border-2 border-rose-200 text-rose-900 text-sm font-bold text-center">
+                ⏰ The submission window closed on 24 Dec 2026 at 11:59 PM. Enjoy browsing the celebration wall below!
             </div>
 
             <form id="wishForm" onsubmit="handleWishSubmit(event)" class="space-y-5">
@@ -554,7 +603,7 @@
                 </div>
 
                 <!-- Submit Button -->
-                <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-roseHeart via-pink-500 to-purple-500 hover:brightness-105 active:scale-[0.99] text-white font-display font-extrabold text-base tracking-wide shadow-lg shadow-pink-300/60 transition-all duration-300 cursor-pointer flex items-center justify-center gap-2">
+                <button id="submitWishBtn" type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-roseHeart via-pink-500 to-purple-500 hover:brightness-105 active:scale-[0.99] text-white font-display font-extrabold text-base tracking-wide shadow-lg shadow-pink-300/60 transition-all duration-300 cursor-pointer flex items-center justify-center gap-2">
                     <span>💌</span>
                     <span>Add Wish to Birthday Wall</span>
                     <span>💖</span>
@@ -617,129 +666,140 @@
     <script>
         // --- Secret Code Set to 25121985 ---
         const SATISH_SECRET_CODE = '25121985';
+        const SUBMISSION_DEADLINE = new Date(2026, 11, 24, 23, 59, 59); // Dec 24, 2026, 11:59:59 PM
+        const SHORTS_VIDEO_ID = '3ggI5-zAh0Q';
+
         let isUnlockedForSatish = false;
         let currentFilter = 'all';
         let uploadedMediaDataUrl = null;
         let uploadedMediaType = null;
+        let isSubmissionClosed = false;
 
-        // --- Ilaiyaraaja-Inspired Melodic Music Engine (Tone.js) ---
+        // --- YouTube Shorts Background Music Engine ---
+        let ytPlayer = null;
+        let ytReady = false;
         let isMusicPlaying = false;
-        let musicLoop = null;
-        let melodySynth = null;
-        let padSynth = null;
         let hasAttemptedAutoPlay = false;
 
-        function setupIlaiyaraajaSynth() {
-            if (melodySynth) return;
-
-            const reverb = new Tone.Reverb({ decay: 3.5, wet: 0.45 }).toDestination();
-
-            // Expressive flute / violin-like lead voice (Mayamalavagowla / Kalyani inspired lyrical phrasing)
-            melodySynth = new Tone.Synth({
-                oscillator: { type: 'sine' },
-                envelope: {
-                    attack: 0.14,
-                    decay: 0.25,
-                    sustain: 0.65,
-                    release: 0.9
-                }
-            }).connect(reverb);
-            melodySynth.volume.value = -9;
-
-            // Warm ambient string pad
-            padSynth = new Tone.PolySynth(Tone.Synth, {
-                oscillator: { type: 'triangle' },
-                envelope: {
-                    attack: 0.8,
-                    decay: 0.5,
-                    sustain: 0.7,
-                    release: 1.8
-                }
-            }).connect(reverb);
-            padSynth.volume.value = -18;
-
-            // Soulful South Indian classical-folk lyrical melody sequence
-            const melodyNotes = [
-                { time: '0:0:0', note: 'E4', dur: '4n' },
-                { time: '0:1:0', note: 'G#4', dur: '8n' },
-                { time: '0:1:2', note: 'A4', dur: '8n' },
-                { time: '0:2:0', note: 'B4', dur: '2n' },
-
-                { time: '1:0:0', note: 'C#5', dur: '4n' },
-                { time: '1:1:0', note: 'B4', dur: '8n' },
-                { time: '1:1:2', note: 'A4', dur: '8n' },
-                { time: '1:2:0', note: 'G#4', dur: '2n' },
-
-                { time: '2:0:0', note: 'A4', dur: '4n' },
-                { time: '2:1:0', note: 'B4', dur: '8n' },
-                { time: '2:1:2', note: 'C#5', dur: '8n' },
-                { time: '2:2:0', note: 'E5', dur: '4n.' },
-                { time: '2:3:2', note: 'D#5', dur: '8n' },
-
-                { time: '3:0:0', note: 'C#5', dur: '4n' },
-                { time: '3:1:0', note: 'B4', dur: '4n' },
-                { time: '3:2:0', note: 'E4', dur: '2n' }
-            ];
-
-            const chordProgression = [
-                { time: '0:0:0', chord: ['E3', 'G#3', 'B3'], dur: '1m' },
-                { time: '1:0:0', chord: ['C#3', 'E3', 'G#3'], dur: '1m' },
-                { time: '2:0:0', chord: ['A2', 'C#3', 'E3'], dur: '1m' },
-                { time: '3:0:0', chord: ['B2', 'D#3', 'F#3'], dur: '1m' }
-            ];
-
-            Tone.Transport.bpm.value = 76;
-
-            new Tone.Part((time, val) => {
-                melodySynth.triggerAttackRelease(val.note, val.dur, time);
-            }, melodyNotes).start(0);
-
-            new Tone.Part((time, val) => {
-                padSynth.triggerAttackRelease(val.chord, val.dur, time);
-            }, chordProgression).start(0);
-
-            Tone.Transport.loop = true;
-            Tone.Transport.loopEnd = '4m';
+        function loadYouTubeAPI() {
+            if (window.YT && window.YT.Player) {
+                initYouTubePlayer();
+                return;
+            }
+            const tag = document.createElement('script');
+            tag.src = 'https://www.youtube.com/iframe_api';
+            document.head.appendChild(tag);
         }
 
-        async function toggleIlaiyaraajaMusic(e) {
+        window.onYouTubeIframeAPIReady = function() {
+            initYouTubePlayer();
+        };
+
+        function initYouTubePlayer() {
+            if (ytPlayer) return;
+            ytPlayer = new YT.Player('ytMusicPlayer', {
+                height: '240',
+                width: '240',
+                videoId: SHORTS_VIDEO_ID,
+                playerVars: {
+                    autoplay: 0,
+                    controls: 0,
+                    loop: 1,
+                    playlist: SHORTS_VIDEO_ID,
+                    playsinline: 1,
+                    rel: 0
+                },
+                events: {
+                    onReady: () => {
+                        ytReady = true;
+                    },
+                    onStateChange: (event) => {
+                        const btn = document.getElementById('musicToggleBtn');
+                        const label = document.getElementById('musicLabel');
+                        if (event.data === YT.PlayerState.PLAYING) {
+                            isMusicPlaying = true;
+                            btn?.classList.add('music-playing', 'bg-pastelLavender');
+                            if (label) label.textContent = 'Playing Short';
+                        } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                            isMusicPlaying = false;
+                            btn?.classList.remove('music-playing');
+                            if (label) label.textContent = 'Shorts BGM';
+                        }
+                    }
+                }
+            });
+        }
+
+        function toggleShortsMusic(e) {
             if (e) e.stopPropagation();
-            if (typeof Tone === 'undefined') return;
-
-            await Tone.start();
-            setupIlaiyaraajaSynth();
-
-            const btn = document.getElementById('musicToggleBtn');
-            const label = document.getElementById('musicLabel');
-
+            if (!ytReady || !ytPlayer) {
+                showToast('🎵', 'Loading YouTube Shorts audio... try again in a second.');
+                return;
+            }
             if (!isMusicPlaying) {
-                Tone.Transport.start();
-                isMusicPlaying = true;
-                btn.classList.add('music-playing', 'bg-pastelLavender');
-                label.textContent = 'Playing Melody';
-                showToast("🎻", "Playing soulful Ilaiyaraaja-inspired background melody!");
+                ytPlayer.unMute();
+                ytPlayer.setVolume(80);
+                ytPlayer.playVideo();
+                showToast('🎵', 'Playing background music from your YouTube Short!');
             } else {
-                Tone.Transport.pause();
-                isMusicPlaying = false;
-                btn.classList.remove('music-playing');
-                label.textContent = 'Ilaiyaraaja Melody';
+                ytPlayer.pauseVideo();
             }
         }
 
-        // Gentle first-interaction start so browser audio policy allows playback smoothly
-        async function autoStartMusicOnce() {
-            if (hasAttemptedAutoPlay || isMusicPlaying || typeof Tone === 'undefined') return;
+        function autoStartMusicOnce() {
+            if (hasAttemptedAutoPlay || isMusicPlaying || !ytReady || !ytPlayer) return;
             hasAttemptedAutoPlay = true;
             try {
-                await Tone.start();
-                setupIlaiyaraajaSynth();
-                Tone.Transport.start();
-                isMusicPlaying = true;
-                const btn = document.getElementById('musicToggleBtn');
-                const label = document.getElementById('musicLabel');
-                if (btn) btn.classList.add('music-playing');
-                if (label) label.textContent = 'Playing Melody';
+                ytPlayer.unMute();
+                ytPlayer.setVolume(80);
+                ytPlayer.playVideo();
             } catch (err) {}
+        }
+
+        // --- Countdown Timer (Before Dec 24, 2026 11:59 PM) ---
+        function updateCountdownTimer() {
+            const now = new Date();
+            const diff = SUBMISSION_DEADLINE.getTime() - now.getTime();
+
+            const daysEl = document.getElementById('cdDays');
+            const hoursEl = document.getElementById('cdHours');
+            const minsEl = document.getElementById('cdMinutes');
+            const secsEl = document.getElementById('cdSeconds');
+            const statusLabel = document.getElementById('deadlineStatusLabel');
+            const closedNotice = document.getElementById('deadlineClosedNotice');
+            const submitBtn = document.getElementById('submitWishBtn');
+            const formInputs = document.querySelectorAll('#wishForm input, #wishForm select, #wishForm textarea');
+
+            if (diff <= 0) {
+                daysEl.textContent = '00';
+                hoursEl.textContent = '00';
+                minsEl.textContent = '00';
+                secsEl.textContent = '00';
+                statusLabel.textContent = 'Submission Window Closed';
+                closedNotice.classList.remove('hidden');
+                isSubmissionClosed = true;
+
+                formInputs.forEach(el => {
+                    if (el.type !== 'hidden') el.disabled = true;
+                });
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
+                    submitBtn.innerHTML = '<span>⏰</span><span>Submissions Closed (After 24 Dec 2026, 11:59 PM)</span>';
+                }
+                return;
+            }
+
+            const totalSeconds = Math.floor(diff / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            daysEl.textContent = String(days).padStart(2, '0');
+            hoursEl.textContent = String(hours).padStart(2, '0');
+            minsEl.textContent = String(minutes).padStart(2, '0');
+            secsEl.textContent = String(seconds).padStart(2, '0');
         }
 
         // --- Ambient Floating Pastel Hearts & Physics Symbols ---
@@ -758,7 +818,7 @@
             }
         }
 
-        // --- Starter Wishes (Revealed when Satish enters 25121985) ---
+        // --- Starter Wishes ---
         let wishes = [
             {
                 id: 1,
@@ -779,7 +839,7 @@
                 relationship: "Family 💖",
                 category: "family",
                 trait: "Dancing & Singing Star 🕺🎤",
-                message: "Happy Birthday to the coolest, most handsome brother with the best dimple in the family! Nobody can match your dance steps, your soulful Ilaiyaraaja humming, or your non-stop funny stories. Thank you for always having our backs. Save a dance and a song for us tonight!",
+                message: "Happy Birthday to the coolest, most handsome brother with the best dimple in the family! Nobody can match your dance steps, your soulful humming, or your non-stop funny stories. Thank you for always having our backs. Save a dance and a song for us tonight!",
                 mediaType: "svg-card",
                 svgVariant: "music",
                 cardTheme: "from-purple-50 to-pink-50/70 border-purple-200",
@@ -926,12 +986,7 @@
         // --- Copy Share Link ---
         function copyShareLink() {
             const url = window.location.href;
-            const tempInput = document.createElement('input');
-            tempInput.value = url;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
+            navigator.clipboard?.writeText(url).catch(() => {});
             showToast("🔗", "Link copied! Share it to add more birthday wishes!");
         }
 
@@ -1014,6 +1069,12 @@
         // --- Form Submission ---
         function handleWishSubmit(event) {
             event.preventDefault();
+
+            if (isSubmissionClosed || new Date() > SUBMISSION_DEADLINE) {
+                updateCountdownTimer();
+                showToast("⏰", "Submissions closed after 24 Dec 2026, 11:59 PM.");
+                return;
+            }
 
             const name = document.getElementById('senderName').value.trim();
             const relationship = document.getElementById('relationship').value;
@@ -1201,7 +1262,6 @@
             wall.innerHTML = filtered.map((post, index) => {
                 const themeClasses = post.cardTheme || "from-pink-50 to-purple-50/70 border-pink-200";
 
-                // ==================== GIFT-WRAPPED VIEW BEFORE SURPRISE REVEAL ====================
                 if (!isUnlockedForSatish) {
                     return `
                     <article class="masonry-item bg-gradient-to-br ${themeClasses} text-plumDark rounded-3xl p-6 shadow-md border-2 transition-all duration-300 relative">
@@ -1234,7 +1294,6 @@
                     `;
                 }
 
-                // ==================== UNWRAPPED VIEW (AFTER ENTERING 25121985) ====================
                 let mediaBlock = '';
                 if (post.mediaType === 'image') {
                     mediaBlock = `
@@ -1266,7 +1325,6 @@
 
                 return `
                 <article class="masonry-item bg-gradient-to-br ${themeClasses} text-plumDark rounded-3xl p-6 shadow-md border-2 hover:shadow-xl transition-all duration-300 relative group">
-                    <!-- Top Author Row -->
                     <div class="flex items-start justify-between gap-2 mb-3">
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-full bg-gradient-to-br from-roseHeart via-pink-400 to-purple-400 flex items-center justify-center font-display font-black text-white text-base shrink-0 shadow-xs">
@@ -1287,40 +1345,37 @@
                         </button>
                     </div>
 
-                    <!-- Trait Tag Pill -->
                     <div class="mb-3">
                         <span class="inline-block px-3 py-1 rounded-full bg-white/90 text-roseHeart border border-pink-200 text-[11px] font-extrabold shadow-2xs">
                             ${escapeHTML(post.trait)}
                         </span>
                     </div>
 
-                    <!-- Optional Media -->
                     ${mediaBlock}
 
-                    <!-- Message Body -->
                     <p class="text-slate-700 text-sm leading-relaxed whitespace-pre-line mb-5 font-medium">
                         ${escapeHTML(post.message)}
                     </p>
 
-                    <!-- Reaction Footer -->
                     ${renderReactionBar(post)}
                 </article>
                 `;
             }).join('');
         }
 
-        // --- XSS Protection Helper ---
         function escapeHTML(str) {
             const div = document.createElement('div');
             div.textContent = str;
             return div.innerHTML;
         }
 
-        // Initialize Wall & Hearts on Load
         window.addEventListener('DOMContentLoaded', () => {
             initAmbientHearts();
             updateLockUI();
             renderWall();
+            updateCountdownTimer();
+            setInterval(updateCountdownTimer, 1000);
+            loadYouTubeAPI();
         });
     </script>
 </body>
