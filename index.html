@@ -80,38 +80,60 @@
                 linear-gradient(180deg, #332D38 0%, #2C2730 55%, #231F27 100%);
         }
 
-        /* Floating Hearts, Stars, Bubbles & Cherries */
+        /* Light Floating Hearts, Cherries & Balloons */
         .floating-particle {
             position: fixed;
-            bottom: -54px;
+            bottom: -64px;
             pointer-events: none;
             z-index: 1;
             animation: riseParticle linear infinite;
             opacity: 0;
         }
-        .particle-bubble {
-            border-radius: 9999px;
-            border: 1.5px solid rgba(251, 191, 36, 0.55);
-            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), rgba(245, 158, 132, 0.18) 55%, rgba(168, 85, 247, 0.22));
-            box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
+        .particle-balloon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .balloon-dome {
+            width: 34px;
+            height: 42px;
+            border-radius: 50% 50% 46% 46% / 55% 55% 40% 40%;
+            box-shadow: inset -6px -7px 12px rgba(0, 0, 0, 0.22), inset 5px 6px 10px rgba(255, 255, 255, 0.35);
+            position: relative;
+        }
+        .balloon-dome::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-bottom: 5px solid currentColor;
+        }
+        .balloon-string {
+            width: 1px;
+            height: 22px;
+            background: rgba(248, 245, 250, 0.32);
+            margin-top: 3px;
         }
         @keyframes riseParticle {
             0% {
-                transform: translateY(0) translateX(0) rotate(-10deg) scale(0.82);
+                transform: translateY(0) translateX(0) rotate(-6deg) scale(0.9);
                 opacity: 0;
             }
-            15% {
-                opacity: 0.85;
+            18% {
+                opacity: 0.45;
             }
-            50% {
-                transform: translateY(-55vh) translateX(var(--drift, 28px)) rotate(14deg) scale(1.06);
-                opacity: 0.78;
+            55% {
+                transform: translateY(-55vh) translateX(var(--drift, 20px)) rotate(7deg) scale(1);
+                opacity: 0.4;
             }
-            85% {
-                opacity: 0.55;
+            88% {
+                opacity: 0.25;
             }
             100% {
-                transform: translateY(-114vh) translateX(calc(var(--drift, 28px) * -0.5)) rotate(28deg) scale(1.16);
+                transform: translateY(-115vh) translateX(calc(var(--drift, 20px) * -0.4)) rotate(12deg) scale(1.05);
                 opacity: 0;
             }
         }
@@ -211,14 +233,14 @@
         <div id="ytMusicPlayer"></div>
     </div>
 
-    <!-- Ambient Floating Hearts, Stars, Bubbles & Cherries -->
+    <!-- Ambient Light Floating Hearts, Cherries & Balloons -->
     <div id="ambientParticles" aria-hidden="true"></div>
 
     <!-- ==================== SURPRISE REVEAL CODE MODAL ==================== -->
     <div id="revealOverlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/65 backdrop-blur-xl p-6 text-center transition-opacity duration-500">
         <div id="codeModalBox" class="max-w-md w-full bg-charcoalCard border-2 border-amber-400/45 rounded-[2rem] p-7 sm:p-9 shadow-2xl relative overflow-hidden">
             <div class="absolute -top-3 -left-3 text-3xl opacity-80 animate-float emoji-natural">🍒</div>
-            <div class="absolute -bottom-3 -right-3 text-3xl opacity-80 animate-float-delayed emoji-natural">⭐</div>
+            <div class="absolute -bottom-3 -right-3 text-3xl opacity-80 animate-float-delayed emoji-natural">🎈</div>
 
             <span class="inline-block px-4 py-1.5 rounded-full bg-purple-950/80 text-amber-300 font-display font-extrabold text-xs uppercase tracking-widest mb-3 border border-amber-400/35">
                 ✨ Birthday Surprise Vault
@@ -307,13 +329,13 @@
     <section class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden z-10">
         <!-- Floating Physics Equations & Charms -->
         <div class="hidden sm:flex items-center justify-center absolute top-8 left-8 px-4 py-2 rounded-2xl bg-charcoalCard/95 border border-amber-400/35 shadow-md text-amber-300 font-serifMath italic font-semibold text-lg animate-float select-none">
-            E = mc² <span class="emoji-natural ml-1">⭐</span>
+            E = mc² <span class="emoji-natural ml-1">🎈</span>
         </div>
         <div class="hidden sm:flex items-center justify-center absolute top-14 right-10 px-4 py-2 rounded-2xl bg-charcoalCard/95 border border-purple-400/35 shadow-md text-purple-200 font-serifMath italic font-semibold text-base animate-float-delayed select-none">
             iℏ ∂Ψ/∂t = ĤΨ <span class="emoji-natural ml-1">🍒</span>
         </div>
         <div class="hidden md:flex items-center justify-center absolute bottom-12 left-16 px-3.5 py-1.5 rounded-2xl bg-charcoalCard/95 border border-orange-300/35 shadow-md text-orange-200 font-serifMath italic font-semibold text-base animate-float-delayed select-none">
-            F = ma <span class="emoji-natural ml-1">🫧</span>
+            F = ma <span class="emoji-natural ml-1">❤️</span>
         </div>
         <div class="hidden md:block absolute bottom-10 right-20 text-4xl opacity-90 animate-float select-none emoji-natural">🎂</div>
 
@@ -321,7 +343,7 @@
             <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-charcoalCard border border-amber-400/35 text-amber-300 text-xs sm:text-sm font-extrabold mb-6 shadow-sm">
                 <span class="emoji-natural">🍒</span>
                 <span>Celebrating Our Dimple Handsome!</span>
-                <span class="emoji-natural">⭐</span>
+                <span class="emoji-natural">🎈</span>
             </div>
 
             <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-inkLight mb-5 leading-[1.1]">
@@ -369,7 +391,7 @@
             </div>
 
             <p id="heroDeadlineText" class="text-inkMuted text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
-                Where the laws of physics meet rhythm, melody, and a million-dollar dimple smile! Leave a birthday wish, photo, or video to wish <strong class="text-amber-300">Satish Surabhi</strong>. <span class="emoji-natural">⭐🍒</span>
+                Where the laws of physics meet rhythm, melody, and a million-dollar dimple smile! Leave a birthday wish, photo, or video to wish <strong class="text-amber-300">Satish Surabhi</strong>. <span class="emoji-natural">🎈🍒</span>
             </p>
 
             <!-- Primary CTA Buttons -->
@@ -380,8 +402,8 @@
                 </a>
 
                 <button onclick="triggerHeartShower()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-charcoalCard hover:bg-[#433C4B] active:scale-95 text-amber-300 border-2 border-amber-400/45 font-display font-extrabold text-base shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
-                    <span class="emoji-natural">🍒🫧</span>
-                    <span>Celebrate With Bubbles & Stars!</span>
+                    <span class="emoji-natural">🍒🎈</span>
+                    <span>Celebrate With Hearts & Balloons!</span>
                 </button>
             </div>
         </div>
@@ -390,7 +412,7 @@
     <!-- ==================== SATISH SURABHI'S SPOTLIGHT TRAIT CARDS ==================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 relative z-10">
         <div class="text-center mb-8">
-            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-300">🍒⭐ All The Reasons We Adore Him ⭐🍒</span>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-300">🍒🎈 All The Reasons We Adore Him 🎈🍒</span>
             <h2 class="font-display text-2xl sm:text-3xl font-black text-inkLight mt-1">
                 What Makes Satish Surabhi Extraordinary
             </h2>
@@ -406,7 +428,7 @@
                         <h3 class="font-display font-extrabold text-lg text-inkLight">Professor of Physics</h3>
                         <p class="font-serifMath italic font-semibold text-sm text-amber-300 mt-1">E = mc² &nbsp;•&nbsp; F = ma</p>
                         <p class="text-xs text-inkMuted mt-1.5 font-medium">Turning complex laws of the universe into pure wonder</p>
-                        <span class="mt-3 text-[11px] text-amber-300 font-bold bg-amber-400/15 border border-amber-400/30 px-3 py-1 rounded-full">Tap to flip ⭐</span>
+                        <span class="mt-3 text-[11px] text-amber-300 font-bold bg-amber-400/15 border border-amber-400/30 px-3 py-1 rounded-full">Tap to flip 🎈</span>
                     </div>
                     <div class="flip-back bg-gradient-to-br from-amber-500 to-orange-500 text-[#231914] p-6 flex flex-col items-center justify-center text-center shadow-xl">
                         <h4 class="font-display font-black text-base mb-2">Master of Space, Time & Minds! 🌌</h4>
@@ -460,7 +482,7 @@
                         <span class="text-4xl mb-2 emoji-natural">💝🏡</span>
                         <h3 class="font-display font-extrabold text-lg text-inkLight">Heart of Gold</h3>
                         <p class="text-xs text-inkMuted mt-2 font-medium">Honest, helpful & deeply devoted to family and friends</p>
-                        <span class="mt-4 text-[11px] text-violet-200 font-bold bg-violet-500/20 border border-violet-300/35 px-3 py-1 rounded-full">Tap to flip 🫧</span>
+                        <span class="mt-4 text-[11px] text-violet-200 font-bold bg-violet-500/20 border border-violet-300/35 px-3 py-1 rounded-full">Tap to flip ❤️</span>
                     </div>
                     <div class="flip-back bg-gradient-to-br from-purple-800 via-fuchsia-700 to-amber-600 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
                         <h4 class="font-display font-black text-base mb-2">Loved Beyond Measure! ❤️</h4>
@@ -667,7 +689,7 @@
     <!-- ==================== FOOTER ==================== -->
     <footer class="border-t border-white/10 bg-[#231F27]/90 backdrop-blur-sm py-8 px-4 text-center text-inkMuted text-xs relative z-10">
         <p class="font-display font-black text-inkLight text-base mb-1">
-            Made With Loads of Love <span class="emoji-natural">🍒⭐🫧</span> for Satish Surabhi
+            Made With Loads of Love <span class="emoji-natural">🍒❤️🎈</span> for Satish Surabhi
         </p>
         <p class="font-serifMath italic text-sm text-amber-300 mb-1">
             "In all of space and time (<span class="font-semibold">E = mc²</span>), there is no one quite like you!"
@@ -843,26 +865,36 @@
             secsEl.textContent = String(seconds).padStart(2, '0');
         }
 
-        // --- Ambient Floating Hearts, Stars, Bubbles & Cherries ---
+        // --- Ambient Light Floating Hearts, Cherries & Balloons ---
+        const BALLOON_PALETTE = [
+            { dome: 'linear-gradient(145deg, #FDE68A, #F59E0B)', knot: '#F59E0B' },
+            { dome: 'linear-gradient(145deg, #FDBA74, #F59E84)', knot: '#F59E84' },
+            { dome: 'linear-gradient(145deg, #D8B4FE, #9333EA)', knot: '#9333EA' },
+        ];
+
         function spawnParticle(container, extraDelay = 0) {
             const roll = Math.random();
             const el = document.createElement('div');
-            el.style.left = `${Math.random() * 97}%`;
-            el.style.setProperty('--drift', `${(Math.random() - 0.5) * 95}px`);
-            const duration = 6.5 + Math.random() * 8.5;
+            el.style.left = `${Math.random() * 96}%`;
+            el.style.setProperty('--drift', `${(Math.random() - 0.5) * 60}px`);
+            const duration = 11 + Math.random() * 8;
             el.style.animationDuration = `${duration}s`;
             el.style.animationDelay = `${extraDelay}s`;
 
-            if (roll < 0.28) {
-                const size = 16 + Math.random() * 24;
-                el.className = 'floating-particle particle-bubble';
-                el.style.width = `${size}px`;
-                el.style.height = `${size}px`;
+            if (roll < 0.42) {
+                const palette = BALLOON_PALETTE[Math.floor(Math.random() * BALLOON_PALETTE.length)];
+                const scale = 0.72 + Math.random() * 0.28;
+                el.className = 'floating-particle particle-balloon';
+                el.style.transform = `scale(${scale})`;
+                el.innerHTML = `
+                    <div class="balloon-dome" style="background: ${palette.dome}; color: ${palette.knot};"></div>
+                    <div class="balloon-string"></div>
+                `;
             } else {
-                const glyphs = ['🍒', '⭐', '✨', '❤️', '🌟', '💕'];
+                const glyphs = ['🍒', '❤️', '💕'];
                 el.className = 'floating-particle select-none emoji-natural';
                 el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-                el.style.fontSize = `${16 + Math.random() * 18}px`;
+                el.style.fontSize = `${16 + Math.random() * 10}px`;
             }
 
             container.appendChild(el);
@@ -871,15 +903,15 @@
         function initAmbientParticles() {
             const container = document.getElementById('ambientParticles');
             container.innerHTML = '';
-            for (let i = 0; i < 36; i++) {
-                spawnParticle(container, Math.random() * 9);
+            for (let i = 0; i < 18; i++) {
+                spawnParticle(container, Math.random() * 12);
             }
             setInterval(() => {
-                if (container.childElementCount > 64) {
+                if (container.childElementCount > 32) {
                     container.removeChild(container.firstElementChild);
                 }
                 spawnParticle(container, 0);
-            }, 900);
+            }, 1900);
         }
 
         // --- Starter Wishes ---
@@ -1030,8 +1062,8 @@
         // --- Confetti & Particle Shower ---
         function triggerHeartShower() {
             const container = document.getElementById('ambientParticles');
-            for (let i = 0; i < 14; i++) {
-                spawnParticle(container, i * 0.08);
+            for (let i = 0; i < 8; i++) {
+                spawnParticle(container, i * 0.14);
             }
 
             const celebrationColors = ['#FBBF24', '#F59E0B', '#F59E84', '#A855F7', '#C084FC', '#FDE68A'];
@@ -1246,7 +1278,7 @@
                     <svg viewBox="0 0 240 100" class="w-full h-full">
                         <circle cx="50" cy="50" r="32" fill="#A855F7" opacity="0.22"/>
                         <circle cx="190" cy="50" r="32" fill="#FBBF24" opacity="0.22"/>
-                        <text x="120" y="46" text-anchor="middle" font-size="28">🍒🏡⭐</text>
+                        <text x="120" y="46" text-anchor="middle" font-size="28">🍒🏡🎈</text>
                         <text x="120" y="74" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="12" fill="#FDE68A">
                             ENDLESS FAMILY LOVE & BLESSINGS
                         </text>
