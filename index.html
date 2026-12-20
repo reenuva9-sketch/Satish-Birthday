@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday, Satish Surabhi! 🩷🎂</title>
+    <title>Happy Birthday, Satish Surabhi! 🍒🎂</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Outfit, Plus Jakarta Sans & Playfair Display for elegant equations -->
@@ -23,21 +23,17 @@
                         serifMath: ['Playfair Display', 'serif'],
                     },
                     colors: {
-                        pastelPink: '#FFD6E8',
-                        pastelPeach: '#FFE5D9',
-                        pastelMint: '#D8F3DC',
-                        pastelLavender: '#EDE9FE',
-                        pastelSky: '#DBEAFE',
-                        pastelButter: '#FEF3C7',
-                        roseHeart: '#EC4899',
-                        berryText: '#5B21B6',
-                        plumDark: '#3B1E6D',
+                        cherryRose: '#BE123C',
+                        coralPop: '#F43F5E',
+                        champagneGold: '#D97706',
+                        creamCard: '#FFFDF9',
+                        inkDeep: '#1E1B4B',
+                        inkSoft: '#475569',
                     },
                     animation: {
                         'float': 'float 4.5s ease-in-out infinite',
                         'float-delayed': 'float 5.2s ease-in-out 1.5s infinite',
                         'heart-beat': 'heartBeat 1.6s ease-in-out infinite',
-                        'spin-slow': 'spin 8s linear infinite',
                     },
                     keyframes: {
                         float: {
@@ -58,55 +54,60 @@
 
     <style>
         body {
-            background-color: #EEF6FF;
-            color: #3B1E6D;
+            background-color: #FFF9F5;
+            color: #1E1B4B;
             overflow-x: hidden;
         }
 
-        /* Keep emojis in their natural pink/gold/cake colors instead of gradient text clipping */
+        /* Keep emojis in their natural colors */
         .emoji-natural {
             -webkit-text-fill-color: initial;
             background: none;
             font-style: normal;
         }
 
-        /* Dreamy Twilight Sky-Blue Background with Soft Lavender & Blush Glows */
-        .bg-pastel-love {
+        /* Warm Editorial Cream, Soft Rose & Champagne Background */
+        .bg-editorial-celebration {
             background:
-                radial-gradient(circle at 12% 10%, rgba(147, 197, 253, 0.55) 0%, transparent 45%),
-                radial-gradient(circle at 88% 16%, rgba(216, 180, 254, 0.45) 0%, transparent 46%),
-                radial-gradient(circle at 18% 68%, rgba(186, 230, 253, 0.55) 0%, transparent 50%),
-                radial-gradient(circle at 85% 82%, rgba(251, 207, 232, 0.38) 0%, transparent 46%),
-                linear-gradient(180deg, #E6F2FF 0%, #F1F6FF 52%, #EDF2FF 100%);
+                radial-gradient(circle at 10% 10%, rgba(251, 113, 133, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 90% 16%, rgba(251, 191, 36, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 22% 72%, rgba(253, 164, 175, 0.15) 0%, transparent 48%),
+                radial-gradient(circle at 86% 84%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
+                linear-gradient(180deg, #FFFBF7 0%, #FFF5F6 55%, #FAF7FF 100%);
         }
 
-        /* Floating & Flying Light-Pink Hearts */
-        .floating-heart {
+        /* Floating Hearts, Stars, Bubbles & Cherries */
+        .floating-particle {
             position: fixed;
-            bottom: -44px;
+            bottom: -54px;
             pointer-events: none;
             z-index: 1;
-            animation: riseHeart linear infinite;
+            animation: riseParticle linear infinite;
             opacity: 0;
-            filter: drop-shadow(0 2px 6px rgba(244, 114, 182, 0.25));
         }
-        @keyframes riseHeart {
+        .particle-bubble {
+            border-radius: 9999px;
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(251, 113, 133, 0.16) 60%, rgba(56, 189, 248, 0.22));
+            box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.8), 0 4px 12px rgba(190, 18, 60, 0.08);
+        }
+        @keyframes riseParticle {
             0% {
-                transform: translateY(0) translateX(0) rotate(-8deg) scale(0.85);
+                transform: translateY(0) translateX(0) rotate(-10deg) scale(0.82);
                 opacity: 0;
             }
             15% {
-                opacity: 0.8;
+                opacity: 0.85;
             }
             50% {
-                transform: translateY(-55vh) translateX(var(--drift, 24px)) rotate(14deg) scale(1.08);
-                opacity: 0.72;
+                transform: translateY(-55vh) translateX(var(--drift, 28px)) rotate(14deg) scale(1.06);
+                opacity: 0.78;
             }
             85% {
                 opacity: 0.55;
             }
             100% {
-                transform: translateY(-112vh) translateX(calc(var(--drift, 24px) * -0.5)) rotate(28deg) scale(1.18);
+                transform: translateY(-114vh) translateX(calc(var(--drift, 28px) * -0.5)) rotate(28deg) scale(1.16);
                 opacity: 0;
             }
         }
@@ -183,45 +184,45 @@
             100% { height: 14px; }
         }
 
-        /* Custom lavender-pink scrollbar */
+        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 9px;
         }
         ::-webkit-scrollbar-track {
-            background: #E8F1FF;
+            background: #FFF1F2;
         }
         ::-webkit-scrollbar-thumb {
-            background: #C084FC;
+            background: #FDA4AF;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #EC4899;
+            background: #E11D48;
         }
     </style>
 </head>
-<body class="bg-pastel-love font-sans antialiased selection:bg-purple-200 selection:text-plumDark relative">
+<body class="bg-editorial-celebration font-sans antialiased selection:bg-rose-200 selection:text-inkDeep relative">
 
     <!-- Offscreen YouTube Shorts Player Container (keeps >=200px viewport for IFrame API) -->
     <div style="position: fixed; left: -9999px; top: -9999px; width: 240px; height: 240px; overflow: hidden; pointer-events: none;" aria-hidden="true">
         <div id="ytMusicPlayer"></div>
     </div>
 
-    <!-- Ambient Floating & Flying Light-Pink Hearts Container -->
-    <div id="ambientHearts" aria-hidden="true"></div>
+    <!-- Ambient Floating Hearts, Stars, Bubbles & Cherries -->
+    <div id="ambientParticles" aria-hidden="true"></div>
 
     <!-- ==================== SURPRISE REVEAL CODE MODAL ==================== -->
-    <div id="revealOverlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-sky-100/85 backdrop-blur-xl p-6 text-center transition-opacity duration-500">
-        <div id="codeModalBox" class="max-w-md w-full bg-white/95 border-4 border-purple-200 rounded-[2rem] p-7 sm:p-9 shadow-2xl relative overflow-hidden">
-            <div class="absolute -top-4 -left-4 text-3xl opacity-70 animate-float emoji-natural">🩷</div>
-            <div class="absolute -bottom-4 -right-4 text-3xl opacity-70 animate-float-delayed emoji-natural">🎂</div>
+    <div id="revealOverlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-slate-900/35 backdrop-blur-xl p-6 text-center transition-opacity duration-500">
+        <div id="codeModalBox" class="max-w-md w-full bg-creamCard border-2 border-rose-200 rounded-[2rem] p-7 sm:p-9 shadow-2xl relative overflow-hidden">
+            <div class="absolute -top-3 -left-3 text-3xl opacity-75 animate-float emoji-natural">🍒</div>
+            <div class="absolute -bottom-3 -right-3 text-3xl opacity-75 animate-float-delayed emoji-natural">⭐</div>
 
-            <span class="inline-block px-4 py-1.5 rounded-full bg-purple-100 text-purple-700 font-display font-extrabold text-xs uppercase tracking-widest mb-3 border border-purple-200">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-rose-100 text-cherryRose font-display font-extrabold text-xs uppercase tracking-widest mb-3 border border-rose-200">
                 ✨ Birthday Surprise Vault
             </span>
-            <h2 class="font-display text-2xl sm:text-3xl font-black text-plumDark mb-2">
+            <h2 class="font-display text-2xl sm:text-3xl font-black text-inkDeep mb-2">
                 Happy Birthday, Satish! <span class="emoji-natural">🎂</span>
             </h2>
-            <p class="text-purple-800/80 text-xs sm:text-sm mb-5 leading-relaxed">
+            <p class="text-slate-600 text-xs sm:text-sm mb-5 leading-relaxed">
                 Enter your special birthday passkey to unwrap all the heartfelt messages, photos, videos, and music waiting for you.
             </p>
 
@@ -229,19 +230,19 @@
                 <div>
                     <input type="password" id="secretCodeInput" inputmode="numeric" maxlength="12" required
                         placeholder="••••••••"
-                        class="w-full text-center tracking-[0.35em] font-display font-black text-xl px-4 py-3.5 rounded-2xl bg-sky-50/70 border-2 border-purple-200 focus:border-pink-400 focus:bg-white focus:outline-none text-plumDark transition">
-                    <p id="codeErrorMsg" class="hidden text-xs font-bold text-pink-600 mt-2">
+                        class="w-full text-center tracking-[0.35em] font-display font-black text-xl px-4 py-3.5 rounded-2xl bg-white border-2 border-rose-200 focus:border-cherryRose focus:outline-none text-inkDeep transition">
+                    <p id="codeErrorMsg" class="hidden text-xs font-bold text-cherryRose mt-2">
                         ❌ Incorrect passkey! Please try again.
                     </p>
                 </div>
 
-                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-500 to-pink-500 hover:brightness-105 active:scale-95 text-white font-display font-extrabold text-base shadow-lg shadow-purple-300/60 flex items-center justify-center gap-2 transition cursor-pointer">
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cherryRose to-amber-600 hover:brightness-105 active:scale-95 text-white font-display font-extrabold text-base shadow-lg shadow-rose-200/80 flex items-center justify-center gap-2 transition cursor-pointer">
                     <span>🎁</span>
                     <span>Unwrap Birthday Wishes</span>
                 </button>
             </form>
 
-            <button onclick="closeRevealMode()" class="mt-5 block mx-auto text-xs text-purple-500 hover:text-pink-500 underline cursor-pointer">
+            <button onclick="closeRevealMode()" class="mt-5 block mx-auto text-xs text-slate-500 hover:text-cherryRose underline cursor-pointer">
                 Cancel
             </button>
         </div>
@@ -249,32 +250,32 @@
 
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 max-w-md transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-white/95 text-plumDark px-5 py-3.5 rounded-2xl shadow-xl border-2 border-purple-200 flex items-center gap-3 font-semibold text-sm">
-            <span id="toastIcon" class="text-xl shrink-0 emoji-natural">🩷</span>
+        <div class="bg-white text-inkDeep px-5 py-3.5 rounded-2xl shadow-xl border-2 border-rose-200 flex items-center gap-3 font-semibold text-sm">
+            <span id="toastIcon" class="text-xl shrink-0 emoji-natural">🍒</span>
             <span id="toastMsg">Notification</span>
         </div>
     </div>
 
     <!-- ==================== TOP BAR ==================== -->
-    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-200/80 shadow-sm">
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-rose-200/70 shadow-2xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
             <!-- Brand / Title -->
             <div class="flex items-center gap-2.5">
-                <span class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-100 via-purple-100 to-pink-100 border border-purple-200 flex items-center justify-center text-xl shadow-sm animate-heart-beat emoji-natural">
-                    🩷
+                <span class="w-10 h-10 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-xl shadow-2xs animate-heart-beat emoji-natural">
+                    🍒
                 </span>
                 <div>
-                    <span class="font-display font-black text-plumDark tracking-tight text-base sm:text-lg block leading-none">
+                    <span class="font-display font-black text-inkDeep tracking-tight text-base sm:text-lg block leading-none">
                         Satish Surabhi <span class="emoji-natural">🎂</span>
                     </span>
-                    <span class="text-[11px] text-purple-600 font-bold">Professor of Physics • Dancer • Singer • Dimple Charm</span>
+                    <span class="text-[11px] text-cherryRose font-bold">Professor of Physics • Dancer • Singer • Dimple Charm</span>
                 </div>
             </div>
 
             <!-- Action Controls -->
             <div class="flex items-center gap-2 sm:gap-2.5">
                 <!-- Reveal-Only Background Music Toggle -->
-                <button id="musicToggleBtn" onclick="toggleShortsMusic(event)" class="hidden px-3.5 py-2 rounded-xl bg-purple-100/90 hover:bg-purple-200/90 active:scale-95 text-purple-900 text-xs sm:text-sm font-bold items-center gap-2 transition cursor-pointer border border-purple-200 shadow-2xs" title="Play or pause background music">
+                <button id="musicToggleBtn" onclick="toggleShortsMusic(event)" class="hidden px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-950 text-xs sm:text-sm font-bold items-center gap-2 transition cursor-pointer border border-amber-200 shadow-2xs" title="Play or pause background music">
                     <span id="musicIcon">🎵</span>
                     <span class="hidden md:inline" id="musicLabel">Music</span>
                     <span class="flex items-end gap-0.5 h-3.5" id="eqContainer">
@@ -284,13 +285,13 @@
                     </span>
                 </button>
 
-                <button onclick="copyShareLink()" class="px-3.5 py-2 rounded-xl bg-sky-100/90 hover:bg-sky-200/80 active:scale-95 text-purple-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer border border-sky-200">
+                <button onclick="copyShareLink()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 active:scale-95 text-inkDeep text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer border border-slate-200">
                     <span>🔗</span>
                     <span class="hidden sm:inline">Share</span>
                 </button>
 
                 <!-- Dynamic Surprise Reveal Button -->
-                <button id="revealNavBtn" onclick="handleRevealButtonClick()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 via-purple-500 to-pink-500 hover:brightness-105 active:scale-95 text-white text-xs sm:text-sm font-display font-extrabold flex items-center gap-1.5 shadow-md shadow-purple-300/50 transition cursor-pointer">
+                <button id="revealNavBtn" onclick="handleRevealButtonClick()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cherryRose to-amber-600 hover:brightness-105 active:scale-95 text-white text-xs sm:text-sm font-display font-extrabold flex items-center gap-1.5 shadow-md shadow-rose-200/70 transition cursor-pointer">
                     <span id="revealNavIcon">🎁</span>
                     <span id="revealNavText">Surprise Reveal</span>
                 </button>
@@ -300,83 +301,83 @@
 
     <!-- ==================== HERO SECTION ==================== -->
     <section class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden z-10">
-        <!-- Floating Physics Equations & Pink Hearts -->
-        <div class="hidden sm:flex items-center justify-center absolute top-8 left-8 px-4 py-2 rounded-2xl bg-white/85 backdrop-blur-xs border border-sky-200 shadow-sm text-purple-700 font-serifMath italic font-semibold text-lg animate-float select-none">
-            E = mc² <span class="emoji-natural ml-1">✨</span>
+        <!-- Floating Physics Equations & Charms -->
+        <div class="hidden sm:flex items-center justify-center absolute top-8 left-8 px-4 py-2 rounded-2xl bg-white/90 border border-rose-200 shadow-2xs text-inkDeep font-serifMath italic font-semibold text-lg animate-float select-none">
+            E = mc² <span class="emoji-natural ml-1">⭐</span>
         </div>
-        <div class="hidden sm:flex items-center justify-center absolute top-14 right-10 px-4 py-2 rounded-2xl bg-white/85 backdrop-blur-xs border border-purple-200 shadow-sm text-purple-700 font-serifMath italic font-semibold text-base animate-float-delayed select-none">
-            iℏ ∂Ψ/∂t = ĤΨ <span class="emoji-natural ml-1">🩷</span>
+        <div class="hidden sm:flex items-center justify-center absolute top-14 right-10 px-4 py-2 rounded-2xl bg-white/90 border border-amber-200 shadow-2xs text-amber-900 font-serifMath italic font-semibold text-base animate-float-delayed select-none">
+            iℏ ∂Ψ/∂t = ĤΨ <span class="emoji-natural ml-1">🍒</span>
         </div>
-        <div class="hidden md:flex items-center justify-center absolute bottom-12 left-16 px-3.5 py-1.5 rounded-2xl bg-white/85 backdrop-blur-xs border border-pink-200 shadow-sm text-pink-600 font-serifMath italic font-semibold text-base animate-float-delayed select-none">
-            F = ma <span class="emoji-natural ml-1">🌸</span>
+        <div class="hidden md:flex items-center justify-center absolute bottom-12 left-16 px-3.5 py-1.5 rounded-2xl bg-white/90 border border-rose-200 shadow-2xs text-cherryRose font-serifMath italic font-semibold text-base animate-float-delayed select-none">
+            F = ma <span class="emoji-natural ml-1">🫧</span>
         </div>
         <div class="hidden md:block absolute bottom-10 right-20 text-4xl opacity-90 animate-float select-none emoji-natural">🎂</div>
 
         <div class="max-w-4xl mx-auto text-center relative z-10">
-            <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border-2 border-purple-200 text-purple-700 text-xs sm:text-sm font-extrabold mb-6 shadow-sm">
-                <span class="emoji-natural">🩷</span>
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white border border-rose-200 text-cherryRose text-xs sm:text-sm font-extrabold mb-6 shadow-2xs">
+                <span class="emoji-natural">🍒</span>
                 <span>Celebrating Our Dimple Handsome!</span>
-                <span class="emoji-natural">🎂</span>
+                <span class="emoji-natural">⭐</span>
             </div>
 
-            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-plumDark mb-5 leading-[1.1]">
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-inkDeep mb-5 leading-[1.1]">
                 Happy Birthday,
                 <span class="block mt-1 pb-1">
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-700 via-purple-500 to-pink-500">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cherryRose via-coralPop to-champagneGold">
                         Satish Surabhi!
                     </span>
-                    <span class="emoji-natural"> 🩷🎂</span>
+                    <span class="emoji-natural"> 🍒🎂</span>
                 </span>
             </h1>
 
             <!-- Elegant Physics Equation Ribbon -->
-            <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 px-5 py-2.5 rounded-2xl bg-white/85 border border-purple-200/90 shadow-xs mb-6">
-                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-purple-700" title="Mass-Energy Equivalence">
+            <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 px-5 py-2.5 rounded-2xl bg-white/90 border border-slate-200/90 shadow-2xs mb-6">
+                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-inkDeep" title="Mass-Energy Equivalence">
                     E = mc²
                 </span>
-                <span class="text-pink-300">•</span>
-                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-indigo-700" title="Newton's Second Law">
+                <span class="text-rose-300">•</span>
+                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-amber-800" title="Newton's Second Law">
                     F = ma
                 </span>
-                <span class="text-pink-300">•</span>
-                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-purple-700" title="Schrödinger Wave Equation">
+                <span class="text-rose-300">•</span>
+                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-cherryRose" title="Schrödinger Wave Equation">
                     iℏ ∂Ψ/∂t = ĤΨ
                 </span>
             </div>
 
-            <!-- Dreamy Sky, Lavender & Pink Personality Badges -->
+            <!-- Crisp Editorial Personality Badges -->
             <div class="flex flex-wrap items-center justify-center gap-2.5 max-w-2xl mx-auto mb-7">
-                <span class="px-3.5 py-1.5 rounded-full bg-sky-100/90 text-purple-900 font-bold text-xs sm:text-sm border border-sky-200 shadow-xs">
+                <span class="px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-950 font-bold text-xs sm:text-sm border border-amber-200">
                     ⚛️ Professor of Physics
                 </span>
-                <span class="px-3.5 py-1.5 rounded-full bg-purple-100/90 text-purple-900 font-bold text-xs sm:text-sm border border-purple-200 shadow-xs">
+                <span class="px-3.5 py-1.5 rounded-full bg-rose-50 text-rose-950 font-bold text-xs sm:text-sm border border-rose-200">
                     🕺 Passionate Dancer
                 </span>
-                <span class="px-3.5 py-1.5 rounded-full bg-pink-100/90 text-purple-900 font-bold text-xs sm:text-sm border border-pink-200 shadow-xs">
+                <span class="px-3.5 py-1.5 rounded-full bg-sky-50 text-sky-950 font-bold text-xs sm:text-sm border border-sky-200">
                     🎤 Melodious Singer
                 </span>
-                <span class="px-3.5 py-1.5 rounded-full bg-fuchsia-100/80 text-purple-900 font-bold text-xs sm:text-sm border border-fuchsia-200 shadow-xs">
+                <span class="px-3.5 py-1.5 rounded-full bg-pink-50 text-pink-950 font-bold text-xs sm:text-sm border border-pink-200">
                     😍 Dimple Handsome
                 </span>
-                <span class="px-3.5 py-1.5 rounded-full bg-indigo-100/80 text-purple-900 font-bold text-xs sm:text-sm border border-indigo-200 shadow-xs">
-                    💝 Pure Heart
+                <span class="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-950 font-bold text-xs sm:text-sm border border-emerald-200">
+                    🍒 Pure Heart
                 </span>
             </div>
 
-            <p id="heroDeadlineText" class="text-purple-900/80 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
-                Where the laws of physics meet rhythm, melody, and a million-dollar dimple smile! Leave a birthday wish, photo, or video to wish <strong class="text-purple-700">Satish Surabhi</strong>. <span class="emoji-natural">✨🩷</span>
+            <p id="heroDeadlineText" class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
+                Where the laws of physics meet rhythm, melody, and a million-dollar dimple smile! Leave a birthday wish, photo, or video to wish <strong class="text-cherryRose">Satish Surabhi</strong>. <span class="emoji-natural">⭐🍒</span>
             </p>
 
             <!-- Primary CTA Buttons -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
-                <a href="#post-wish-section" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-500 to-pink-500 hover:brightness-105 active:scale-95 text-white font-display font-extrabold text-base shadow-lg shadow-purple-300/60 flex items-center justify-center gap-2 transition">
+                <a href="#post-wish-section" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-cherryRose to-amber-600 hover:brightness-105 active:scale-95 text-white font-display font-extrabold text-base shadow-lg shadow-rose-200/80 flex items-center justify-center gap-2 transition">
                     <span>💌</span>
                     <span>Send a Birthday Wish</span>
                 </a>
 
-                <button onclick="triggerHeartShower()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/90 hover:bg-purple-50 active:scale-95 text-purple-700 border-2 border-purple-200 font-display font-extrabold text-base shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
-                    <span class="emoji-natural">🩷</span>
-                    <span>Celebrate With Hearts!</span>
+                <button onclick="triggerHeartShower()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-rose-50 active:scale-95 text-cherryRose border-2 border-rose-200 font-display font-extrabold text-base shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                    <span class="emoji-natural">🍒🫧</span>
+                    <span>Celebrate With Bubbles & Stars!</span>
                 </button>
             </div>
         </div>
@@ -385,25 +386,25 @@
     <!-- ==================== SATISH SURABHI'S SPOTLIGHT TRAIT CARDS ==================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 relative z-10">
         <div class="text-center mb-8">
-            <span class="text-xs font-extrabold uppercase tracking-widest text-purple-600">🩷 All The Reasons We Adore Him 🩷</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-black text-plumDark mt-1">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-cherryRose">🍒⭐ All The Reasons We Adore Him ⭐🍒</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-black text-inkDeep mt-1">
                 What Makes Satish Surabhi Extraordinary
             </h2>
-            <p class="text-purple-700/75 text-xs sm:text-sm mt-1">Tap or hover any card to reveal more ✨</p>
+            <p class="text-slate-500 text-xs sm:text-sm mt-1">Tap or hover any card to reveal more ✨</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <!-- Trait 1 -->
             <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
-                    <div class="flip-front bg-gradient-to-br from-sky-100 via-indigo-50 to-white border-2 border-sky-200 p-6 flex flex-col items-center justify-center text-center shadow-md">
+                    <div class="flip-front bg-creamCard border-2 border-amber-200 p-6 flex flex-col items-center justify-center text-center shadow-sm">
                         <span class="text-4xl mb-2 emoji-natural">⚛️🔭</span>
-                        <h3 class="font-display font-extrabold text-lg text-plumDark">Professor of Physics</h3>
-                        <p class="font-serifMath italic font-semibold text-sm text-purple-700 mt-1">E = mc² &nbsp;•&nbsp; F = ma</p>
-                        <p class="text-xs text-purple-800/75 mt-1.5 font-medium">Turning complex laws of the universe into pure wonder</p>
-                        <span class="mt-3 text-[11px] text-purple-700 font-bold bg-white/90 px-3 py-1 rounded-full">Tap to flip ✨</span>
+                        <h3 class="font-display font-extrabold text-lg text-inkDeep">Professor of Physics</h3>
+                        <p class="font-serifMath italic font-semibold text-sm text-amber-800 mt-1">E = mc² &nbsp;•&nbsp; F = ma</p>
+                        <p class="text-xs text-slate-600 mt-1.5 font-medium">Turning complex laws of the universe into pure wonder</p>
+                        <span class="mt-3 text-[11px] text-amber-900 font-bold bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">Tap to flip ⭐</span>
                     </div>
-                    <div class="flip-back bg-gradient-to-br from-indigo-600 to-purple-600 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
+                    <div class="flip-back bg-gradient-to-br from-inkDeep to-slate-800 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
                         <h4 class="font-display font-black text-base mb-2">Master of Space, Time & Minds! 🌌</h4>
                         <p class="text-xs sm:text-sm font-medium leading-relaxed">
                             From <span class="font-serifMath italic">E = mc²</span> to quantum waves, Satish Surabhi explains the universe with clarity, patience, and infectious enthusiasm that inspires every student.
@@ -415,13 +416,13 @@
             <!-- Trait 2 -->
             <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
-                    <div class="flip-front bg-gradient-to-br from-purple-100 via-fuchsia-50 to-white border-2 border-purple-200 p-6 flex flex-col items-center justify-center text-center shadow-md">
+                    <div class="flip-front bg-creamCard border-2 border-rose-200 p-6 flex flex-col items-center justify-center text-center shadow-sm">
                         <span class="text-4xl mb-2 emoji-natural">🕺🎤</span>
-                        <h3 class="font-display font-extrabold text-lg text-plumDark">Dancer & Singer</h3>
-                        <p class="text-xs text-purple-800/75 mt-2 font-medium">Unstoppable rhythm, soulful melodies & pure joy</p>
-                        <span class="mt-4 text-[11px] text-purple-700 font-bold bg-white/90 px-3 py-1 rounded-full">Tap to flip 🎶</span>
+                        <h3 class="font-display font-extrabold text-lg text-inkDeep">Dancer & Singer</h3>
+                        <p class="text-xs text-slate-600 mt-2 font-medium">Unstoppable rhythm, soulful melodies & pure joy</p>
+                        <span class="mt-4 text-[11px] text-cherryRose font-bold bg-rose-50 border border-rose-200 px-3 py-1 rounded-full">Tap to flip 🎶</span>
                     </div>
-                    <div class="flip-back bg-gradient-to-br from-purple-600 to-pink-500 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
+                    <div class="flip-back bg-gradient-to-br from-cherryRose to-rose-500 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
                         <h4 class="font-display font-black text-base mb-2">Harmonic Motion in Action! 🎶</h4>
                         <p class="text-xs sm:text-sm font-medium leading-relaxed">
                             Whether hitting the dance floor with effortless grace or humming timeless classics, his musical soul brings warmth and celebration wherever he goes!
@@ -433,13 +434,13 @@
             <!-- Trait 3 -->
             <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
-                    <div class="flip-front bg-gradient-to-br from-pink-100 via-purple-50 to-white border-2 border-pink-200 p-6 flex flex-col items-center justify-center text-center shadow-md">
-                        <span class="text-4xl mb-2 emoji-natural">😍🩷</span>
-                        <h3 class="font-display font-extrabold text-lg text-plumDark">Dimple Handsome</h3>
-                        <p class="text-xs text-purple-800/75 mt-2 font-medium">Signature cheek dimple, warm smile & effortless charm</p>
-                        <span class="mt-4 text-[11px] text-pink-600 font-bold bg-white/90 px-3 py-1 rounded-full">Tap to flip 🩷</span>
+                    <div class="flip-front bg-creamCard border-2 border-pink-200 p-6 flex flex-col items-center justify-center text-center shadow-sm">
+                        <span class="text-4xl mb-2 emoji-natural">😍🍒</span>
+                        <h3 class="font-display font-extrabold text-lg text-inkDeep">Dimple Handsome</h3>
+                        <p class="text-xs text-slate-600 mt-2 font-medium">Signature cheek dimple, warm smile & effortless charm</p>
+                        <span class="mt-4 text-[11px] text-pink-700 font-bold bg-pink-50 border border-pink-200 px-3 py-1 rounded-full">Tap to flip 🍒</span>
                     </div>
-                    <div class="flip-back bg-gradient-to-br from-pink-500 to-purple-600 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
+                    <div class="flip-back bg-gradient-to-br from-rose-600 to-amber-600 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
                         <h4 class="font-display font-black text-base mb-2">Gravitational Pull of Charm! 😊</h4>
                         <p class="text-xs sm:text-sm font-medium leading-relaxed">
                             One flash of that dimple handsome smile, paired with his witty humor and lively stories, instantly brightens up the entire room!
@@ -451,14 +452,14 @@
             <!-- Trait 4 -->
             <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
-                    <div class="flip-front bg-gradient-to-br from-indigo-100 via-sky-50 to-white border-2 border-indigo-200 p-6 flex flex-col items-center justify-center text-center shadow-md">
+                    <div class="flip-front bg-creamCard border-2 border-sky-200 p-6 flex flex-col items-center justify-center text-center shadow-sm">
                         <span class="text-4xl mb-2 emoji-natural">💝🏡</span>
-                        <h3 class="font-display font-extrabold text-lg text-plumDark">Heart of Gold</h3>
-                        <p class="text-xs text-purple-800/75 mt-2 font-medium">Honest, helpful & deeply devoted to family and friends</p>
-                        <span class="mt-4 text-[11px] text-purple-700 font-bold bg-white/90 px-3 py-1 rounded-full">Tap to flip 💜</span>
+                        <h3 class="font-display font-extrabold text-lg text-inkDeep">Heart of Gold</h3>
+                        <p class="text-xs text-slate-600 mt-2 font-medium">Honest, helpful & deeply devoted to family and friends</p>
+                        <span class="mt-4 text-[11px] text-sky-900 font-bold bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">Tap to flip 🫧</span>
                     </div>
-                    <div class="flip-back bg-gradient-to-br from-violet-600 to-indigo-600 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
-                        <h4 class="font-display font-black text-base mb-2">Loved Beyond Measure! 💜</h4>
+                    <div class="flip-back bg-gradient-to-br from-amber-700 to-cherryRose text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
+                        <h4 class="font-display font-black text-base mb-2">Loved Beyond Measure! ❤️</h4>
                         <p class="text-xs sm:text-sm font-medium leading-relaxed">
                             A devoted son to Mom & Dad, a wonderful brother, and the most honest, helpful friend anyone could ever wish for.
                         </p>
@@ -471,56 +472,56 @@
     <!-- ==================== ADD A BIRTHDAY WISH / PHOTO / VIDEO FORM ==================== -->
     <section id="post-wish-section" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 scroll-mt-20 relative z-10">
         <!-- Countdown Timer Banner -->
-        <div class="mb-5 rounded-[1.75rem] bg-gradient-to-r from-violet-500 via-purple-500 to-pink-400 p-[2px] shadow-lg shadow-purple-200/70">
-            <div class="rounded-[1.65rem] bg-white/95 px-5 py-4 sm:px-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="mb-5 rounded-[1.75rem] bg-gradient-to-r from-cherryRose via-coralPop to-amber-500 p-[2px] shadow-md">
+            <div class="rounded-[1.65rem] bg-creamCard px-5 py-4 sm:px-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-purple-600">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-cherryRose">
                         <span>⏳</span>
                         <span id="deadlineStatusLabel">Fast-Track Submission Window</span>
                     </span>
-                    <h3 class="font-display text-lg sm:text-xl font-black text-plumDark mt-0.5">
+                    <h3 class="font-display text-lg sm:text-xl font-black text-inkDeep mt-0.5">
                         Time Left to Post Video, Photo & Comment
                     </h3>
-                    <p class="text-xs text-purple-800/75 font-medium">
-                        Post before: <strong class="text-plumDark" id="deadlineLabel">Dec 24, 2026, 11:59 PM</strong>
+                    <p class="text-xs text-slate-500 font-medium">
+                        Post before: <strong class="text-inkDeep" id="deadlineLabel">Dec 24, 2026, 11:59 PM</strong>
                     </p>
                 </div>
 
                 <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-2.5 text-center shrink-0">
-                    <div class="bg-sky-100/80 border border-sky-200 rounded-2xl px-3 py-2 min-w-[64px]">
-                        <div id="cdDays" class="font-display font-black text-xl sm:text-2xl text-plumDark leading-none">00</div>
-                        <div class="text-[10px] font-extrabold uppercase text-purple-700 mt-1">Days</div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl px-3 py-2 min-w-[64px]">
+                        <div id="cdDays" class="font-display font-black text-xl sm:text-2xl text-inkDeep leading-none">00</div>
+                        <div class="text-[10px] font-extrabold uppercase text-cherryRose mt-1">Days</div>
                     </div>
-                    <div class="bg-purple-100/80 border border-purple-200 rounded-2xl px-3 py-2 min-w-[64px]">
-                        <div id="cdHours" class="font-display font-black text-xl sm:text-2xl text-plumDark leading-none">00</div>
-                        <div class="text-[10px] font-extrabold uppercase text-purple-700 mt-1">Hours</div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl px-3 py-2 min-w-[64px]">
+                        <div id="cdHours" class="font-display font-black text-xl sm:text-2xl text-inkDeep leading-none">00</div>
+                        <div class="text-[10px] font-extrabold uppercase text-amber-800 mt-1">Hours</div>
                     </div>
-                    <div class="bg-pink-100/80 border border-pink-200 rounded-2xl px-3 py-2 min-w-[64px]">
-                        <div id="cdMinutes" class="font-display font-black text-xl sm:text-2xl text-plumDark leading-none">00</div>
-                        <div class="text-[10px] font-extrabold uppercase text-pink-700 mt-1">Mins</div>
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl px-3 py-2 min-w-[64px]">
+                        <div id="cdMinutes" class="font-display font-black text-xl sm:text-2xl text-inkDeep leading-none">00</div>
+                        <div class="text-[10px] font-extrabold uppercase text-sky-900 mt-1">Mins</div>
                     </div>
-                    <div class="bg-indigo-100/80 border border-indigo-200 rounded-2xl px-3 py-2 min-w-[64px]">
-                        <div id="cdSeconds" class="font-display font-black text-xl sm:text-2xl text-plumDark leading-none">00</div>
-                        <div class="text-[10px] font-extrabold uppercase text-indigo-700 mt-1">Secs</div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-3 py-2 min-w-[64px]">
+                        <div id="cdSeconds" class="font-display font-black text-xl sm:text-2xl text-inkDeep leading-none">00</div>
+                        <div class="text-[10px] font-extrabold uppercase text-emerald-900 mt-1">Secs</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="bg-white/92 backdrop-blur-md text-plumDark rounded-[2rem] p-6 sm:p-10 shadow-xl border-4 border-purple-200/80">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-purple-100">
+        <div class="bg-creamCard text-inkDeep rounded-[2rem] p-6 sm:p-10 shadow-xl border-2 border-rose-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-rose-100">
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">✨ Birthday Guestbook</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-black text-plumDark">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-cherryRose">✨ Birthday Guestbook</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-black text-inkDeep">
                         Share a Wish, Photo or Video 💌
                     </h2>
                 </div>
-                <span class="text-xs bg-purple-100 text-purple-900 font-extrabold px-3.5 py-1.5 rounded-full self-start sm:self-center border border-purple-200">
+                <span class="text-xs bg-rose-50 text-cherryRose font-extrabold px-3.5 py-1.5 rounded-full self-start sm:self-center border border-rose-200">
                     <span class="emoji-natural">🎂</span> For Satish Surabhi
                 </span>
             </div>
 
-            <div id="deadlineClosedNotice" class="hidden mb-5 p-4 rounded-2xl bg-purple-50 border-2 border-purple-200 text-purple-900 text-sm font-bold text-center">
+            <div id="deadlineClosedNotice" class="hidden mb-5 p-4 rounded-2xl bg-rose-50 border-2 border-rose-200 text-rose-900 text-sm font-bold text-center">
                 ⏰ The submission window closed. Enjoy browsing the celebration wall below!
             </div>
 
@@ -528,20 +529,20 @@
                 <!-- Name & Relationship Row -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="senderName" class="block text-xs font-extrabold uppercase tracking-wide text-purple-800/80 mb-1.5">
+                        <label for="senderName" class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
                             Your Name *
                         </label>
                         <input type="text" id="senderName" required placeholder="e.g., Priya, Mom & Dad, Rahul"
-                            class="w-full px-4 py-3 rounded-2xl bg-sky-50/70 border-2 border-purple-200/80 focus:border-pink-400 focus:bg-white focus:outline-none text-sm font-medium transition">
+                            class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-200 focus:border-cherryRose focus:outline-none text-sm font-medium transition">
                     </div>
 
                     <div>
-                        <label for="relationship" class="block text-xs font-extrabold uppercase tracking-wide text-purple-800/80 mb-1.5">
+                        <label for="relationship" class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
                             How You Know Satish Surabhi *
                         </label>
                         <select id="relationship"
-                            class="w-full px-4 py-3 rounded-2xl bg-sky-50/70 border-2 border-purple-200/80 focus:border-pink-400 focus:bg-white focus:outline-none text-sm font-medium transition">
-                            <option value="Family 🩷">Family 🩷</option>
+                            class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-200 focus:border-cherryRose focus:outline-none text-sm font-medium transition">
+                            <option value="Family 🍒">Family 🍒</option>
                             <option value="Student / Physics Colleague ⚛️">Student / Physics Colleague ⚛️</option>
                             <option value="Dance & Singing Gang 🕺">Dance & Singing Gang 🕺</option>
                             <option value="Childhood Friend 🚲">Childhood Friend 🚲</option>
@@ -553,23 +554,23 @@
 
                 <!-- Favorite Trait Tag -->
                 <div>
-                    <label class="block text-xs font-extrabold uppercase tracking-wide text-purple-800/80 mb-2">
-                        What Do You Adore Most About Him? 🩷
+                    <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-2">
+                        What Do You Adore Most About Him? 🍒
                     </label>
                     <div class="flex flex-wrap gap-2" id="traitSelector">
-                        <button type="button" onclick="selectTrait(this, 'Dimple Handsome 😍')" class="trait-pill active px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer bg-purple-600 text-white border-purple-600 shadow-sm">
+                        <button type="button" onclick="selectTrait(this, 'Dimple Handsome 😍')" class="trait-pill active px-3.5 py-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer bg-cherryRose text-white border-cherryRose shadow-2xs">
                             Dimple Handsome 😍
                         </button>
-                        <button type="button" onclick="selectTrait(this, 'Brilliant Physics Professor ⚛️')" class="trait-pill px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition cursor-pointer bg-sky-100/80 text-purple-900 border-sky-200 hover:bg-sky-100">
+                        <button type="button" onclick="selectTrait(this, 'Brilliant Physics Professor ⚛️')" class="trait-pill px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition cursor-pointer bg-amber-50 text-amber-950 border-amber-200 hover:bg-amber-100">
                             Physics Professor ⚛️
                         </button>
-                        <button type="button" onclick="selectTrait(this, 'Dancing & Singing Star 🕺🎤')" class="trait-pill px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition cursor-pointer bg-purple-100/80 text-purple-900 border-purple-200 hover:bg-purple-100">
+                        <button type="button" onclick="selectTrait(this, 'Dancing & Singing Star 🕺🎤')" class="trait-pill px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition cursor-pointer bg-rose-50 text-rose-950 border-rose-200 hover:bg-rose-100">
                             Dancing & Singing Star 🕺🎤
                         </button>
-                        <button type="button" onclick="selectTrait(this, 'Honest & Helping Heart 💝')" class="trait-pill px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition cursor-pointer bg-pink-100/80 text-purple-900 border-pink-200 hover:bg-pink-100">
+                        <button type="button" onclick="selectTrait(this, 'Honest & Helping Heart 💝')" class="trait-pill px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition cursor-pointer bg-emerald-50 text-emerald-950 border-emerald-200 hover:bg-emerald-100">
                             Honest & Helping Heart 💝
                         </button>
-                        <button type="button" onclick="selectTrait(this, 'Family Love & Humor 🏡')" class="trait-pill px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition cursor-pointer bg-indigo-100/80 text-purple-900 border-indigo-200 hover:bg-indigo-100">
+                        <button type="button" onclick="selectTrait(this, 'Family Love & Humor 🏡')" class="trait-pill px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition cursor-pointer bg-sky-50 text-sky-950 border-sky-200 hover:bg-sky-100">
                             Family Love & Humor 🏡
                         </button>
                     </div>
@@ -578,33 +579,33 @@
 
                 <!-- Comment / Wish Textarea -->
                 <div>
-                    <label for="wishMessage" class="block text-xs font-extrabold uppercase tracking-wide text-purple-800/80 mb-1.5">
+                    <label for="wishMessage" class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
                         Your Birthday Message or Memory *
                     </label>
                     <textarea id="wishMessage" rows="3" required placeholder="Write a warm birthday wish, favorite memory, or message for Satish..."
-                        class="w-full px-4 py-3 rounded-2xl bg-sky-50/70 border-2 border-purple-200/80 focus:border-pink-400 focus:bg-white focus:outline-none text-sm font-medium transition"></textarea>
+                        class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-200 focus:border-cherryRose focus:outline-none text-sm font-medium transition"></textarea>
                 </div>
 
                 <!-- Media Upload -->
-                <div class="bg-gradient-to-r from-sky-100/60 via-purple-100/60 to-pink-100/60 rounded-2xl p-4 border-2 border-dashed border-purple-300">
-                    <label class="block text-xs font-extrabold uppercase tracking-wide text-purple-900 mb-2">
+                <div class="bg-white rounded-2xl p-4 border-2 border-dashed border-rose-200">
+                    <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-2">
                         Attach a Photo or Video Memory (Optional) 📷
                     </label>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <label class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white border-2 border-purple-200 hover:border-pink-400 cursor-pointer text-xs font-extrabold text-plumDark shadow-xs transition">
+                        <label class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-rose-50/70 border-2 border-rose-200 hover:border-cherryRose cursor-pointer text-xs font-extrabold text-inkDeep transition">
                             <span class="text-lg">🌸</span>
                             <span id="fileLabelText">Upload Photo or Video</span>
                             <input type="file" id="mediaFile" accept="image/*,video/*" onchange="handleFileSelect(event)" class="hidden">
                         </label>
 
                         <input type="url" id="mediaUrl" placeholder="Or paste YouTube / Google Drive link..."
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-purple-200 focus:border-pink-400 focus:outline-none text-xs font-medium">
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-slate-200 focus:border-cherryRose focus:outline-none text-xs font-medium">
                     </div>
 
                     <!-- Preview Container -->
                     <div id="mediaPreviewBox" class="hidden mt-3 relative rounded-xl overflow-hidden bg-slate-900 max-h-56 flex items-center justify-center">
-                        <button type="button" onclick="clearSelectedMedia()" class="absolute top-2 right-2 z-10 bg-white/90 text-purple-700 font-bold text-xs px-2.5 py-1 rounded-lg hover:bg-purple-600 hover:text-white transition cursor-pointer">
+                        <button type="button" onclick="clearSelectedMedia()" class="absolute top-2 right-2 z-10 bg-white/95 text-cherryRose font-bold text-xs px-2.5 py-1 rounded-lg hover:bg-cherryRose hover:text-white transition cursor-pointer">
                             ✕ Remove
                         </button>
                         <img id="imagePreview" class="hidden max-h-56 w-auto object-contain" alt="Preview">
@@ -613,10 +614,10 @@
                 </div>
 
                 <!-- Submit Button -->
-                <button id="submitWishBtn" type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-500 to-pink-500 hover:brightness-105 active:scale-[0.99] text-white font-display font-extrabold text-base tracking-wide shadow-lg shadow-purple-300/60 transition-all duration-300 cursor-pointer flex items-center justify-center gap-2">
+                <button id="submitWishBtn" type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-cherryRose to-amber-600 hover:brightness-105 active:scale-[0.99] text-white font-display font-extrabold text-base tracking-wide shadow-lg shadow-rose-200/80 transition-all duration-300 cursor-pointer flex items-center justify-center gap-2">
                     <span>💌</span>
                     <span>Add Wish to Birthday Wall</span>
-                    <span class="emoji-natural">🩷</span>
+                    <span class="emoji-natural">🍒</span>
                 </button>
             </form>
         </div>
@@ -627,27 +628,27 @@
         <!-- Header & Filter Tabs -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
-                <h2 class="font-display text-2xl sm:text-3xl font-black text-plumDark flex items-center gap-2.5">
+                <h2 class="font-display text-2xl sm:text-3xl font-black text-inkDeep flex items-center gap-2.5">
                     <span>Celebration Wall for Satish Surabhi</span>
-                    <span id="postCountBadge" class="text-xs bg-purple-600 text-white font-extrabold px-3 py-1 rounded-full shadow-xs">4</span>
+                    <span id="postCountBadge" class="text-xs bg-cherryRose text-white font-extrabold px-3 py-1 rounded-full shadow-2xs">4</span>
                 </h2>
-                <p id="wallSubtext" class="text-purple-800/80 text-xs sm:text-sm mt-1 font-medium">
+                <p id="wallSubtext" class="text-slate-600 text-xs sm:text-sm mt-1 font-medium">
                     Tap 👍 ❤️ 🔥 😍 🥳 on any card to send birthday love!
                 </p>
             </div>
 
             <!-- Filter Pills (Shown once unlocked) -->
             <div class="flex flex-wrap gap-2" id="filterBar">
-                <button onclick="filterPosts('all', this)" class="filter-btn active px-4 py-2 rounded-xl text-xs font-extrabold bg-purple-600 text-white shadow-sm transition cursor-pointer">
-                    <span class="emoji-natural">🩷</span> All Wishes
+                <button onclick="filterPosts('all', this)" class="filter-btn active px-4 py-2 rounded-xl text-xs font-extrabold bg-cherryRose text-white shadow-2xs transition cursor-pointer">
+                    <span class="emoji-natural">🍒</span> All Wishes
                 </button>
-                <button id="filterFamilyBtn" onclick="filterPosts('family', this)" class="filter-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-white text-plumDark border border-purple-200 hover:bg-purple-50 transition cursor-pointer">
+                <button id="filterFamilyBtn" onclick="filterPosts('family', this)" class="filter-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-white text-inkDeep border border-slate-200 hover:bg-rose-50 transition cursor-pointer">
                     🏡 Family
                 </button>
-                <button id="filterFriendsBtn" onclick="filterPosts('friends', this)" class="filter-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-white text-plumDark border border-purple-200 hover:bg-purple-50 transition cursor-pointer">
+                <button id="filterFriendsBtn" onclick="filterPosts('friends', this)" class="filter-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-white text-inkDeep border border-slate-200 hover:bg-rose-50 transition cursor-pointer">
                     🌸 Friends & Students
                 </button>
-                <button id="filterMediaBtn" onclick="filterPosts('media', this)" class="filter-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-white text-plumDark border border-purple-200 hover:bg-purple-50 transition cursor-pointer">
+                <button id="filterMediaBtn" onclick="filterPosts('media', this)" class="filter-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-white text-inkDeep border border-slate-200 hover:bg-rose-50 transition cursor-pointer">
                     🎬 Photos & Videos
                 </button>
             </div>
@@ -660,11 +661,11 @@
     </section>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-sky-200/80 bg-white/80 backdrop-blur-sm py-8 px-4 text-center text-purple-800/80 text-xs relative z-10">
-        <p class="font-display font-black text-plumDark text-base mb-1">
-            Made With Loads of Love <span class="emoji-natural">🩷💜🩵</span> for Satish Surabhi
+    <footer class="border-t border-rose-200/70 bg-white/85 backdrop-blur-sm py-8 px-4 text-center text-slate-600 text-xs relative z-10">
+        <p class="font-display font-black text-inkDeep text-base mb-1">
+            Made With Loads of Love <span class="emoji-natural">🍒⭐🫧</span> for Satish Surabhi
         </p>
-        <p class="font-serifMath italic text-sm text-purple-700 mb-1">
+        <p class="font-serifMath italic text-sm text-cherryRose mb-1">
             "In all of space and time (<span class="font-semibold">E = mc²</span>), there is no one quite like you!"
         </p>
         <p class="font-medium">
@@ -732,7 +733,7 @@
                         const label = document.getElementById('musicLabel');
                         if (event.data === YT.PlayerState.PLAYING) {
                             isMusicPlaying = true;
-                            btn?.classList.add('music-playing', 'bg-purple-200');
+                            btn?.classList.add('music-playing', 'bg-amber-100');
                             if (label) label.textContent = 'Playing';
                         } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
                             isMusicPlaying = false;
@@ -838,32 +839,43 @@
             secsEl.textContent = String(seconds).padStart(2, '0');
         }
 
-        // --- Ambient Floating & Flying Light-Pink Hearts ---
-        function spawnHeart(container, extraDelay = 0) {
-            const hearts = ['🩷', '💕', '💖', '🌸', '💗', '💞'];
+        // --- Ambient Floating Hearts, Stars, Bubbles & Cherries ---
+        function spawnParticle(container, extraDelay = 0) {
+            const roll = Math.random();
             const el = document.createElement('div');
-            el.className = 'floating-heart select-none emoji-natural';
-            el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
             el.style.left = `${Math.random() * 97}%`;
-            el.style.fontSize = `${16 + Math.random() * 20}px`;
-            el.style.setProperty('--drift', `${(Math.random() - 0.5) * 90}px`);
+            el.style.setProperty('--drift', `${(Math.random() - 0.5) * 95}px`);
             const duration = 6.5 + Math.random() * 8.5;
             el.style.animationDuration = `${duration}s`;
             el.style.animationDelay = `${extraDelay}s`;
+
+            if (roll < 0.28) {
+                // Translucent bubble
+                const size = 16 + Math.random() * 24;
+                el.className = 'floating-particle particle-bubble';
+                el.style.width = `${size}px`;
+                el.style.height = `${size}px`;
+            } else {
+                const glyphs = ['🍒', '⭐', '✨', '❤️', '🌟', '💕'];
+                el.className = 'floating-particle select-none emoji-natural';
+                el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+                el.style.fontSize = `${16 + Math.random() * 18}px`;
+            }
+
             container.appendChild(el);
         }
 
-        function initAmbientHearts() {
-            const container = document.getElementById('ambientHearts');
+        function initAmbientParticles() {
+            const container = document.getElementById('ambientParticles');
             container.innerHTML = '';
             for (let i = 0; i < 36; i++) {
-                spawnHeart(container, Math.random() * 9);
+                spawnParticle(container, Math.random() * 9);
             }
             setInterval(() => {
                 if (container.childElementCount > 64) {
                     container.removeChild(container.firstElementChild);
                 }
-                spawnHeart(container, 0);
+                spawnParticle(container, 0);
             }, 900);
         }
 
@@ -872,26 +884,26 @@
             {
                 id: 1,
                 name: "Mom & Dad",
-                relationship: "Family 🩷",
+                relationship: "Family 🍒",
                 category: "family",
                 trait: "Family Love & Humor 🏡",
                 message: "Happy Birthday to our dearest Satish Surabhi! From the moment you smiled at us with that sweet dimple on your cheek, you brought endless sunshine into our lives. Watching you become an inspiring Professor of Physics—while remaining the most honest, helpful, and loving son—fills our hearts with pride. Sending you loads of love and blessings always!",
                 mediaType: "svg-card",
                 svgVariant: "family",
-                cardTheme: "from-white/95 to-pink-50/90 border-pink-200",
+                cardTheme: "from-creamCard to-rose-50/70 border-rose-200",
                 reactions: { like: 15, heart: 28, fire: 12, dance: 11, party: 14 },
                 timestamp: "Birthday Wish #1"
             },
             {
                 id: 2,
                 name: "Your Siblings",
-                relationship: "Family 🩷",
+                relationship: "Family 🍒",
                 category: "family",
                 trait: "Dancing & Singing Star 🕺🎤",
                 message: "Happy Birthday to the coolest, most handsome brother with the best dimple in the family! Nobody can match your dance steps, your soulful humming, or your non-stop funny stories. Thank you for always having our backs. Save a dance and a song for us tonight!",
                 mediaType: "svg-card",
                 svgVariant: "music",
-                cardTheme: "from-white/95 to-purple-50/90 border-purple-200",
+                cardTheme: "from-creamCard to-amber-50/70 border-amber-200",
                 reactions: { like: 12, heart: 21, fire: 19, dance: 24, party: 10 },
                 timestamp: "Birthday Wish #2"
             },
@@ -904,7 +916,7 @@
                 message: "Happy Birthday to our favorite Professor of Physics, Dr./Prof. Satish Surabhi! Whether deriving E = mc² or unraveling quantum mechanics, you make every lecture fascinating and full of warmth. Thank you for guiding us with patience, honesty, and that encouraging dimple smile!",
                 mediaType: "svg-card",
                 svgVariant: "physics",
-                cardTheme: "from-white/95 to-sky-50/90 border-sky-200",
+                cardTheme: "from-creamCard to-sky-50/70 border-sky-200",
                 reactions: { like: 22, heart: 25, fire: 16, dance: 9, party: 18 },
                 timestamp: "Birthday Wish #3"
             },
@@ -916,7 +928,7 @@
                 trait: "Dimple Handsome 😍",
                 message: "Happy Birthday Satish! A brilliant Physics Professor by day, a singing & dancing rockstar by night, and the most honest, helpful friend all year round! May your life always radiate positive energy (E = mc²) and endless happiness!",
                 mediaType: "none",
-                cardTheme: "from-white/95 to-indigo-50/90 border-indigo-200",
+                cardTheme: "from-creamCard to-emerald-50/60 border-emerald-200",
                 reactions: { like: 14, heart: 19, fire: 17, dance: 15, party: 13 },
                 timestamp: "Birthday Wish #4"
             }
@@ -985,8 +997,8 @@
             if (isUnlockedForSatish) {
                 navIcon.textContent = '✨';
                 navText.textContent = 'Wrap Surprise';
-                navBtn.classList.remove('from-violet-600', 'via-purple-500', 'to-pink-500');
-                navBtn.classList.add('from-sky-500', 'to-indigo-600');
+                navBtn.classList.remove('from-cherryRose', 'to-amber-600');
+                navBtn.classList.add('from-emerald-600', 'to-teal-600');
 
                 musicBtn.classList.remove('hidden');
                 musicBtn.classList.add('inline-flex');
@@ -998,8 +1010,8 @@
             } else {
                 navIcon.textContent = '🎁';
                 navText.textContent = 'Surprise Reveal';
-                navBtn.classList.remove('from-sky-500', 'to-indigo-600');
-                navBtn.classList.add('from-violet-600', 'via-purple-500', 'to-pink-500');
+                navBtn.classList.remove('from-emerald-600', 'to-teal-600');
+                navBtn.classList.add('from-cherryRose', 'to-amber-600');
 
                 musicBtn.classList.add('hidden');
                 musicBtn.classList.remove('inline-flex');
@@ -1012,19 +1024,19 @@
             }
         }
 
-        // --- Pastel Sky, Lavender & Pink Confetti + Heart Shower ---
+        // --- Confetti & Particle Shower ---
         function triggerHeartShower() {
-            const container = document.getElementById('ambientHearts');
+            const container = document.getElementById('ambientParticles');
             for (let i = 0; i < 14; i++) {
-                spawnHeart(container, i * 0.08);
+                spawnParticle(container, i * 0.08);
             }
 
-            const dreamColors = ['#F472B6', '#F9A8D4', '#C084FC', '#93C5FD', '#E879F9', '#FBCFE8'];
+            const celebrationColors = ['#BE123C', '#F43F5E', '#D97706', '#FBBF24', '#0EA5E9', '#FDA4AF'];
             confetti({
                 particleCount: 105,
                 spread: 85,
                 origin: { y: 0.6 },
-                colors: dreamColors
+                colors: celebrationColors
             });
 
             setTimeout(() => {
@@ -1033,14 +1045,14 @@
                     angle: 60,
                     spread: 65,
                     origin: { x: 0, y: 0.65 },
-                    colors: dreamColors
+                    colors: celebrationColors
                 });
                 confetti({
                     particleCount: 55,
                     angle: 120,
                     spread: 65,
                     origin: { x: 1, y: 0.65 },
-                    colors: dreamColors
+                    colors: celebrationColors
                 });
             }, 220);
         }
@@ -1067,11 +1079,11 @@
         // --- Trait Pill Selection ---
         function selectTrait(btn, traitValue) {
             document.querySelectorAll('.trait-pill').forEach(pill => {
-                pill.classList.remove('bg-purple-600', 'text-white', 'border-purple-600', 'shadow-sm');
-                pill.classList.add('bg-purple-50', 'text-plumDark', 'border-purple-200');
+                pill.classList.remove('bg-cherryRose', 'text-white', 'border-cherryRose', 'shadow-2xs');
+                pill.classList.add('bg-rose-50', 'text-inkDeep', 'border-rose-200');
             });
-            btn.classList.remove('bg-purple-50', 'text-plumDark', 'border-purple-200');
-            btn.classList.add('bg-purple-600', 'text-white', 'border-purple-600', 'shadow-sm');
+            btn.classList.remove('bg-rose-50', 'text-inkDeep', 'border-rose-200');
+            btn.classList.add('bg-cherryRose', 'text-white', 'border-cherryRose', 'shadow-2xs');
             document.getElementById('selectedTrait').value = traitValue;
         }
 
@@ -1163,13 +1175,13 @@
                 }
             }
 
-            const dreamCardThemes = [
-                "from-white/95 to-pink-50/90 border-pink-200",
-                "from-white/95 to-purple-50/90 border-purple-200",
-                "from-white/95 to-sky-50/90 border-sky-200",
-                "from-white/95 to-indigo-50/90 border-indigo-200"
+            const cardThemes = [
+                "from-creamCard to-rose-50/70 border-rose-200",
+                "from-creamCard to-amber-50/70 border-amber-200",
+                "from-creamCard to-sky-50/70 border-sky-200",
+                "from-creamCard to-emerald-50/60 border-emerald-200"
             ];
-            const randomTheme = dreamCardThemes[Math.floor(Math.random() * dreamCardThemes.length)];
+            const randomTheme = cardThemes[Math.floor(Math.random() * cardThemes.length)];
 
             const newWish = {
                 id: Date.now(),
@@ -1182,7 +1194,7 @@
                 mediaSrc,
                 cardTheme: randomTheme,
                 reactions: { like: 1, heart: 1, fire: 1, dance: 1, party: 1 },
-                timestamp: "Just now 🩷"
+                timestamp: "Just now 🍒"
             };
 
             wishes.unshift(newWish);
@@ -1215,24 +1227,24 @@
         function filterPosts(filterType, btn) {
             currentFilter = filterType;
             document.querySelectorAll('.filter-btn').forEach(b => {
-                b.classList.remove('bg-purple-600', 'text-white', 'shadow-sm');
-                b.classList.add('bg-white', 'text-plumDark', 'border', 'border-purple-200');
+                b.classList.remove('bg-cherryRose', 'text-white', 'shadow-2xs');
+                b.classList.add('bg-white', 'text-inkDeep', 'border', 'border-slate-200');
             });
-            btn.classList.remove('bg-white', 'text-plumDark', 'border', 'border-purple-200');
-            btn.classList.add('bg-purple-600', 'text-white', 'shadow-sm');
+            btn.classList.remove('bg-white', 'text-inkDeep', 'border', 'border-slate-200');
+            btn.classList.add('bg-cherryRose', 'text-white', 'shadow-2xs');
             renderWall();
         }
 
-        // --- Pastel Illustrated SVG Graphic for Starter Cards ---
+        // --- Illustrated SVG Graphic for Starter Cards ---
         function getDecorativeIllustration(variant) {
             if (variant === 'family') {
                 return `
-                <div class="w-full h-36 rounded-2xl bg-gradient-to-r from-sky-100 via-purple-100 to-pink-100 flex items-center justify-center p-4 mb-4 border border-purple-200/80">
+                <div class="w-full h-36 rounded-2xl bg-gradient-to-r from-rose-50 via-amber-50 to-orange-50 flex items-center justify-center p-4 mb-4 border border-rose-200/80">
                     <svg viewBox="0 0 240 100" class="w-full h-full">
-                        <circle cx="50" cy="50" r="32" fill="#F472B6" opacity="0.22"/>
-                        <circle cx="190" cy="50" r="32" fill="#A855F7" opacity="0.18"/>
-                        <text x="120" y="46" text-anchor="middle" font-size="28">🩷🏡🎂</text>
-                        <text x="120" y="74" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="12" fill="#3B1E6D">
+                        <circle cx="50" cy="50" r="32" fill="#BE123C" opacity="0.1"/>
+                        <circle cx="190" cy="50" r="32" fill="#D97706" opacity="0.14"/>
+                        <text x="120" y="46" text-anchor="middle" font-size="28">🍒🏡⭐</text>
+                        <text x="120" y="74" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="12" fill="#1E1B4B">
                             ENDLESS FAMILY LOVE & BLESSINGS
                         </text>
                     </svg>
@@ -1240,24 +1252,24 @@
             }
             if (variant === 'physics') {
                 return `
-                <div class="w-full h-36 rounded-2xl bg-gradient-to-r from-sky-100 via-indigo-100 to-purple-100 flex items-center justify-center p-4 mb-4 border border-sky-200/80">
+                <div class="w-full h-36 rounded-2xl bg-gradient-to-r from-sky-50 via-amber-50 to-rose-50 flex items-center justify-center p-4 mb-4 border border-sky-200/80">
                     <svg viewBox="0 0 240 100" class="w-full h-full">
-                        <circle cx="55" cy="50" r="30" fill="#60A5FA" opacity="0.22"/>
-                        <circle cx="185" cy="50" r="30" fill="#F472B6" opacity="0.22"/>
-                        <text x="120" y="44" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="700" font-size="22" fill="#5B21B6">E = mc² &nbsp;⚛️&nbsp; F = ma</text>
-                        <text x="120" y="74" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="11.5" fill="#3B1E6D">
+                        <circle cx="55" cy="50" r="30" fill="#0EA5E9" opacity="0.12"/>
+                        <circle cx="185" cy="50" r="30" fill="#D97706" opacity="0.14"/>
+                        <text x="120" y="44" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="700" font-size="22" fill="#9F1239">E = mc² &nbsp;⚛️&nbsp; F = ma</text>
+                        <text x="120" y="74" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="11.5" fill="#1E1B4B">
                             OUR FAVORITE PROFESSOR OF PHYSICS
                         </text>
                     </svg>
                 </div>`;
             }
             return `
-            <div class="w-full h-36 rounded-2xl bg-gradient-to-r from-purple-100 via-pink-100 to-sky-100 flex items-center justify-center p-4 mb-4 border border-purple-200/80">
+            <div class="w-full h-36 rounded-2xl bg-gradient-to-r from-amber-50 via-rose-50 to-pink-50 flex items-center justify-center p-4 mb-4 border border-amber-200/80">
                 <svg viewBox="0 0 240 100" class="w-full h-full">
-                    <circle cx="60" cy="50" r="30" fill="#C084FC" opacity="0.25"/>
-                    <circle cx="180" cy="50" r="30" fill="#F472B6" opacity="0.22"/>
-                    <text x="120" y="46" text-anchor="middle" font-size="28">🕺🎤🩷</text>
-                    <text x="120" y="74" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="12" fill="#3B1E6D">
+                    <circle cx="60" cy="50" r="30" fill="#F43F5E" opacity="0.12"/>
+                    <circle cx="180" cy="50" r="30" fill="#F59E0B" opacity="0.16"/>
+                    <text x="120" y="46" text-anchor="middle" font-size="28">🕺🎤🍒</text>
+                    <text x="120" y="74" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="12" fill="#1E1B4B">
                         DANCE, SING & SHINE BRIGHT!
                     </text>
                 </svg>
@@ -1267,24 +1279,24 @@
         // --- Render Public Emoji Reaction Bar ---
         function renderReactionBar(post) {
             return `
-                <div class="pt-3 border-t border-purple-200/60 flex flex-wrap items-center gap-1.5">
-                    <button onclick="addReaction(${post.id}, 'like')" title="Like" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-sky-100 active:scale-90 text-purple-800 border border-sky-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer shadow-2xs">
+                <div class="pt-3 border-t border-slate-200/80 flex flex-wrap items-center gap-1.5">
+                    <button onclick="addReaction(${post.id}, 'like')" title="Like" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-sky-50 active:scale-90 text-sky-900 border border-slate-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer">
                         <span>👍</span>
                         <span>${post.reactions.like}</span>
                     </button>
-                    <button onclick="addReaction(${post.id}, 'heart')" title="Heart" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-pink-100 active:scale-90 text-pink-600 border border-pink-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer shadow-2xs">
-                        <span class="emoji-natural">🩷</span>
+                    <button onclick="addReaction(${post.id}, 'heart')" title="Heart" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 active:scale-90 text-cherryRose border border-slate-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer">
+                        <span class="emoji-natural">❤️</span>
                         <span>${post.reactions.heart}</span>
                     </button>
-                    <button onclick="addReaction(${post.id}, 'fire')" title="Fire" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-purple-100 active:scale-90 text-purple-700 border border-purple-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer shadow-2xs">
+                    <button onclick="addReaction(${post.id}, 'fire')" title="Fire" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-amber-50 active:scale-90 text-amber-800 border border-slate-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer">
                         <span>🔥</span>
                         <span>${post.reactions.fire}</span>
                     </button>
-                    <button onclick="addReaction(${post.id}, 'dance')" title="Dimple Charm" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-fuchsia-100 active:scale-90 text-purple-800 border border-fuchsia-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer shadow-2xs">
+                    <button onclick="addReaction(${post.id}, 'dance')" title="Dimple Charm" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-pink-50 active:scale-90 text-pink-800 border border-slate-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer">
                         <span>😍</span>
                         <span>${post.reactions.dance}</span>
                     </button>
-                    <button onclick="addReaction(${post.id}, 'party')" title="Celebrate" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-indigo-100 active:scale-90 text-indigo-800 border border-indigo-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer shadow-2xs">
+                    <button onclick="addReaction(${post.id}, 'party')" title="Celebrate" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-emerald-50 active:scale-90 text-emerald-900 border border-slate-200 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer">
                         <span>🥳</span>
                         <span>${post.reactions.party}</span>
                     </button>
@@ -1311,41 +1323,41 @@
 
             if (filtered.length === 0) {
                 wall.innerHTML = `
-                    <div class="col-span-full text-center py-12 bg-white/85 rounded-3xl border-2 border-purple-200">
-                        <p class="text-3xl mb-2 emoji-natural">🩷</p>
-                        <p class="font-display font-extrabold text-plumDark text-lg">No wishes in this filter yet!</p>
-                        <p class="text-purple-700/75 text-sm mt-1">Share a birthday wish, photo, or video above.</p>
+                    <div class="col-span-full text-center py-12 bg-creamCard rounded-3xl border-2 border-rose-200">
+                        <p class="text-3xl mb-2 emoji-natural">🍒</p>
+                        <p class="font-display font-extrabold text-inkDeep text-lg">No wishes in this filter yet!</p>
+                        <p class="text-slate-500 text-sm mt-1">Share a birthday wish, photo, or video above.</p>
                     </div>
                 `;
                 return;
             }
 
             wall.innerHTML = filtered.map((post, index) => {
-                const themeClasses = post.cardTheme || "from-white/95 to-purple-50/90 border-purple-200";
+                const themeClasses = post.cardTheme || "from-creamCard to-rose-50/70 border-rose-200";
 
                 if (!isUnlockedForSatish) {
                     return `
-                    <article class="masonry-item bg-gradient-to-br ${themeClasses} text-plumDark rounded-3xl p-6 shadow-md border-2 transition-all duration-300 relative">
+                    <article class="masonry-item bg-gradient-to-br ${themeClasses} text-inkDeep rounded-3xl p-6 shadow-sm border-2 transition-all duration-300 relative">
                         <div class="flex items-center gap-3 mb-4">
-                            <div class="w-10 h-10 rounded-full bg-white border-2 border-purple-200 flex items-center justify-center text-lg shadow-2xs">
+                            <div class="w-10 h-10 rounded-full bg-white border-2 border-rose-200 flex items-center justify-center text-lg">
                                 💌
                             </div>
                             <div>
-                                <h3 class="font-display font-extrabold text-sm text-plumDark">
+                                <h3 class="font-display font-extrabold text-sm text-inkDeep">
                                     Birthday Wish #${filtered.length - index}
                                 </h3>
-                                <span class="text-[11px] font-bold text-purple-600">
+                                <span class="text-[11px] font-bold text-cherryRose">
                                     Wrapped Birthday Surprise ✨
                                 </span>
                             </div>
                         </div>
 
-                        <div onclick="openRevealMode()" class="mb-5 rounded-2xl bg-sky-50/60 hover:bg-purple-50/80 border-2 border-dashed border-purple-300 p-6 text-center cursor-pointer transition group">
+                        <div onclick="openRevealMode()" class="mb-5 rounded-2xl bg-white/85 hover:bg-white border-2 border-dashed border-rose-200 p-6 text-center cursor-pointer transition group">
                             <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">🎁</div>
-                            <p class="font-display font-extrabold text-sm text-plumDark">
+                            <p class="font-display font-extrabold text-sm text-inkDeep">
                                 Special Birthday Envelope
                             </p>
-                            <p class="text-[11px] text-purple-700/75 mt-1">
+                            <p class="text-[11px] text-slate-500 mt-1">
                                 Tap to unwrap with birthday passkey
                             </p>
                         </div>
@@ -1358,22 +1370,22 @@
                 let mediaBlock = '';
                 if (post.mediaType === 'image') {
                     mediaBlock = `
-                        <div class="mb-4 rounded-2xl overflow-hidden bg-white border border-purple-200">
+                        <div class="mb-4 rounded-2xl overflow-hidden bg-white border border-rose-200">
                             <img src="${post.mediaSrc}" alt="Memory with Satish Surabhi" class="w-full h-auto max-h-80 object-cover">
                         </div>`;
                 } else if (post.mediaType === 'video') {
                     mediaBlock = `
-                        <div class="mb-4 rounded-2xl overflow-hidden bg-black border border-purple-200">
+                        <div class="mb-4 rounded-2xl overflow-hidden bg-black border border-rose-200">
                             <video src="${post.mediaSrc}" controls playsinline class="w-full max-h-80"></video>
                         </div>`;
                 } else if (post.mediaType === 'youtube') {
                     mediaBlock = `
-                        <div class="mb-4 rounded-2xl overflow-hidden aspect-video bg-black border border-purple-200">
+                        <div class="mb-4 rounded-2xl overflow-hidden aspect-video bg-black border border-rose-200">
                             <iframe src="${post.mediaSrc}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
                         </div>`;
                 } else if (post.mediaType === 'external-link') {
                     mediaBlock = `
-                        <a href="${post.mediaSrc}" target="_blank" rel="noopener noreferrer" class="mb-4 flex items-center justify-between p-3.5 rounded-2xl bg-white/90 border border-purple-200 text-purple-700 hover:bg-purple-50 transition">
+                        <a href="${post.mediaSrc}" target="_blank" rel="noopener noreferrer" class="mb-4 flex items-center justify-between p-3.5 rounded-2xl bg-white border border-rose-200 text-cherryRose hover:bg-rose-50 transition">
                             <span class="text-xs font-extrabold flex items-center gap-2">
                                 <span>🎬</span>
                                 <span>Watch Attached Video / Photo Link</span>
@@ -1385,36 +1397,36 @@
                 }
 
                 return `
-                <article class="masonry-item bg-gradient-to-br ${themeClasses} text-plumDark rounded-3xl p-6 shadow-md border-2 hover:shadow-xl transition-all duration-300 relative group">
+                <article class="masonry-item bg-gradient-to-br ${themeClasses} text-inkDeep rounded-3xl p-6 shadow-sm border-2 hover:shadow-xl transition-all duration-300 relative group">
                     <div class="flex items-start justify-between gap-2 mb-3">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-violet-600 via-purple-500 to-pink-500 flex items-center justify-center font-display font-black text-white text-base shrink-0 shadow-xs">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cherryRose to-amber-600 flex items-center justify-center font-display font-black text-white text-base shrink-0">
                                 ${post.name.charAt(0).toUpperCase()}
                             </div>
                             <div>
-                                <h3 class="font-display font-extrabold text-base text-plumDark leading-tight">
+                                <h3 class="font-display font-extrabold text-base text-inkDeep leading-tight">
                                     ${escapeHTML(post.name)}
                                 </h3>
-                                <span class="text-xs font-semibold text-purple-700/75">
+                                <span class="text-xs font-semibold text-slate-500">
                                     ${escapeHTML(post.relationship)} • ${post.timestamp}
                                 </span>
                             </div>
                         </div>
 
-                        <button onclick="deletePost(${post.id})" title="Remove wish" class="opacity-50 hover:opacity-100 text-purple-400 hover:text-pink-500 text-xs p-1 transition cursor-pointer">
+                        <button onclick="deletePost(${post.id})" title="Remove wish" class="opacity-50 hover:opacity-100 text-slate-400 hover:text-cherryRose text-xs p-1 transition cursor-pointer">
                             ✕
                         </button>
                     </div>
 
                     <div class="mb-3">
-                        <span class="inline-block px-3 py-1 rounded-full bg-purple-100/80 text-purple-800 border border-purple-200 text-[11px] font-extrabold shadow-2xs">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white text-cherryRose border border-rose-200 text-[11px] font-extrabold">
                             ${escapeHTML(post.trait)}
                         </span>
                     </div>
 
                     ${mediaBlock}
 
-                    <p class="text-purple-950/85 text-sm leading-relaxed whitespace-pre-line mb-5 font-medium">
+                    <p class="text-slate-700 text-sm leading-relaxed whitespace-pre-line mb-5 font-medium">
                         ${escapeHTML(post.message)}
                     </p>
 
@@ -1431,7 +1443,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            initAmbientHearts();
+            initAmbientParticles();
             formatDeadlineText();
             updateLockUI();
             renderWall();
