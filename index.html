@@ -633,7 +633,7 @@
                     <span id="postCountBadge" class="text-xs bg-cherryRose text-white font-extrabold px-3 py-1 rounded-full shadow-2xs">4</span>
                 </h2>
                 <p id="wallSubtext" class="text-slate-600 text-xs sm:text-sm mt-1 font-medium">
-                    Tap 👍 ❤️ 🔥 😍 🥳 on any card to send birthday love!
+                    Wishes stay hidden inside the vault until Satish enters the birthday passkey.
                 </p>
             </div>
 
@@ -656,7 +656,7 @@
 
         <!-- Masonry Grid Container -->
         <div id="memoryWall" class="masonry-grid">
-            <!-- Cards injected dynamically via JS -->
+            <!-- Cards or single vault card injected dynamically via JS -->
         </div>
     </section>
 
@@ -850,7 +850,6 @@
             el.style.animationDelay = `${extraDelay}s`;
 
             if (roll < 0.28) {
-                // Translucent bubble
                 const size = 16 + Math.random() * 24;
                 el.className = 'floating-particle particle-bubble';
                 el.style.width = `${size}px`;
@@ -1020,7 +1019,7 @@
                 friendsBtn.classList.add('hidden');
                 mediaBtn.classList.add('hidden');
                 currentFilter = 'all';
-                subtext.textContent = "Tap 👍 ❤️ 🔥 😍 🥳 on any card to send birthday love!";
+                subtext.textContent = "Wishes stay hidden inside the vault until Satish enters the birthday passkey.";
             }
         }
 
@@ -1200,7 +1199,7 @@
             wishes.unshift(newWish);
             renderWall();
             triggerHeartShower();
-            showToast("💌", `Thank you, ${name}! Your birthday surprise has been added to the wall!`);
+            showToast("💌", `Thank you, ${name}! Your birthday surprise has been added to the vault!`);
 
             document.getElementById('wishForm').reset();
             clearSelectedMedia();
@@ -1309,8 +1308,29 @@
             const wall = document.getElementById('memoryWall');
             const badge = document.getElementById('postCountBadge');
 
+            badge.textContent = wishes.length;
+
+            // Single sealed vault card before Satish enters the passkey
+            if (!isUnlockedForSatish) {
+                wall.innerHTML = `
+                    <div class="col-span-full text-center py-14 px-6 bg-creamCard rounded-3xl border-2 border-dashed border-rose-200 shadow-sm">
+                        <div class="text-5xl mb-3 emoji-natural">🎁</div>
+                        <h3 class="font-display font-black text-inkDeep text-xl sm:text-2xl">
+                            ${wishes.length} Surprise Birthday Wishes Are Safely Wrapped Inside!
+                        </h3>
+                        <p class="text-slate-600 text-sm max-w-md mx-auto mt-2 mb-5">
+                            Add your wish, photo, or video above—everything stays hidden until Satish unlocks the vault!
+                        </p>
+                        <button onclick="openRevealMode()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-cherryRose to-amber-600 hover:brightness-105 text-white font-display font-extrabold text-sm shadow-md transition cursor-pointer">
+                            🔓 Unlock With Birthday Passkey
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
             const filtered = wishes.filter(post => {
-                if (!isUnlockedForSatish || currentFilter === 'all') return true;
+                if (currentFilter === 'all') return true;
                 if (currentFilter === 'family') return post.category === 'family';
                 if (currentFilter === 'friends') return post.category === 'friends';
                 if (currentFilter === 'media') {
@@ -1318,8 +1338,6 @@
                 }
                 return true;
             });
-
-            badge.textContent = wishes.length;
 
             if (filtered.length === 0) {
                 wall.innerHTML = `
@@ -1332,40 +1350,8 @@
                 return;
             }
 
-            wall.innerHTML = filtered.map((post, index) => {
+            wall.innerHTML = filtered.map((post) => {
                 const themeClasses = post.cardTheme || "from-creamCard to-rose-50/70 border-rose-200";
-
-                if (!isUnlockedForSatish) {
-                    return `
-                    <article class="masonry-item bg-gradient-to-br ${themeClasses} text-inkDeep rounded-3xl p-6 shadow-sm border-2 transition-all duration-300 relative">
-                        <div class="flex items-center gap-3 mb-4">
-                            <div class="w-10 h-10 rounded-full bg-white border-2 border-rose-200 flex items-center justify-center text-lg">
-                                💌
-                            </div>
-                            <div>
-                                <h3 class="font-display font-extrabold text-sm text-inkDeep">
-                                    Birthday Wish #${filtered.length - index}
-                                </h3>
-                                <span class="text-[11px] font-bold text-cherryRose">
-                                    Wrapped Birthday Surprise ✨
-                                </span>
-                            </div>
-                        </div>
-
-                        <div onclick="openRevealMode()" class="mb-5 rounded-2xl bg-white/85 hover:bg-white border-2 border-dashed border-rose-200 p-6 text-center cursor-pointer transition group">
-                            <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">🎁</div>
-                            <p class="font-display font-extrabold text-sm text-inkDeep">
-                                Special Birthday Envelope
-                            </p>
-                            <p class="text-[11px] text-slate-500 mt-1">
-                                Tap to unwrap with birthday passkey
-                            </p>
-                        </div>
-
-                        ${renderReactionBar(post)}
-                    </article>
-                    `;
-                }
 
                 let mediaBlock = '';
                 if (post.mediaType === 'image') {
