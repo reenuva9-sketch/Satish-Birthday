@@ -187,7 +187,7 @@
         }
     </style>
 </head>
-<body class="bg-pastel-love font-sans antialiased selection:bg-pastelPink selection:text-plumDark relative" onclick="autoStartMusicOnce()">
+<body class="bg-pastel-love font-sans antialiased selection:bg-pastelPink selection:text-plumDark relative">
 
     <!-- Offscreen YouTube Shorts Player Container (keeps >=200px viewport for IFrame API) -->
     <div style="position: fixed; left: -9999px; top: -9999px; width: 240px; height: 240px; overflow: hidden; pointer-events: none;" aria-hidden="true">
@@ -210,7 +210,7 @@
                 Happy Birthday, Satish! 🎂
             </h2>
             <p class="text-slate-600 text-xs sm:text-sm mb-5 leading-relaxed">
-                Enter your special birthday passkey to unwrap all the heartfelt messages, photos, and videos waiting for you.
+                Enter your special birthday passkey to unwrap all the heartfelt messages, photos, videos, and music waiting for you.
             </p>
 
             <form onsubmit="verifySatishCode(event)" class="space-y-4">
@@ -261,8 +261,8 @@
 
             <!-- Action Controls -->
             <div class="flex items-center gap-2 sm:gap-2.5">
-                <!-- YouTube Shorts Background Music Toggle -->
-                <button id="musicToggleBtn" onclick="toggleShortsMusic(event)" class="px-3.5 py-2 rounded-xl bg-pastelLavender/70 hover:bg-pastelLavender active:scale-95 text-purple-950 text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer border border-purple-200 shadow-2xs" title="Play background music from YouTube Shorts">
+                <!-- Reveal-Only YouTube Shorts Background Music Toggle -->
+                <button id="musicToggleBtn" onclick="toggleShortsMusic(event)" class="hidden px-3.5 py-2 rounded-xl bg-pastelLavender/70 hover:bg-pastelLavender active:scale-95 text-purple-950 text-xs sm:text-sm font-bold items-center gap-2 transition cursor-pointer border border-purple-200 shadow-2xs" title="Play background music from YouTube Shorts">
                     <span id="musicIcon">🎵</span>
                     <span class="hidden md:inline" id="musicLabel">Music</span>
                     <span class="flex items-end gap-0.5 h-3.5" id="eqContainer">
@@ -272,7 +272,7 @@
                     </span>
                 </button>
 
-                <a href="https://youtube.com/shorts/3ggI5-zAh0Q?si=Qjh9CtsOsDVKVeeR" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/90 hover:bg-pink-50 text-roseHeart text-xs font-bold border border-pink-200 transition hidden sm:inline-flex items-center gap-1" title="Open original YouTube Short">
+                <a id="shortLinkBtn" href="https://youtube.com/shorts/3ggI5-zAh0Q?si=Qjh9CtsOsDVKVeeR" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-2 rounded-xl bg-white/90 hover:bg-pink-50 text-roseHeart text-xs font-bold border border-pink-200 transition sm:inline-flex items-center gap-1" title="Open original YouTube Short">
                     <span>↗</span>
                     <span>Short</span>
                 </a>
@@ -353,8 +353,8 @@
                 </span>
             </div>
 
-            <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
-                Where the laws of physics meet rhythm, melody, and a million-dollar dimple smile! Leave a birthday wish, photo, or video below before <strong class="text-roseHeart">Dec 24, 2026 at 11:59 PM</strong> to wish <strong class="text-roseHeart">Satish Surabhi</strong>. ✨💖
+            <p id="heroDeadlineText" class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
+                Where the laws of physics meet rhythm, melody, and a million-dollar dimple smile! Leave a birthday wish, photo, or video below before <strong class="text-roseHeart" id="heroDeadlineDate">Dec 22, 2026 at 11:59 PM</strong> to wish <strong class="text-roseHeart">Satish Surabhi</strong>. ✨💖
             </p>
 
             <!-- Primary CTA Buttons -->
@@ -466,13 +466,13 @@
                 <div>
                     <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-roseHeart">
                         <span>⏳</span>
-                        <span id="deadlineStatusLabel">Submission Window Open</span>
+                        <span id="deadlineStatusLabel">Fast-Track Submission Window</span>
                     </span>
                     <h3 class="font-display text-lg sm:text-xl font-black text-plumDark mt-0.5">
                         Time Left to Post Video, Photo & Comment
                     </h3>
                     <p class="text-xs text-slate-500 font-medium">
-                        Deadline: <strong class="text-plumDark">24 Dec 2026, 11:59 PM</strong>
+                        Reduced deadline: <strong class="text-plumDark" id="deadlineLabel">22 Dec 2026, 11:59 PM</strong>
                     </p>
                 </div>
 
@@ -511,7 +511,7 @@
             </div>
 
             <div id="deadlineClosedNotice" class="hidden mb-5 p-4 rounded-2xl bg-rose-50 border-2 border-rose-200 text-rose-900 text-sm font-bold text-center">
-                ⏰ The submission window closed on 24 Dec 2026 at 11:59 PM. Enjoy browsing the celebration wall below!
+                ⏰ The submission window closed. Enjoy browsing the celebration wall below!
             </div>
 
             <form id="wishForm" onsubmit="handleWishSubmit(event)" class="space-y-5">
@@ -666,7 +666,12 @@
     <script>
         // --- Secret Code Set to 25121985 ---
         const SATISH_SECRET_CODE = '25121985';
-        const SUBMISSION_DEADLINE = new Date(2026, 11, 24, 23, 59, 59); // Dec 24, 2026, 11:59:59 PM
+
+        // Base deadline: Dec 24, 2026, 11:59:59 PM — reduced by TIMER_REDUCTION_HOURS (set to 0 for no reduction)
+        const BASE_DEADLINE = new Date(2026, 11, 24, 23, 59, 59);
+        const TIMER_REDUCTION_HOURS = 48; // Reduces timer by 2 days -> Dec 22, 2026, 11:59:59 PM
+        const SUBMISSION_DEADLINE = new Date(BASE_DEADLINE.getTime() - TIMER_REDUCTION_HOURS * 60 * 60 * 1000);
+
         const SHORTS_VIDEO_ID = '3ggI5-zAh0Q';
 
         let isUnlockedForSatish = false;
@@ -675,11 +680,10 @@
         let uploadedMediaType = null;
         let isSubmissionClosed = false;
 
-        // --- YouTube Shorts Background Music Engine ---
+        // --- YouTube Shorts Background Music Engine (Reveal-Only) ---
         let ytPlayer = null;
         let ytReady = false;
         let isMusicPlaying = false;
-        let hasAttemptedAutoPlay = false;
 
         function loadYouTubeAPI() {
             if (window.YT && window.YT.Player) {
@@ -723,7 +727,7 @@
                         } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
                             isMusicPlaying = false;
                             btn?.classList.remove('music-playing');
-                            if (label) label.textContent = 'Shorts BGM';
+                            if (label) label.textContent = 'Music';
                         }
                     }
                 }
@@ -732,6 +736,10 @@
 
         function toggleShortsMusic(e) {
             if (e) e.stopPropagation();
+            if (!isUnlockedForSatish) {
+                openRevealMode();
+                return;
+            }
             if (!ytReady || !ytPlayer) {
                 showToast('🎵', 'Loading YouTube Shorts audio... try again in a second.');
                 return;
@@ -746,9 +754,8 @@
             }
         }
 
-        function autoStartMusicOnce() {
-            if (hasAttemptedAutoPlay || isMusicPlaying || !ytReady || !ytPlayer) return;
-            hasAttemptedAutoPlay = true;
+        function startMusicForReveal() {
+            if (!isUnlockedForSatish || !ytReady || !ytPlayer) return;
             try {
                 ytPlayer.unMute();
                 ytPlayer.setVolume(80);
@@ -756,7 +763,26 @@
             } catch (err) {}
         }
 
-        // --- Countdown Timer (Before Dec 24, 2026 11:59 PM) ---
+        function stopMusicOnWrap() {
+            if (!ytReady || !ytPlayer || !isMusicPlaying) return;
+            try {
+                ytPlayer.pauseVideo();
+            } catch (err) {}
+        }
+
+        function formatDeadlineText() {
+            const datePart = SUBMISSION_DEADLINE.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+            });
+            const labelEl = document.getElementById('deadlineLabel');
+            const heroDateEl = document.getElementById('heroDeadlineDate');
+            if (labelEl) labelEl.textContent = `${datePart}, 11:59 PM`;
+            if (heroDateEl) heroDateEl.textContent = `${datePart} at 11:59 PM`;
+        }
+
+        // --- Countdown Timer ---
         function updateCountdownTimer() {
             const now = new Date();
             const diff = SUBMISSION_DEADLINE.getTime() - now.getTime();
@@ -785,7 +811,7 @@
                 if (submitBtn) {
                     submitBtn.disabled = true;
                     submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
-                    submitBtn.innerHTML = '<span>⏰</span><span>Submissions Closed (After 24 Dec 2026, 11:59 PM)</span>';
+                    submitBtn.innerHTML = '<span>⏰</span><span>Submissions Closed</span>';
                 }
                 return;
             }
@@ -876,10 +902,11 @@
         // --- Reveal / Secret Code Logic ---
         function handleRevealButtonClick() {
             if (isUnlockedForSatish) {
+                stopMusicOnWrap();
                 isUnlockedForSatish = false;
                 updateLockUI();
                 renderWall();
-                showToast("🎁", "Surprise wrapped back up!");
+                showToast("🎁", "Surprise wrapped back up & music paused!");
             } else {
                 openRevealMode();
             }
@@ -912,8 +939,8 @@
                 updateLockUI();
                 renderWall();
                 triggerHeartShower();
-                autoStartMusicOnce();
-                showToast("🎉", "Happy Birthday Prof. Satish Surabhi! Enjoy all your birthday wishes!");
+                startMusicForReveal();
+                showToast("🎉", "Happy Birthday Prof. Satish Surabhi! Surprise unlocked & music playing!");
             } else {
                 errMsg.classList.remove('hidden');
                 modalBox.classList.remove('animate-shake');
@@ -926,6 +953,8 @@
             const navBtn = document.getElementById('revealNavBtn');
             const navIcon = document.getElementById('revealNavIcon');
             const navText = document.getElementById('revealNavText');
+            const musicBtn = document.getElementById('musicToggleBtn');
+            const shortLinkBtn = document.getElementById('shortLinkBtn');
             const familyBtn = document.getElementById('filterFamilyBtn');
             const friendsBtn = document.getElementById('filterFriendsBtn');
             const mediaBtn = document.getElementById('filterMediaBtn');
@@ -937,6 +966,10 @@
                 navBtn.classList.remove('from-pink-400', 'via-roseHeart', 'to-purple-400');
                 navBtn.classList.add('from-emerald-500', 'to-teal-500');
 
+                musicBtn.classList.remove('hidden');
+                musicBtn.classList.add('inline-flex');
+                shortLinkBtn.classList.remove('hidden');
+
                 familyBtn.classList.remove('hidden');
                 friendsBtn.classList.remove('hidden');
                 mediaBtn.classList.remove('hidden');
@@ -946,6 +979,10 @@
                 navText.textContent = 'Surprise Reveal';
                 navBtn.classList.remove('from-emerald-500', 'to-teal-500');
                 navBtn.classList.add('from-pink-400', 'via-roseHeart', 'to-purple-400');
+
+                musicBtn.classList.add('hidden');
+                musicBtn.classList.remove('inline-flex');
+                shortLinkBtn.classList.add('hidden');
 
                 familyBtn.classList.add('hidden');
                 friendsBtn.classList.add('hidden');
@@ -1072,7 +1109,7 @@
 
             if (isSubmissionClosed || new Date() > SUBMISSION_DEADLINE) {
                 updateCountdownTimer();
-                showToast("⏰", "Submissions closed after 24 Dec 2026, 11:59 PM.");
+                showToast("⏰", "Submissions closed.");
                 return;
             }
 
@@ -1371,6 +1408,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             initAmbientHearts();
+            formatDeadlineText();
             updateLockUI();
             renderWall();
             updateCountdownTimer();
