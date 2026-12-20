@@ -261,8 +261,8 @@
 
             <!-- Action Controls -->
             <div class="flex items-center gap-2 sm:gap-2.5">
-                <!-- Reveal-Only YouTube Shorts Background Music Toggle -->
-                <button id="musicToggleBtn" onclick="toggleShortsMusic(event)" class="hidden px-3.5 py-2 rounded-xl bg-pastelLavender/70 hover:bg-pastelLavender active:scale-95 text-purple-950 text-xs sm:text-sm font-bold items-center gap-2 transition cursor-pointer border border-purple-200 shadow-2xs" title="Play background music from YouTube Shorts">
+                <!-- Reveal-Only Background Music Toggle -->
+                <button id="musicToggleBtn" onclick="toggleShortsMusic(event)" class="hidden px-3.5 py-2 rounded-xl bg-pastelLavender/70 hover:bg-pastelLavender active:scale-95 text-purple-950 text-xs sm:text-sm font-bold items-center gap-2 transition cursor-pointer border border-purple-200 shadow-2xs" title="Play or pause background music">
                     <span id="musicIcon">🎵</span>
                     <span class="hidden md:inline" id="musicLabel">Music</span>
                     <span class="flex items-end gap-0.5 h-3.5" id="eqContainer">
@@ -271,11 +271,6 @@
                         <span class="eq-bar h-2"></span>
                     </span>
                 </button>
-
-                <a id="shortLinkBtn" href="https://youtube.com/shorts/3ggI5-zAh0Q?si=Qjh9CtsOsDVKVeeR" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-2 rounded-xl bg-white/90 hover:bg-pink-50 text-roseHeart text-xs font-bold border border-pink-200 transition sm:inline-flex items-center gap-1" title="Open original YouTube Short">
-                    <span>↗</span>
-                    <span>Short</span>
-                </a>
 
                 <button onclick="copyShareLink()" class="px-3.5 py-2 rounded-xl bg-pink-100/80 hover:bg-pink-200/80 active:scale-95 text-plumDark text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer border border-pink-200">
                     <span>🔗</span>
@@ -723,7 +718,7 @@
                         if (event.data === YT.PlayerState.PLAYING) {
                             isMusicPlaying = true;
                             btn?.classList.add('music-playing', 'bg-pastelLavender');
-                            if (label) label.textContent = 'Playing Short';
+                            if (label) label.textContent = 'Playing';
                         } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
                             isMusicPlaying = false;
                             btn?.classList.remove('music-playing');
@@ -741,7 +736,7 @@
                 return;
             }
             if (!ytReady || !ytPlayer) {
-                showToast('🎵', 'Loading YouTube Shorts audio... try again in a second.');
+                showToast('🎵', 'Loading background music... try again in a second.');
                 return;
             }
             if (!isMusicPlaying) {
@@ -954,7 +949,6 @@
             const navIcon = document.getElementById('revealNavIcon');
             const navText = document.getElementById('revealNavText');
             const musicBtn = document.getElementById('musicToggleBtn');
-            const shortLinkBtn = document.getElementById('shortLinkBtn');
             const familyBtn = document.getElementById('filterFamilyBtn');
             const friendsBtn = document.getElementById('filterFriendsBtn');
             const mediaBtn = document.getElementById('filterMediaBtn');
@@ -968,7 +962,6 @@
 
                 musicBtn.classList.remove('hidden');
                 musicBtn.classList.add('inline-flex');
-                shortLinkBtn.classList.remove('hidden');
 
                 familyBtn.classList.remove('hidden');
                 friendsBtn.classList.remove('hidden');
@@ -982,7 +975,6 @@
 
                 musicBtn.classList.add('hidden');
                 musicBtn.classList.remove('inline-flex');
-                shortLinkBtn.classList.add('hidden');
 
                 familyBtn.classList.add('hidden');
                 friendsBtn.classList.add('hidden');
