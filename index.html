@@ -472,7 +472,7 @@
                         Time Left to Post Video, Photo & Comment
                     </h3>
                     <p class="text-xs text-slate-500 font-medium">
-                        Reduced deadline: <strong class="text-plumDark" id="deadlineLabel">24 Dec 2026, 11:59 PM</strong>
+                        Deadline: <strong class="text-plumDark" id="deadlineLabel">Dec 24, 2026, 11:59 PM</strong>
                     </p>
                 </div>
 
@@ -667,9 +667,9 @@
         // --- Secret Code Set to 25121985 ---
         const SATISH_SECRET_CODE = '25121985';
 
-        // Base deadline: Dec 24, 2026, 11:59:59 PM — reduced by TIMER_REDUCTION_HOURS (set to 0 for no reduction)
+        // Deadline: Dec 24, 2026, 11:59:59 PM (TIMER_REDUCTION_HOURS set to 0)
         const BASE_DEADLINE = new Date(2026, 11, 24, 23, 59, 59);
-        const TIMER_REDUCTION_HOURS = 48; // Reduces timer by 2 days -> Dec 22, 2026, 11:59:59 PM
+        const TIMER_REDUCTION_HOURS = 0;
         const SUBMISSION_DEADLINE = new Date(BASE_DEADLINE.getTime() - TIMER_REDUCTION_HOURS * 60 * 60 * 1000);
 
         const SHORTS_VIDEO_ID = '3ggI5-zAh0Q';
