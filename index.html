@@ -80,6 +80,35 @@
                 linear-gradient(180deg, #332D38 0%, #2C2730 55%, #231F27 100%);
         }
 
+        /* Animated Group of Friends */
+        @keyframes friendHopA {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-9px) rotate(2deg); }
+        }
+        @keyframes friendHopB {
+            0%, 100% { transform: translateY(0px) rotate(2deg); }
+            50% { transform: translateY(-11px) rotate(-3deg); }
+        }
+        @keyframes waveArm {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(22deg); }
+        }
+        .friend-hop-a {
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            animation: friendHopA 2.2s ease-in-out infinite;
+        }
+        .friend-hop-b {
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            animation: friendHopB 2.5s ease-in-out 0.35s infinite;
+        }
+        .friend-wave {
+            transform-box: fill-box;
+            transform-origin: left center;
+            animation: waveArm 1.1s ease-in-out infinite;
+        }
+
         /* Light Floating Hearts, Cherries & Balloons */
         .floating-particle {
             position: fixed;
@@ -228,7 +257,7 @@
 </head>
 <body class="bg-balloon-gala font-sans antialiased selection:bg-amber-400/30 selection:text-amber-100 relative">
 
-    <!-- Offscreen YouTube Shorts Player Container (keeps >=200px viewport for IFrame API) -->
+    <!-- Offscreen YouTube Shorts Player Container -->
     <div style="position: fixed; left: -9999px; top: -9999px; width: 240px; height: 240px; overflow: hidden; pointer-events: none;" aria-hidden="true">
         <div id="ytMusicPlayer"></div>
     </div>
@@ -285,7 +314,6 @@
     <!-- ==================== TOP BAR ==================== -->
     <header class="sticky top-0 z-40 bg-[#2C2730]/90 backdrop-blur-md border-b border-white/10 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-            <!-- Brand / Title -->
             <div class="flex items-center gap-2.5">
                 <span class="w-10 h-10 rounded-2xl bg-purple-950/80 border border-amber-400/40 flex items-center justify-center text-xl shadow-sm animate-heart-beat emoji-natural">
                     🍒
@@ -298,9 +326,7 @@
                 </div>
             </div>
 
-            <!-- Action Controls -->
             <div class="flex items-center gap-2 sm:gap-2.5">
-                <!-- Reveal-Only Background Music Toggle -->
                 <button id="musicToggleBtn" onclick="toggleShortsMusic(event)" class="hidden px-3.5 py-2 rounded-xl bg-purple-950/80 hover:bg-purple-900 active:scale-95 text-amber-300 text-xs sm:text-sm font-bold items-center gap-2 transition cursor-pointer border border-amber-400/35 shadow-sm" title="Play or pause background music">
                     <span id="musicIcon">🎵</span>
                     <span class="hidden md:inline" id="musicLabel">Music</span>
@@ -316,7 +342,6 @@
                     <span class="hidden sm:inline">Share</span>
                 </button>
 
-                <!-- Dynamic Surprise Reveal Button -->
                 <button id="revealNavBtn" onclick="handleRevealButtonClick()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 hover:brightness-105 active:scale-95 text-[#231914] text-xs sm:text-sm font-display font-extrabold flex items-center gap-1.5 shadow-md shadow-amber-500/20 transition cursor-pointer">
                     <span id="revealNavIcon">🎁</span>
                     <span id="revealNavText">Surprise Reveal</span>
@@ -327,7 +352,6 @@
 
     <!-- ==================== HERO SECTION ==================== -->
     <section class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden z-10">
-        <!-- Floating Physics Equations & Charms -->
         <div class="hidden sm:flex items-center justify-center absolute top-8 left-8 px-4 py-2 rounded-2xl bg-charcoalCard/95 border border-amber-400/35 shadow-md text-amber-300 font-serifMath italic font-semibold text-lg animate-float select-none">
             E = mc² <span class="emoji-natural ml-1">🎈</span>
         </div>
@@ -356,6 +380,69 @@
                 </span>
             </h1>
 
+            <!-- Animated Group of Friends Banner -->
+            <div class="max-w-2xl mx-auto mb-6 rounded-3xl bg-charcoalCard/90 border border-amber-400/30 px-4 py-3 shadow-lg">
+                <svg viewBox="0 0 640 135" class="w-full h-24 sm:h-28 overflow-visible" role="img" aria-label="Animated group of friends cheering Happy Birthday Satish Surabhi">
+                    <!-- Friend 1 (Left - waving) -->
+                    <g class="friend-hop-a">
+                        <circle cx="115" cy="46" r="18" fill="#FDBA74"/>
+                        <path d="M96 42 Q115 20 134 42 Z" fill="#9333EA"/>
+                        <circle cx="109" cy="46" r="2.2" fill="#231914"/>
+                        <circle cx="121" cy="46" r="2.2" fill="#231914"/>
+                        <path d="M110 53 Q115 58 120 53" stroke="#231914" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <path d="M93 112 Q95 72 115 72 Q135 72 137 112 Z" fill="#F59E0B"/>
+                        <g class="friend-wave">
+                            <path d="M134 80 L156 54" stroke="#FDBA74" stroke-width="7" stroke-linecap="round"/>
+                        </g>
+                    </g>
+
+                    <!-- Friend 2 (Center-Left) -->
+                    <g class="friend-hop-b">
+                        <circle cx="220" cy="42" r="19" fill="#F59E84"/>
+                        <path d="M200 38 Q220 16 240 38 Z" fill="#FBBF24"/>
+                        <circle cx="214" cy="42" r="2.2" fill="#231914"/>
+                        <circle cx="226" cy="42" r="2.2" fill="#231914"/>
+                        <path d="M214 49 Q220 55 226 49" stroke="#231914" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <path d="M196 112 Q199 68 220 68 Q241 68 244 112 Z" fill="#A855F7"/>
+                    </g>
+
+                    <!-- Center Birthday Cake / Squad Tag -->
+                    <g class="friend-hop-a">
+                        <rect x="280" y="64" width="80" height="44" rx="12" fill="#3B2E45" stroke="#FBBF24" stroke-width="2.5"/>
+                        <text x="320" y="84" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="13" fill="#FDE68A">FRIENDS</text>
+                        <text x="320" y="100" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="11" fill="#F8F5FA">SQUAD 🎉</text>
+                        <circle cx="320" cy="44" r="13" fill="#F59E0B"/>
+                        <text x="320" y="49" text-anchor="middle" font-size="14">🍒</text>
+                    </g>
+
+                    <!-- Friend 3 (Center-Right) -->
+                    <g class="friend-hop-b">
+                        <circle cx="420" cy="42" r="19" fill="#FED7AA"/>
+                        <path d="M400 38 Q420 15 440 38 Z" fill="#EC4899"/>
+                        <circle cx="414" cy="42" r="2.2" fill="#231914"/>
+                        <circle cx="426" cy="42" r="2.2" fill="#231914"/>
+                        <path d="M414 49 Q420 55 426 49" stroke="#231914" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <path d="M396 112 Q399 68 420 68 Q441 68 444 112 Z" fill="#F59E84"/>
+                    </g>
+
+                    <!-- Friend 4 (Right - waving) -->
+                    <g class="friend-hop-a">
+                        <circle cx="525" cy="46" r="18" fill="#FDBA74"/>
+                        <path d="M506 42 Q525 20 544 42 Z" fill="#38BDF8"/>
+                        <circle cx="519" cy="46" r="2.2" fill="#231914"/>
+                        <circle cx="531" cy="46" r="2.2" fill="#231914"/>
+                        <path d="M520 53 Q525 58 530 53" stroke="#231914" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <path d="M503 112 Q505 72 525 72 Q545 72 547 112 Z" fill="#C084FC"/>
+                        <g class="friend-wave">
+                            <path d="M506 80 L484 54" stroke="#FDBA74" stroke-width="7" stroke-linecap="round"/>
+                        </g>
+                    </g>
+                </svg>
+                <p class="text-xs font-bold text-amber-200 -mt-1">
+                    Your gang is cheering for you, Satish! 🥳🎈
+                </p>
+            </div>
+
             <!-- Elegant Physics Equation Ribbon -->
             <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 px-5 py-2.5 rounded-2xl bg-charcoalCard/90 border border-white/15 shadow-sm mb-6">
                 <span class="font-serifMath italic font-semibold text-sm sm:text-base text-amber-300" title="Mass-Energy Equivalence">
@@ -371,7 +458,7 @@
                 </span>
             </div>
 
-            <!-- Editorial Personality Badges in Balloon Palette -->
+            <!-- Editorial Personality Badges -->
             <div class="flex flex-wrap items-center justify-center gap-2.5 max-w-2xl mx-auto mb-7">
                 <span class="px-3.5 py-1.5 rounded-full bg-amber-400/15 text-amber-200 font-bold text-xs sm:text-sm border border-amber-400/35">
                     ⚛️ Professor of Physics
@@ -394,7 +481,6 @@
                 Where the laws of physics meet rhythm, melody, and a million-dollar dimple smile! Leave a birthday wish, photo, or video to wish <strong class="text-amber-300">Satish Surabhi</strong>. <span class="emoji-natural">🎈🍒</span>
             </p>
 
-            <!-- Primary CTA Buttons -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
                 <a href="#post-wish-section" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 hover:brightness-105 active:scale-95 text-[#231914] font-display font-extrabold text-base shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition">
                     <span>💌</span>
@@ -420,7 +506,6 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <!-- Trait 1 -->
             <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
                     <div class="flip-front bg-charcoalCard border-2 border-amber-400/35 p-6 flex flex-col items-center justify-center text-center shadow-lg">
@@ -439,7 +524,6 @@
                 </div>
             </div>
 
-            <!-- Trait 2 -->
             <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
                     <div class="flip-front bg-charcoalCard border-2 border-purple-400/35 p-6 flex flex-col items-center justify-center text-center shadow-lg">
@@ -457,7 +541,6 @@
                 </div>
             </div>
 
-            <!-- Trait 3 -->
             <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
                     <div class="flip-front bg-charcoalCard border-2 border-orange-300/35 p-6 flex flex-col items-center justify-center text-center shadow-lg">
@@ -475,7 +558,6 @@
                 </div>
             </div>
 
-            <!-- Trait 4 -->
             <div onclick="this.classList.toggle('flipped')" class="perspective h-64 cursor-pointer group">
                 <div class="flip-inner">
                     <div class="flip-front bg-charcoalCard border-2 border-violet-300/35 p-6 flex flex-col items-center justify-center text-center shadow-lg">
@@ -566,7 +648,7 @@
                         <label for="relationship" class="block text-xs font-extrabold uppercase tracking-wide text-inkMuted mb-1.5">
                             How You Know Satish Surabhi *
                         </label>
-                        <select id="relationship"
+                        <select id="relationship" onchange="toggleCustomRelationshipInput()"
                             class="w-full px-4 py-3 rounded-2xl bg-[#26212B] border-2 border-white/15 focus:border-amber-400 focus:outline-none text-sm font-medium text-inkLight transition">
                             <option value="Family 🍒">Family 🍒</option>
                             <option value="Student / Physics Colleague ⚛️">Student / Physics Colleague ⚛️</option>
@@ -574,7 +656,14 @@
                             <option value="Childhood Friend 🚲">Childhood Friend 🚲</option>
                             <option value="Close Friend 🌸" selected>Close Friend 🌸</option>
                             <option value="Admirer of That Dimple 😍">Admirer of That Dimple 😍</option>
+                            <option value="custom">Custom (Write your own relation) ✍️</option>
                         </select>
+
+                        <div id="customRelationshipBox" class="hidden mt-2.5">
+                            <input type="text" id="customRelationshipInput" maxlength="60"
+                                placeholder="e.g., Former Lab Partner, Neighbor, Cousin..."
+                                class="w-full px-4 py-2.5 rounded-2xl bg-[#26212B] border-2 border-amber-400/50 focus:border-amber-400 focus:outline-none text-sm font-medium text-inkLight placeholder:text-slate-400 transition">
+                        </div>
                     </div>
                 </div>
 
@@ -629,7 +718,6 @@
                             class="w-full px-3.5 py-2.5 rounded-xl bg-[#342E39] border-2 border-white/15 focus:border-amber-400 focus:outline-none text-xs font-medium text-inkLight placeholder:text-slate-400">
                     </div>
 
-                    <!-- Preview Container -->
                     <div id="mediaPreviewBox" class="hidden mt-3 relative rounded-xl overflow-hidden bg-black max-h-56 flex items-center justify-center">
                         <button type="button" onclick="clearSelectedMedia()" class="absolute top-2 right-2 z-10 bg-amber-400 text-[#231914] font-bold text-xs px-2.5 py-1 rounded-lg hover:bg-amber-300 transition cursor-pointer">
                             ✕ Remove
@@ -639,7 +727,6 @@
                     </div>
                 </div>
 
-                <!-- Submit Button -->
                 <button id="submitWishBtn" type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 hover:brightness-105 active:scale-[0.99] text-[#231914] font-display font-extrabold text-base tracking-wide shadow-lg shadow-amber-500/20 transition-all duration-300 cursor-pointer flex items-center justify-center gap-2">
                     <span>💌</span>
                     <span>Add Wish to Birthday Wall</span>
@@ -651,7 +738,6 @@
 
     <!-- ==================== MEMORY WALL / TRIBUTE FEED ==================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 relative z-10">
-        <!-- Header & Filter Tabs -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
                 <h2 class="font-display text-2xl sm:text-3xl font-black text-inkLight flex items-center gap-2.5">
@@ -663,7 +749,6 @@
                 </p>
             </div>
 
-            <!-- Filter Pills (Shown once unlocked) -->
             <div class="flex flex-wrap gap-2" id="filterBar">
                 <button onclick="filterPosts('all', this)" class="filter-btn active px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-400 text-[#231914] shadow-sm transition cursor-pointer">
                     <span class="emoji-natural">🍒</span> All Wishes
@@ -680,10 +765,7 @@
             </div>
         </div>
 
-        <!-- Masonry Grid Container -->
-        <div id="memoryWall" class="masonry-grid">
-            <!-- Cards or single vault card injected dynamically via JS -->
-        </div>
+        <div id="memoryWall" class="masonry-grid"></div>
     </section>
 
     <!-- ==================== FOOTER ==================== -->
@@ -701,10 +783,8 @@
 
     <!-- ==================== APPLICATION LOGIC ==================== -->
     <script>
-        // --- Secret Code Set to 25121985 ---
         const SATISH_SECRET_CODE = '25121985';
 
-        // Deadline: Dec 24, 2026, 11:59:59 PM (TIMER_REDUCTION_HOURS set to 0)
         const BASE_DEADLINE = new Date(2026, 11, 24, 23, 59, 59);
         const TIMER_REDUCTION_HOURS = 0;
         const SUBMISSION_DEADLINE = new Date(BASE_DEADLINE.getTime() - TIMER_REDUCTION_HOURS * 60 * 60 * 1000);
@@ -717,10 +797,24 @@
         let uploadedMediaType = null;
         let isSubmissionClosed = false;
 
-        // --- YouTube Shorts Background Music Engine (Reveal-Only) ---
         let ytPlayer = null;
         let ytReady = false;
         let isMusicPlaying = false;
+
+        function toggleCustomRelationshipInput() {
+            const select = document.getElementById('relationship');
+            const box = document.getElementById('customRelationshipBox');
+            const input = document.getElementById('customRelationshipInput');
+            if (select.value === 'custom') {
+                box.classList.remove('hidden');
+                input.required = true;
+                input.focus();
+            } else {
+                box.classList.add('hidden');
+                input.required = false;
+                input.value = '';
+            }
+        }
 
         function loadYouTubeAPI() {
             if (window.YT && window.YT.Player) {
@@ -751,9 +845,7 @@
                     rel: 0
                 },
                 events: {
-                    onReady: () => {
-                        ytReady = true;
-                    },
+                    onReady: () => { ytReady = true; },
                     onStateChange: (event) => {
                         const btn = document.getElementById('musicToggleBtn');
                         const label = document.getElementById('musicLabel');
@@ -802,9 +894,7 @@
 
         function stopMusicOnWrap() {
             if (!ytReady || !ytPlayer || !isMusicPlaying) return;
-            try {
-                ytPlayer.pauseVideo();
-            } catch (err) {}
+            try { ytPlayer.pauseVideo(); } catch (err) {}
         }
 
         function formatDeadlineText() {
@@ -814,12 +904,9 @@
                 year: 'numeric'
             });
             const labelEl = document.getElementById('deadlineLabel');
-            const heroDateEl = document.getElementById('heroDeadlineDate');
             if (labelEl) labelEl.textContent = `${datePart}, 11:59 PM`;
-            if (heroDateEl) heroDateEl.textContent = `${datePart} at 11:59 PM`;
         }
 
-        // --- Countdown Timer ---
         function updateCountdownTimer() {
             const now = new Date();
             const diff = SUBMISSION_DEADLINE.getTime() - now.getTime();
@@ -854,18 +941,12 @@
             }
 
             const totalSeconds = Math.floor(diff / 1000);
-            const days = Math.floor(totalSeconds / 86400);
-            const hours = Math.floor((totalSeconds % 86400) / 3600);
-            const minutes = Math.floor((totalSeconds % 3600) / 60);
-            const seconds = totalSeconds % 60;
-
-            daysEl.textContent = String(days).padStart(2, '0');
-            hoursEl.textContent = String(hours).padStart(2, '0');
-            minsEl.textContent = String(minutes).padStart(2, '0');
-            secsEl.textContent = String(seconds).padStart(2, '0');
+            daysEl.textContent = String(Math.floor(totalSeconds / 86400)).padStart(2, '0');
+            hoursEl.textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, '0');
+            minsEl.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+            secsEl.textContent = String(totalSeconds % 60).padStart(2, '0');
         }
 
-        // --- Ambient Light Floating Hearts, Cherries & Balloons ---
         const BALLOON_PALETTE = [
             { dome: 'linear-gradient(145deg, #FDE68A, #F59E0B)', knot: '#F59E0B' },
             { dome: 'linear-gradient(145deg, #FDBA74, #F59E84)', knot: '#F59E84' },
@@ -914,7 +995,6 @@
             }, 1900);
         }
 
-        // --- Starter Wishes ---
         let wishes = [
             {
                 id: 1,
@@ -969,7 +1049,6 @@
             }
         ];
 
-        // --- Reveal / Secret Code Logic ---
         function handleRevealButtonClick() {
             if (isUnlockedForSatish) {
                 stopMusicOnWrap();
@@ -1059,7 +1138,6 @@
             }
         }
 
-        // --- Confetti & Particle Shower ---
         function triggerHeartShower() {
             const container = document.getElementById('ambientParticles');
             for (let i = 0; i < 8; i++) {
@@ -1092,14 +1170,12 @@
             }, 220);
         }
 
-        // --- Copy Share Link ---
         function copyShareLink() {
             const url = window.location.href;
             navigator.clipboard?.writeText(url).catch(() => {});
             showToast("🔗", "Link copied! Share it to add more birthday wishes!");
         }
 
-        // --- Toast Helper ---
         function showToast(icon, message) {
             const toast = document.getElementById('toast');
             document.getElementById('toastIcon').textContent = icon;
@@ -1111,7 +1187,6 @@
             }, 4000);
         }
 
-        // --- Trait Pill Selection ---
         function selectTrait(btn, traitValue) {
             document.querySelectorAll('.trait-pill').forEach(pill => {
                 pill.classList.remove('bg-amber-400', 'text-[#231914]', 'border-amber-400', 'shadow-sm');
@@ -1122,7 +1197,6 @@
             document.getElementById('selectedTrait').value = traitValue;
         }
 
-        // --- Handle Photo / Video File Selection ---
         function handleFileSelect(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -1164,7 +1238,6 @@
             document.getElementById('videoPreview').classList.add('hidden');
         }
 
-        // --- Parse YouTube Link ---
         function extractYouTubeEmbed(url) {
             if (!url) return null;
             const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/;
@@ -1175,7 +1248,6 @@
             return null;
         }
 
-        // --- Form Submission ---
         function handleWishSubmit(event) {
             event.preventDefault();
 
@@ -1186,7 +1258,11 @@
             }
 
             const name = document.getElementById('senderName').value.trim();
-            const relationship = document.getElementById('relationship').value;
+            const rawRelationship = document.getElementById('relationship').value;
+            const customRel = document.getElementById('customRelationshipInput').value.trim();
+            const relationship = rawRelationship === 'custom'
+                ? (customRel ? `${customRel} ✨` : 'Custom Relation ✨')
+                : rawRelationship;
             const trait = document.getElementById('selectedTrait').value;
             const message = document.getElementById('wishMessage').value.trim();
             const externalUrl = document.getElementById('mediaUrl').value.trim();
@@ -1222,7 +1298,7 @@
                 id: Date.now(),
                 name,
                 relationship,
-                category: relationship.includes('Family') ? 'family' : 'friends',
+                category: rawRelationship.includes('Family') ? 'family' : 'friends',
                 trait,
                 message,
                 mediaType,
@@ -1238,10 +1314,10 @@
             showToast("💌", `Thank you, ${name}! Your birthday surprise has been added to the vault!`);
 
             document.getElementById('wishForm').reset();
+            toggleCustomRelationshipInput();
             clearSelectedMedia();
         }
 
-        // --- Public Emoji Reactions ---
         function addReaction(id, type) {
             const post = wishes.find(w => w.id === id);
             if (post) {
@@ -1250,7 +1326,6 @@
             }
         }
 
-        // --- Delete Post (Available when unlocked) ---
         function deletePost(id) {
             if (!isUnlockedForSatish) return;
             wishes = wishes.filter(w => w.id !== id);
@@ -1258,7 +1333,6 @@
             showToast("🌸", "Wish removed from the wall.");
         }
 
-        // --- Filter Posts ---
         function filterPosts(filterType, btn) {
             currentFilter = filterType;
             document.querySelectorAll('.filter-btn').forEach(b => {
@@ -1270,7 +1344,6 @@
             renderWall();
         }
 
-        // --- Illustrated SVG Graphic for Starter Cards ---
         function getDecorativeIllustration(variant) {
             if (variant === 'family') {
                 return `
@@ -1311,42 +1384,33 @@
             </div>`;
         }
 
-        // --- Render Public Emoji Reaction Bar ---
         function renderReactionBar(post) {
             return `
                 <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-1.5">
                     <button onclick="addReaction(${post.id}, 'like')" title="Like" class="px-2.5 py-1.5 rounded-xl bg-[#27222C] hover:bg-purple-950/70 active:scale-90 text-purple-200 border border-white/10 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer">
-                        <span>👍</span>
-                        <span>${post.reactions.like}</span>
+                        <span>👍</span><span>${post.reactions.like}</span>
                     </button>
                     <button onclick="addReaction(${post.id}, 'heart')" title="Heart" class="px-2.5 py-1.5 rounded-xl bg-[#27222C] hover:bg-amber-950/60 active:scale-90 text-amber-300 border border-white/10 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer">
-                        <span class="emoji-natural">❤️</span>
-                        <span>${post.reactions.heart}</span>
+                        <span class="emoji-natural">❤️</span><span>${post.reactions.heart}</span>
                     </button>
                     <button onclick="addReaction(${post.id}, 'fire')" title="Fire" class="px-2.5 py-1.5 rounded-xl bg-[#27222C] hover:bg-orange-950/60 active:scale-90 text-orange-300 border border-white/10 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer">
-                        <span>🔥</span>
-                        <span>${post.reactions.fire}</span>
+                        <span>🔥</span><span>${post.reactions.fire}</span>
                     </button>
                     <button onclick="addReaction(${post.id}, 'dance')" title="Dimple Charm" class="px-2.5 py-1.5 rounded-xl bg-[#27222C] hover:bg-fuchsia-950/60 active:scale-90 text-fuchsia-200 border border-white/10 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer">
-                        <span>😍</span>
-                        <span>${post.reactions.dance}</span>
+                        <span>😍</span><span>${post.reactions.dance}</span>
                     </button>
                     <button onclick="addReaction(${post.id}, 'party')" title="Celebrate" class="px-2.5 py-1.5 rounded-xl bg-[#27222C] hover:bg-amber-950/60 active:scale-90 text-yellow-200 border border-white/10 text-xs font-extrabold flex items-center gap-1 transition cursor-pointer">
-                        <span>🥳</span>
-                        <span>${post.reactions.party}</span>
+                        <span>🥳</span><span>${post.reactions.party}</span>
                     </button>
                 </div>
             `;
         }
 
-        // --- Render Memory Wall ---
         function renderWall() {
             const wall = document.getElementById('memoryWall');
             const badge = document.getElementById('postCountBadge');
-
             badge.textContent = wishes.length;
 
-            // Single sealed vault card before Satish enters the passkey
             if (!isUnlockedForSatish) {
                 wall.innerHTML = `
                     <div class="col-span-full text-center py-14 px-6 bg-charcoalCard rounded-3xl border-2 border-dashed border-amber-400/40 shadow-xl">
@@ -1369,9 +1433,7 @@
                 if (currentFilter === 'all') return true;
                 if (currentFilter === 'family') return post.category === 'family';
                 if (currentFilter === 'friends') return post.category === 'friends';
-                if (currentFilter === 'media') {
-                    return ['image', 'video', 'youtube', 'external-link'].includes(post.mediaType);
-                }
+                if (currentFilter === 'media') return ['image', 'video', 'youtube', 'external-link'].includes(post.mediaType);
                 return true;
             });
 
@@ -1409,8 +1471,7 @@
                     mediaBlock = `
                         <a href="${post.mediaSrc}" target="_blank" rel="noopener noreferrer" class="mb-4 flex items-center justify-between p-3.5 rounded-2xl bg-[#26212B] border border-amber-400/35 text-amber-300 hover:bg-purple-950/60 transition">
                             <span class="text-xs font-extrabold flex items-center gap-2">
-                                <span>🎬</span>
-                                <span>Watch Attached Video / Photo Link</span>
+                                <span>🎬</span><span>Watch Attached Video / Photo Link</span>
                             </span>
                             <span class="text-xs font-extrabold">Open ↗</span>
                         </a>`;
