@@ -264,7 +264,7 @@
                 <!-- YouTube Shorts Background Music Toggle -->
                 <button id="musicToggleBtn" onclick="toggleShortsMusic(event)" class="px-3.5 py-2 rounded-xl bg-pastelLavender/70 hover:bg-pastelLavender active:scale-95 text-purple-950 text-xs sm:text-sm font-bold flex items-center gap-2 transition cursor-pointer border border-purple-200 shadow-2xs" title="Play background music from YouTube Shorts">
                     <span id="musicIcon">🎵</span>
-                    <span class="hidden md:inline" id="musicLabel">Shorts BGM</span>
+                    <span class="hidden md:inline" id="musicLabel">Music</span>
                     <span class="flex items-end gap-0.5 h-3.5" id="eqContainer">
                         <span class="eq-bar h-1.5"></span>
                         <span class="eq-bar h-3"></span>
@@ -740,7 +740,7 @@
                 ytPlayer.unMute();
                 ytPlayer.setVolume(80);
                 ytPlayer.playVideo();
-                showToast('🎵', 'Playing background music from your YouTube Short!');
+                showToast('🎵', 'Playing Music');
             } else {
                 ytPlayer.pauseVideo();
             }
