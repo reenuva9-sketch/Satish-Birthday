@@ -246,7 +246,7 @@
                 Happy Birthday, Satish! <span class="emoji-natural">🎂</span>
             </h2>
             <p class="text-inkMuted text-xs sm:text-sm mb-5 leading-relaxed">
-                Enter your special birthday passkey to unwrap all the heartfelt messages, photos, videos, and music waiting for you.
+                Enter your special birthday passkey to unwrap all the heartfelt messages, voice notes, and music waiting for you.
             </p>
 
             <form onsubmit="verifySatishCode(event)" class="space-y-4">
@@ -425,7 +425,7 @@
             </div>
 
             <p id="heroDeadlineText" class="text-inkMuted text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
-                Where the laws of physics meet rhythm, melody, and a million-dollar dimple smile! Leave a birthday wish, photo, or video to wish <strong class="text-amber-300">Satish Surabhi</strong>. <span class="emoji-natural">🎈🍒</span>
+                Where the laws of physics meet rhythm, melody, and a million-dollar dimple smile! Leave a birthday wish or voice message for <strong class="text-amber-300">Satish Surabhi</strong>. <span class="emoji-natural">🎈🍒</span>
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
@@ -524,7 +524,7 @@
         </div>
     </section>
 
-    <!-- ==================== ADD A BIRTHDAY WISH / PHOTO / VIDEO FORM ==================== -->
+    <!-- ==================== ADD A BIRTHDAY WISH / VOICE MESSAGE FORM ==================== -->
     <section id="post-wish-section" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 scroll-mt-20 relative z-10">
         <!-- Countdown Timer Banner -->
         <div class="mb-5 rounded-[1.75rem] bg-gradient-to-r from-purple-500 via-amber-400 to-orange-400 p-[2px] shadow-lg">
@@ -535,7 +535,7 @@
                         <span id="deadlineStatusLabel">Fast-Track Submission Window</span>
                     </span>
                     <h3 class="font-display text-lg sm:text-xl font-black text-inkLight mt-0.5">
-                        Time Left to Post Video, Photo & Comment
+                        Time Left to Post Wish & Voice Message
                     </h3>
                     <p class="text-xs text-inkMuted font-medium">
                         Post before: <strong class="text-amber-200" id="deadlineLabel">Dec 24, 2026, 11:59 PM</strong>
@@ -568,7 +568,7 @@
                 <div>
                     <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">✨ Birthday Guestbook</span>
                     <h2 class="font-display text-2xl sm:text-3xl font-black text-inkLight">
-                        Share a Wish, Photo or Video 💌
+                        Share a Wish or Voice Message 🎤
                     </h2>
                 </div>
                 <span class="text-xs bg-purple-950/80 text-amber-300 font-extrabold px-3.5 py-1.5 rounded-full self-start sm:self-center border border-amber-400/35">
@@ -648,29 +648,38 @@
                         class="w-full px-4 py-3 rounded-2xl bg-[#26212B] border-2 border-white/15 focus:border-amber-400 focus:outline-none text-sm font-medium text-inkLight placeholder:text-slate-400 transition"></textarea>
                 </div>
 
-                <!-- Media Upload -->
+                <!-- Voice Message Recorder & Audio Upload -->
                 <div class="bg-[#26212B] rounded-2xl p-4 border-2 border-dashed border-amber-400/35">
                     <label class="block text-xs font-extrabold uppercase tracking-wide text-amber-200 mb-2">
-                        Attach a Photo or Video Memory (Optional, Max 25 MB) 📷
+                        Record or Upload a Voice Message (Optional, Max 25 MB) 🎤
                     </label>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <label class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-purple-950/60 border-2 border-purple-400/35 hover:border-amber-400 cursor-pointer text-xs font-extrabold text-inkLight transition">
-                            <span class="text-lg">🌸</span>
-                            <span id="fileLabelText">Upload Photo or Video</span>
-                            <input type="file" id="mediaFile" accept="image/*,video/*" onchange="handleFileSelect(event)" class="hidden">
-                        </label>
+                        <button type="button" id="recordVoiceBtn" onclick="toggleVoiceRecording()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border-2 border-amber-400/50 cursor-pointer text-xs font-extrabold text-amber-200 transition">
+                            <span id="recordVoiceIcon" class="text-base">🎙️</span>
+                            <span id="recordVoiceText">Record Voice Note</span>
+                        </button>
 
-                        <input type="url" id="mediaUrl" placeholder="Or paste YouTube / Google Drive link..."
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-[#342E39] border-2 border-white/15 focus:border-amber-400 focus:outline-none text-xs font-medium text-inkLight placeholder:text-slate-400">
+                        <label class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-purple-950/60 border-2 border-purple-400/35 hover:border-amber-400 cursor-pointer text-xs font-extrabold text-inkLight transition">
+                            <span class="text-base">🎧</span>
+                            <span id="audioFileLabelText">Upload Audio File</span>
+                            <input type="file" id="audioFile" accept="audio/*" onchange="handleAudioFileSelect(event)" class="hidden">
+                        </label>
                     </div>
 
-                    <div id="mediaPreviewBox" class="hidden mt-3 relative rounded-xl overflow-hidden bg-black max-h-56 flex items-center justify-center">
-                        <button type="button" onclick="clearSelectedMedia()" class="absolute top-2 right-2 z-10 bg-amber-400 text-[#231914] font-bold text-xs px-2.5 py-1 rounded-lg hover:bg-amber-300 transition cursor-pointer">
-                            ✕ Remove
-                        </button>
-                        <img id="imagePreview" class="hidden max-h-56 w-auto object-contain" alt="Preview">
-                        <video id="videoPreview" class="hidden max-h-56 w-full" controls></video>
+                    <p id="recordingStatus" class="hidden text-xs font-bold text-amber-300 mt-2.5 flex items-center gap-2">
+                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping"></span>
+                        <span id="recordingTimerText">Recording... 00:00</span>
+                    </p>
+
+                    <div id="audioPreviewBox" class="hidden mt-3 relative rounded-xl p-3 bg-[#342E39] border border-amber-400/30">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span id="audioPreviewName" class="text-xs font-bold text-amber-200 truncate">Voice message</span>
+                            <button type="button" onclick="clearSelectedAudio()" class="bg-amber-400 text-[#231914] font-bold text-xs px-2.5 py-1 rounded-lg hover:bg-amber-300 transition cursor-pointer shrink-0">
+                                ✕ Remove
+                            </button>
+                        </div>
+                        <audio id="audioPreview" controls class="w-full"></audio>
                     </div>
                 </div>
 
@@ -706,8 +715,8 @@
                 <button id="filterFriendsBtn" onclick="filterPosts('friends', this)" class="filter-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-charcoalCard text-inkLight border border-white/15 hover:border-amber-400/50 transition cursor-pointer">
                     🌸 Friends & Students
                 </button>
-                <button id="filterMediaBtn" onclick="filterPosts('media', this)" class="filter-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-charcoalCard text-inkLight border border-white/15 hover:border-amber-400/50 transition cursor-pointer">
-                    🎬 Photos & Videos
+                <button id="filterAudioBtn" onclick="filterPosts('audio', this)" class="filter-btn hidden px-4 py-2 rounded-xl text-xs font-bold bg-charcoalCard text-inkLight border border-white/15 hover:border-amber-400/50 transition cursor-pointer">
+                    🎤 Voice Messages
                 </button>
             </div>
         </div>
@@ -716,7 +725,7 @@
     </section>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-white/10 bg-[#231F27]/90 backdrop-blur-sm py-8 px-4 text-center text-inkMuted text -xs relative z-10">
+    <footer class="border-t border-white/10 bg-[#231F27]/90 backdrop-blur-sm py-8 px-4 text-center text-inkMuted text-xs relative z-10">
         <p class="font-display font-black text-inkLight text-base mb-1">
             Made With Loads of Love <span class="emoji-natural">🍒❤️🎈</span> for Satish Surabhi
         </p>
@@ -745,11 +754,18 @@
 
         let isUnlockedForSatish = false;
         let currentFilter = 'all';
-        let uploadedMediaDataUrl = null;
-        let uploadedMediaType = null;
-        let uploadedFileBase64 = null;
-        let uploadedFileName = null;
-        let uploadedFileMime = null;
+
+        // Voice / Audio state
+        let uploadedAudioDataUrl = null;
+        let uploadedAudioBase64 = null;
+        let uploadedAudioName = null;
+        let uploadedAudioMime = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let isRecording = false;
+        let recordingSeconds = 0;
+        let recordingTimerInterval = null;
+
         let isSubmissionClosed = false;
 
         let ytPlayer = null;
@@ -873,9 +889,10 @@
             const statusLabel = document.getElementById('deadlineStatusLabel');
             const closedNotice = document.getElementById('deadlineClosedNotice');
             const submitBtn = document.getElementById('submitWishBtn');
-            const formInputs = document.querySelectorAll('#wishForm input, #wishForm select, #wishForm textarea');
+            const formInputs = document.querySelectorAll('#wishForm input, #wishForm select, #wishForm textarea, #recordVoiceBtn');
 
             if (diff <= 0) {
+                if (isRecording) stopVoiceRecording();
                 daysEl.textContent = '00';
                 hoursEl.textContent = '00';
                 minsEl.textContent = '00';
@@ -1004,7 +1021,6 @@
             }
         ];
 
-        // Load saved wishes from Google Drive / Google Sheets on startup
         async function loadWishesFromGoogleDrive() {
             if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'PASTE_YOUR_WEB_APP_URL_HERE') {
                 return;
@@ -1087,7 +1103,7 @@
             const musicBtn = document.getElementById('musicToggleBtn');
             const familyBtn = document.getElementById('filterFamilyBtn');
             const friendsBtn = document.getElementById('filterFriendsBtn');
-            const mediaBtn = document.getElementById('filterMediaBtn');
+            const audioBtn = document.getElementById('filterAudioBtn');
             const subtext = document.getElementById('wallSubtext');
 
             if (isUnlockedForSatish) {
@@ -1101,8 +1117,8 @@
 
                 familyBtn.classList.remove('hidden');
                 friendsBtn.classList.remove('hidden');
-                mediaBtn.classList.remove('hidden');
-                subtext.textContent = "Every heartfelt wish, photo & video celebrating  Satish Surabhi!";
+                audioBtn.classList.remove('hidden');
+                subtext.textContent = "Every heartfelt wish & voice message celebrating Satish Surabhi!";
             } else {
                 navIcon.textContent = '🎁';
                 navText.textContent = 'Surprise Reveal';
@@ -1114,7 +1130,7 @@
 
                 familyBtn.classList.add('hidden');
                 friendsBtn.classList.add('hidden');
-                mediaBtn.classList.add('hidden');
+                audioBtn.classList.add('hidden');
                 currentFilter = 'all';
                 subtext.textContent = "Wishes stay hidden inside the vault until Satish enters the birthday passkey.";
             }
@@ -1179,68 +1195,143 @@
             document.getElementById('selectedTrait').value = traitValue;
         }
 
-        function handleFileSelect(event) {
+        async function toggleVoiceRecording() {
+            if (!isRecording) {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+                    showToast("⚠️", "Voice recording isn't supported in this browser. Try uploading an audio file.");
+                    return;
+                }
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    recordedChunks = [];
+                    const preferredMime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+                        ? 'audio/webm;codecs=opus'
+                        : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+
+                    mediaRecorder = preferredMime
+                        ? new MediaRecorder(stream, { mimeType: preferredMime })
+                        : new MediaRecorder(stream);
+
+                    mediaRecorder.ondataavailable = (event) => {
+                        if (event.data && event.data.size > 0) {
+                            recordedChunks.push(event.data);
+                        }
+                    };
+
+                    mediaRecorder.onstop = () => {
+                        stream.getTracks().forEach(track => track.stop());
+                        const mimeType = mediaRecorder.mimeType || 'audio/webm';
+                        const blob = new Blob(recordedChunks, { type: mimeType });
+                        if (blob.size > 25 * 1024 * 1024) {
+                            showToast("⚠️", "Voice note exceeds 25 MB. Please record a shorter message.");
+                            return;
+                        }
+                        const ext = mimeType.includes('mp4') ? 'm4a' : 'webm';
+                        attachAudioBlob(blob, `voice_note.${ext}`, mimeType);
+                    };
+
+                    mediaRecorder.start();
+                    isRecording = true;
+                    recordingSeconds = 0;
+                    updateRecordingUI(true);
+                    recordingTimerInterval = setInterval(() => {
+                        recordingSeconds++;
+                        const mins = String(Math.floor(recordingSeconds / 60)).padStart(2, '0');
+                        const secs = String(recordingSeconds % 60).padStart(2, '0');
+                        document.getElementById('recordingTimerText').textContent = `Recording... ${mins}:${secs}`;
+                    }, 1000);
+                } catch (err) {
+                    showToast("❌", "Microphone permission denied or unavailable.");
+                }
+            } else {
+                stopVoiceRecording();
+            }
+        }
+
+        function stopVoiceRecording() {
+            if (recordingTimerInterval) {
+                clearInterval(recordingTimerInterval);
+                recordingTimerInterval = null;
+            }
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+            isRecording = false;
+            updateRecordingUI(false);
+        }
+
+        function updateRecordingUI(recording) {
+            const btn = document.getElementById('recordVoiceBtn');
+            const icon = document.getElementById('recordVoiceIcon');
+            const text = document.getElementById('recordVoiceText');
+            const status = document.getElementById('recordingStatus');
+
+            if (recording) {
+                btn.classList.remove('bg-amber-400/15', 'text-amber-200', 'border-amber-400/50');
+                btn.classList.add('bg-rose-500', 'text-white', 'border-rose-400');
+                icon.textContent = '⏹️';
+                text.textContent = 'Stop Recording';
+                status.classList.remove('hidden');
+            } else {
+                btn.classList.remove('bg-rose-500', 'text-white', 'border-rose-400');
+                btn.classList.add('bg-amber-400/15', 'text-amber-200', 'border-amber-400/50');
+                icon.textContent = '🎙️';
+                text.textContent = 'Record Voice Note';
+                status.classList.add('hidden');
+            }
+        }
+
+        function attachAudioBlob(blob, fileName, mimeType) {
+            uploadedAudioName = fileName;
+            uploadedAudioMime = mimeType;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedAudioDataUrl = e.target.result;
+                uploadedAudioBase64 = e.target.result.split(',')[1];
+
+                const previewBox = document.getElementById('audioPreviewBox');
+                const previewAudio = document.getElementById('audioPreview');
+                const previewName = document.getElementById('audioPreviewName');
+                const labelText = document.getElementById('audioFileLabelText');
+
+                previewName.textContent = fileName;
+                previewAudio.src = uploadedAudioDataUrl;
+                previewBox.classList.remove('hidden');
+                labelText.textContent = fileName.length > 22 ? fileName.substring(0, 20) + '...' : fileName;
+            };
+            reader.readAsDataURL(blob);
+        }
+
+        function handleAudioFileSelect(event) {
             const file = event.target.files[0];
             if (!file) return;
 
-            if (file.size > 25 * 1024 * 1024) {
-                showToast("⚠️", "Please choose a file under 25 MB, or paste a Google Drive / YouTube link.");
+            if (!file.type.startsWith('audio/')) {
+                showToast("⚠️", "Please select an audio file (MP3, WAV, M4A, WEBM, etc.).");
                 event.target.value = '';
                 return;
             }
 
-            const previewBox = document.getElementById('mediaPreviewBox');
-            const imgPreview = document.getElementById('imagePreview');
-            const vidPreview = document.getElementById('videoPreview');
-            const labelText = document.getElementById('fileLabelText');
-
-            labelText.textContent = file.name.length > 22 ? file.name.substring(0, 20) + '...' : file.name;
-            previewBox.classList.remove('hidden');
-
-            uploadedFileName = file.name;
-            uploadedFileMime = file.type;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                uploadedMediaDataUrl = e.target.result;
-                uploadedFileBase64 = e.target.result.split(',')[1];
-
-                if (file.type.startsWith('image/')) {
-                    uploadedMediaType = 'image';
-                    imgPreview.src = uploadedMediaDataUrl;
-                    imgPreview.classList.remove('hidden');
-                    vidPreview.classList.add('hidden');
-                } else if (file.type.startsWith('video/')) {
-                    uploadedMediaType = 'video';
-                    vidPreview.src = uploadedMediaDataUrl;
-                    vidPreview.classList.remove('hidden');
-                    imgPreview.classList.add('hidden');
-                }
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function clearSelectedMedia() {
-            uploadedMediaDataUrl = null;
-            uploadedMediaType = null;
-            uploadedFileBase64 = null;
-            uploadedFileName = null;
-            uploadedFileMime = null;
-            document.getElementById('mediaFile').value = '';
-            document.getElementById('fileLabelText').textContent = 'Upload Photo or Video';
-            document.getElementById('mediaPreviewBox').classList.add('hidden');
-            document.getElementById('imagePreview').classList.add('hidden');
-            document.getElementById('videoPreview').classList.add('hidden');
-        }
-
-        function extractYouTubeEmbed(url) {
-            if (!url) return null;
-            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/;
-            const match = url.match(regExp);
-            if (match && match[2].length === 11) {
-                return `https://www.youtube.com/embed/${match[2]}`;
+            if (file.size > 25 * 1024 * 1024) {
+                showToast("⚠️", "Please choose an audio file under 25 MB.");
+                event.target.value = '';
+                return;
             }
-            return null;
+
+            attachAudioBlob(file, file.name, file.type);
+        }
+
+        function clearSelectedAudio() {
+            if (isRecording) stopVoiceRecording();
+            uploadedAudioDataUrl = null;
+            uploadedAudioBase64 = null;
+            uploadedAudioName = null;
+            uploadedAudioMime = null;
+            document.getElementById('audioFile').value = '';
+            document.getElementById('audioFileLabelText').textContent = 'Upload Audio File';
+            document.getElementById('audioPreviewBox').classList.add('hidden');
+            document.getElementById('audioPreview').src = '';
         }
 
         async function handleWishSubmit(event) {
@@ -1252,6 +1343,10 @@
                 return;
             }
 
+            if (isRecording) {
+                stopVoiceRecording();
+            }
+
             const name = document.getElementById('senderName').value.trim();
             const rawRelationship = document.getElementById('relationship').value;
             const customRel = document.getElementById('customRelationshipInput').value.trim();
@@ -1260,25 +1355,15 @@
                 : rawRelationship;
             const trait = document.getElementById('selectedTrait').value;
             const message = document.getElementById('wishMessage').value.trim();
-            const externalUrl = document.getElementById('mediaUrl').value.trim();
 
             if (!name || !message) return;
 
             let mediaType = 'none';
             let mediaSrc = '';
 
-            if (uploadedMediaDataUrl && uploadedMediaType) {
-                mediaType = uploadedMediaType;
-                mediaSrc = uploadedMediaDataUrl;
-            } else if (externalUrl) {
-                const ytEmbed = extractYouTubeEmbed(externalUrl);
-                if (ytEmbed) {
-                    mediaType = 'youtube';
-                    mediaSrc = ytEmbed;
-                } else {
-                    mediaType = 'external-link';
-                    mediaSrc = externalUrl;
-                }
+            if (uploadedAudioDataUrl) {
+                mediaType = 'audio';
+                mediaSrc = uploadedAudioDataUrl;
             }
 
             const cardThemes = [
@@ -1302,10 +1387,10 @@
                     trait,
                     message,
                     mediaType,
-                    mediaUrl: uploadedFileBase64 ? '' : mediaSrc,
-                    fileBase64: uploadedFileBase64,
-                    fileName: uploadedFileName,
-                    mimeType: uploadedFileMime
+                    mediaUrl: '',
+                    fileBase64: uploadedAudioBase64,
+                    fileName: uploadedAudioName,
+                    mimeType: uploadedAudioMime
                 };
 
                 try {
@@ -1351,7 +1436,7 @@
 
             document.getElementById('wishForm').reset();
             toggleCustomRelationshipInput();
-            clearSelectedMedia();
+            clearSelectedAudio();
 
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<span>💌</span><span>Add Wish to Birthday Wall</span><span class="emoji-natural">🍒</span>';
@@ -1458,7 +1543,7 @@
                             ${wishes.length} Surprise Birthday Wishes Are Safely Wrapped Inside!
                         </h3>
                         <p class="text-inkMuted text-sm max-w-md mx-auto mt-2 mb-5">
-                            Add your wish, photo, or video above—everything stays hidden until Satish unlocks the vault!
+                            Add your wish or voice message above—everything stays hidden until Satish unlocks the vault!
                         </p>
                         <button onclick="openRevealMode()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 hover:brightness-105 text-[#231914] font-display font-extrabold text-sm shadow-md transition cursor-pointer">
                             🔓 Unlock With Birthday Passkey
@@ -1472,16 +1557,16 @@
                 if (currentFilter === 'all') return true;
                 if (currentFilter === 'family') return post.category === 'family';
                 if (currentFilter === 'friends') return post.category === 'friends';
-                if (currentFilter === 'media') return ['image', 'video', 'video-drive', 'youtube', 'external-link'].includes(post.mediaType);
+                if (currentFilter === 'audio') return ['audio', 'audio-drive'].includes(post.mediaType);
                 return true;
             });
 
             if (filtered.length === 0) {
                 wall.innerHTML = `
                     <div class="col-span-full text-center py-12 bg-charcoalCard rounded-3xl border-2 border-amber-400/35">
-                        <p class="text-3xl mb-2 emoji-natural">🍒</p>
-                        <p class="font-display font-extrabold text-inkLight text-lg">No wishes in this filter yet!</p>
-                        <p class="text-inkMuted text-sm mt-1">Share a birthday wish, photo, or video above.</p>
+                        <p class="text-3xl mb-2 emoji-natural">🎤</p>
+                        <p class="font-display font-extrabold text-inkLight text-lg">No voice messages in this filter yet!</p>
+                        <p class="text-inkMuted text-sm mt-1">Record or upload a birthday voice note above.</p>
                     </div>
                 `;
                 return;
@@ -1491,34 +1576,18 @@
                 const themeClasses = post.cardTheme || "from-charcoalCard to-[#433346] border-amber-400/35";
 
                 let mediaBlock = '';
-                if (post.mediaType === 'image') {
+                if (post.mediaType === 'audio') {
+                    mediaBlock = `
+                        <div class="mb-4 rounded-2xl p-3 bg-[#26212B] border border-amber-400/30">
+                            <div class="text-[11px] font-extrabold text-amber-300 mb-1.5">🎤 Voice Message</div>
+                            <audio src="${post.mediaSrc}" controls preload="metadata" class="w-full"></audio>
+                        </div>`;
+                } else if (post.mediaType === 'audio-drive') {
                     mediaBlock = `
                         <div class="mb-4 rounded-2xl overflow-hidden bg-[#26212B] border border-amber-400/30">
-                            <img src="${post.mediaSrc}" alt="Memory with Satish Surabhi" class="w-full h-auto max-h-80 object-cover">
+                            <div class="px-3 pt-2 text-[11px] font-extrabold text-amber-300">🎤 Voice Message (Google Drive)</div>
+                            <iframe src="${post.mediaSrc}" class="w-full h-24" allow="autoplay"></iframe>
                         </div>`;
-                } else if (post.mediaType === 'video') {
-                    mediaBlock = `
-                        <div class="mb-4 rounded-2xl overflow-hidden bg-black border border-amber-400/30">
-                            <video src="${post.mediaSrc}" controls playsinline class="w-full max-h-80"></video>
-                        </div>`;
-                } else if (post.mediaType === 'video-drive') {
-                    mediaBlock = `
-                        <div class="mb-4 rounded-2xl overflow-hidden aspect-video bg-black border border-amber-400/30">
-                            <iframe src="${post.mediaSrc}" class="w-full h-full" allow="autoplay" allowfullscreen></iframe>
-                        </div>`;
-                } else if (post.mediaType === 'youtube') {
-                    mediaBlock = `
-                        <div class="mb-4 rounded-2xl overflow-hidden aspect-video bg-black border border-amber-400/30">
-                            <iframe src="${post.mediaSrc}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
-                        </div>`;
-                } else if (post.mediaType === 'external-link') {
-                    mediaBlock = `
-                        <a href="${post.mediaSrc}" target="_blank" rel="noopener noreferrer" class="mb-4 flex items-center justify-between p-3.5 rounded-2xl bg-[#26212B] border border-amber-400/35 text-amber-300 hover:bg-purple-950/60 transition">
-                            <span class="text-xs font-extrabold flex items-center gap-2">
-                                <span>🎬</span><span>Watch Attached Video / Photo Link</span>
-                            </span>
-                            <span class="text-xs font-extrabold">Open ↗</span>
-                        </a>`;
                 } else if (post.mediaType === 'svg-card') {
                     mediaBlock = getDecorativeIllustration(post.svgVariant);
                 }
