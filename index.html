@@ -63,14 +63,12 @@
             overflow-x: hidden;
         }
 
-        /* Keep emojis in their natural colors */
         .emoji-natural {
             -webkit-text-fill-color: initial;
             background: none;
             font-style: normal;
         }
 
-        /* Charcoal Plum, Warm Peach & Gold Balloon Editorial Background */
         .bg-balloon-gala {
             background:
                 radial-gradient(circle at 12% 14%, rgba(147, 51, 234, 0.24) 0%, transparent 42%),
@@ -80,7 +78,6 @@
                 linear-gradient(180deg, #332D38 0%, #2C2730 55%, #231F27 100%);
         }
 
-        /* Animated Group of Friends */
         @keyframes friendHopA {
             0%, 100% { transform: translateY(0px) rotate(-2deg); }
             50% { transform: translateY(-9px) rotate(2deg); }
@@ -109,7 +106,6 @@
             animation: waveArm 1.1s ease-in-out infinite;
         }
 
-        /* Light Floating Hearts, Cherries & Balloons */
         .floating-particle {
             position: fixed;
             bottom: -64px;
@@ -151,26 +147,19 @@
                 transform: translateY(0) translateX(0) rotate(-6deg) scale(0.9);
                 opacity: 0;
             }
-            18% {
-                opacity: 0.45;
-            }
+            18% { opacity: 0.45; }
             55% {
                 transform: translateY(-55vh) translateX(var(--drift, 20px)) rotate(7deg) scale(1);
                 opacity: 0.4;
             }
-            88% {
-                opacity: 0.25;
-            }
+            88% { opacity: 0.25; }
             100% {
                 transform: translateY(-115vh) translateX(calc(var(--drift, 20px) * -0.4)) rotate(12deg) scale(1.05);
                 opacity: 0;
             }
         }
 
-        /* Flip card styles */
-        .perspective {
-            perspective: 1000px;
-        }
+        .perspective { perspective: 1000px; }
         .flip-inner {
             position: relative;
             width: 100%;
@@ -190,41 +179,30 @@
             backface-visibility: hidden;
             border-radius: 1.5rem;
         }
-        .flip-back {
-            transform: rotateY(180deg);
-        }
+        .flip-back { transform: rotateY(180deg); }
 
-        /* Masonry grid */
         .masonry-grid {
             column-count: 1;
             column-gap: 1.5rem;
         }
         @media (min-width: 768px) {
-            .masonry-grid {
-                column-count: 2;
-            }
+            .masonry-grid { column-count: 2; }
         }
         @media (min-width: 1024px) {
-            .masonry-grid {
-                column-count: 3;
-            }
+            .masonry-grid { column-count: 3; }
         }
         .masonry-item {
             break-inside: avoid;
             margin-bottom: 1.5rem;
         }
 
-        /* Shake animation for wrong PIN */
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             20%, 60% { transform: translateX(-8px); }
             40%, 80% { transform: translateX(8px); }
         }
-        .animate-shake {
-            animation: shake 0.4s ease-in-out;
-        }
+        .animate-shake { animation: shake 0.4s ease-in-out; }
 
-        /* Equalizer bars for music button */
         .eq-bar {
             width: 3px;
             background-color: currentColor;
@@ -239,20 +217,10 @@
             100% { height: 14px; }
         }
 
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 9px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #231F27;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #7C5C8A;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #F59E0B;
-        }
+        ::-webkit-scrollbar { width: 9px; }
+        ::-webkit-scrollbar-track { background: #231F27; }
+        ::-webkit-scrollbar-thumb { background: #7C5C8A; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F59E0B; }
     </style>
 </head>
 <body class="bg-balloon-gala font-sans antialiased selection:bg-amber-400/30 selection:text-amber-100 relative">
@@ -383,7 +351,6 @@
             <!-- Animated Group of Friends Banner -->
             <div class="max-w-2xl mx-auto mb-6 rounded-3xl bg-charcoalCard/90 border border-amber-400/30 px-4 py-3 shadow-lg">
                 <svg viewBox="0 0 640 135" class="w-full h-24 sm:h-28 overflow-visible" role="img" aria-label="Animated group of friends cheering Happy Birthday Satish Surabhi">
-                    <!-- Friend 1 (Left - waving) -->
                     <g class="friend-hop-a">
                         <circle cx="115" cy="46" r="18" fill="#FDBA74"/>
                         <path d="M96 42 Q115 20 134 42 Z" fill="#9333EA"/>
@@ -396,7 +363,6 @@
                         </g>
                     </g>
 
-                    <!-- Friend 2 (Center-Left) -->
                     <g class="friend-hop-b">
                         <circle cx="220" cy="42" r="19" fill="#F59E84"/>
                         <path d="M200 38 Q220 16 240 38 Z" fill="#FBBF24"/>
@@ -406,7 +372,6 @@
                         <path d="M196 112 Q199 68 220 68 Q241 68 244 112 Z" fill="#A855F7"/>
                     </g>
 
-                    <!-- Center Birthday Cake / Squad Tag -->
                     <g class="friend-hop-a">
                         <rect x="280" y="64" width="80" height="44" rx="12" fill="#3B2E45" stroke="#FBBF24" stroke-width="2.5"/>
                         <text x="320" y="84" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="900" font-size="13" fill="#FDE68A">FRIENDS</text>
@@ -415,7 +380,6 @@
                         <text x="320" y="49" text-anchor="middle" font-size="14">🍒</text>
                     </g>
 
-                    <!-- Friend 3 (Center-Right) -->
                     <g class="friend-hop-b">
                         <circle cx="420" cy="42" r="19" fill="#FED7AA"/>
                         <path d="M400 38 Q420 15 440 38 Z" fill="#EC4899"/>
@@ -425,7 +389,6 @@
                         <path d="M396 112 Q399 68 420 68 Q441 68 444 112 Z" fill="#F59E84"/>
                     </g>
 
-                    <!-- Friend 4 (Right - waving) -->
                     <g class="friend-hop-a">
                         <circle cx="525" cy="46" r="18" fill="#FDBA74"/>
                         <path d="M506 42 Q525 20 544 42 Z" fill="#38BDF8"/>
@@ -445,36 +408,20 @@
 
             <!-- Elegant Physics Equation Ribbon -->
             <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 px-5 py-2.5 rounded-2xl bg-charcoalCard/90 border border-white/15 shadow-sm mb-6">
-                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-amber-300" title="Mass-Energy Equivalence">
-                    E = mc²
-                </span>
+                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-amber-300" title="Mass-Energy Equivalence">E = mc²</span>
                 <span class="text-purple-300/60">•</span>
-                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-orange-200" title="Newton's Second Law">
-                    F = ma
-                </span>
+                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-orange-200" title="Newton's Second Law">F = ma</span>
                 <span class="text-purple-300/60">•</span>
-                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-purple-200" title="Schrödinger Wave Equation">
-                    iℏ ∂Ψ/∂t = ĤΨ
-                </span>
+                <span class="font-serifMath italic font-semibold text-sm sm:text-base text-purple-200" title="Schrödinger Wave Equation">iℏ ∂Ψ/∂t = ĤΨ</span>
             </div>
 
             <!-- Editorial Personality Badges -->
             <div class="flex flex-wrap items-center justify-center gap-2.5 max-w-2xl mx-auto mb-7">
-                <span class="px-3.5 py-1.5 rounded-full bg-amber-400/15 text-amber-200 font-bold text-xs sm:text-sm border border-amber-400/35">
-                    ⚛️ Professor of Physics
-                </span>
-                <span class="px-3.5 py-1.5 rounded-full bg-purple-500/20 text-purple-200 font-bold text-xs sm:text-sm border border-purple-400/35">
-                    🕺 Passionate Dancer
-                </span>
-                <span class="px-3.5 py-1.5 rounded-full bg-orange-400/15 text-orange-200 font-bold text-xs sm:text-sm border border-orange-300/35">
-                    🎤 Melodious Singer
-                </span>
-                <span class="px-3.5 py-1.5 rounded-full bg-fuchsia-500/15 text-fuchsia-200 font-bold text-xs sm:text-sm border border-fuchsia-300/35">
-                    😍 Dimple Handsome
-                </span>
-                <span class="px-3.5 py-1.5 rounded-full bg-yellow-400/15 text-yellow-200 font-bold text-xs sm:text-sm border border-yellow-300/35">
-                    🍒 Pure Heart
-                </span>
+                <span class="px-3.5 py-1.5 rounded-full bg-amber-400/15 text-amber-200 font-bold text-xs sm:text-sm border border-amber-400/35">⚛️ Professor of Physics</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-purple-500/20 text-purple-200 font-bold text-xs sm:text-sm border border-purple-400/35">🕺 Passionate Dancer</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-orange-400/15 text-orange-200 font-bold text-xs sm:text-sm border border-orange-300/35">🎤 Melodious Singer</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-fuchsia-500/15 text-fuchsia-200 font-bold text-xs sm:text-sm border border-fuchsia-300/35">😍 Dimple Handsome</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-yellow-400/15 text-yellow-200 font-bold text-xs sm:text-sm border border-yellow-300/35">🍒 Pure Heart</span>
             </div>
 
             <p id="heroDeadlineText" class="text-inkMuted text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
@@ -704,7 +651,7 @@
                 <!-- Media Upload -->
                 <div class="bg-[#26212B] rounded-2xl p-4 border-2 border-dashed border-amber-400/35">
                     <label class="block text-xs font-extrabold uppercase tracking-wide text-amber-200 mb-2">
-                        Attach a Photo or Video Memory (Optional) 📷
+                        Attach a Photo or Video Memory (Optional, Max 25 MB) 📷
                     </label>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -769,7 +716,7 @@
     </section>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-white/10 bg-[#231F27]/90 backdrop-blur-sm py-8 px-4 text-center text-inkMuted text-xs relative z-10">
+    <footer class="border-t border-white/10 bg-[#231F27]/90 backdrop-blur-sm py-8 px-4 text-center text-inkMuted text -xs relative z-10">
         <p class="font-display font-black text-inkLight text-base mb-1">
             Made With Loads of Love <span class="emoji-natural">🍒❤️🎈</span> for Satish Surabhi
         </p>
@@ -783,6 +730,11 @@
 
     <!-- ==================== APPLICATION LOGIC ==================== -->
     <script>
+        // =========================================================================
+        // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BETWEEN THE QUOTES BELOW:
+        // =========================================================================
+        const GOOGLE_SCRIPT_URL = 'https://drive.google.com/drive/folders/1FBYn5bD7aAkvG_-OM-chZ6GzlFjRidU1';
+
         const SATISH_SECRET_CODE = '25121985';
 
         const BASE_DEADLINE = new Date(2026, 11, 24, 23, 59, 59);
@@ -795,6 +747,9 @@
         let currentFilter = 'all';
         let uploadedMediaDataUrl = null;
         let uploadedMediaType = null;
+        let uploadedFileBase64 = null;
+        let uploadedFileName = null;
+        let uploadedFileMime = null;
         let isSubmissionClosed = false;
 
         let ytPlayer = null;
@@ -1049,6 +1004,33 @@
             }
         ];
 
+        // Load saved wishes from Google Drive / Google Sheets on startup
+        async function loadWishesFromGoogleDrive() {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'PASTE_YOUR_WEB_APP_URL_HERE') {
+                return;
+            }
+            try {
+                const res = await fetch(GOOGLE_SCRIPT_URL);
+                const data = await res.json();
+                if (data.status === 'success' && Array.isArray(data.wishes) && data.wishes.length > 0) {
+                    const cardThemes = [
+                        "from-charcoalCard to-[#433346] border-amber-400/35",
+                        "from-charcoalCard to-[#423934] border-orange-300/35",
+                        "from-charcoalCard to-[#37324A] border-purple-400/35",
+                        "from-charcoalCard to-[#3B3642] border-fuchsia-300/35"
+                    ];
+                    const formattedDriveWishes = data.wishes.map((w, idx) => ({
+                        ...w,
+                        cardTheme: cardThemes[idx % cardThemes.length]
+                    }));
+                    wishes = [...formattedDriveWishes, ...wishes];
+                    renderWall();
+                }
+            } catch (err) {
+                console.error('Error loading wishes from Google Drive:', err);
+            }
+        }
+
         function handleRevealButtonClick() {
             if (isUnlockedForSatish) {
                 stopMusicOnWrap();
@@ -1089,7 +1071,7 @@
                 renderWall();
                 triggerHeartShower();
                 startMusicForReveal();
-                showToast("🎉", "Happy Birthday Prof. Satish Surabhi! Surprise unlocked & music playing!");
+                showToast("🎉", "Happy Birthday Satish Surabhi! Surprise unlocked & music playing!");
             } else {
                 errMsg.classList.remove('hidden');
                 modalBox.classList.remove('animate-shake');
@@ -1120,7 +1102,7 @@
                 familyBtn.classList.remove('hidden');
                 friendsBtn.classList.remove('hidden');
                 mediaBtn.classList.remove('hidden');
-                subtext.textContent = "Every heartfelt wish, photo & video celebrating Prof. Satish Surabhi!";
+                subtext.textContent = "Every heartfelt wish, photo & video celebrating  Satish Surabhi!";
             } else {
                 navIcon.textContent = '🎁';
                 navText.textContent = 'Surprise Reveal';
@@ -1201,6 +1183,12 @@
             const file = event.target.files[0];
             if (!file) return;
 
+            if (file.size > 25 * 1024 * 1024) {
+                showToast("⚠️", "Please choose a file under 25 MB, or paste a Google Drive / YouTube link.");
+                event.target.value = '';
+                return;
+            }
+
             const previewBox = document.getElementById('mediaPreviewBox');
             const imgPreview = document.getElementById('imagePreview');
             const vidPreview = document.getElementById('videoPreview');
@@ -1209,28 +1197,35 @@
             labelText.textContent = file.name.length > 22 ? file.name.substring(0, 20) + '...' : file.name;
             previewBox.classList.remove('hidden');
 
-            if (file.type.startsWith('image/')) {
-                uploadedMediaType = 'image';
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    uploadedMediaDataUrl = e.target.result;
+            uploadedFileName = file.name;
+            uploadedFileMime = file.type;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedMediaDataUrl = e.target.result;
+                uploadedFileBase64 = e.target.result.split(',')[1];
+
+                if (file.type.startsWith('image/')) {
+                    uploadedMediaType = 'image';
                     imgPreview.src = uploadedMediaDataUrl;
                     imgPreview.classList.remove('hidden');
                     vidPreview.classList.add('hidden');
-                };
-                reader.readAsDataURL(file);
-            } else if (file.type.startsWith('video/')) {
-                uploadedMediaType = 'video';
-                uploadedMediaDataUrl = URL.createObjectURL(file);
-                vidPreview.src = uploadedMediaDataUrl;
-                vidPreview.classList.remove('hidden');
-                imgPreview.classList.add('hidden');
-            }
+                } else if (file.type.startsWith('video/')) {
+                    uploadedMediaType = 'video';
+                    vidPreview.src = uploadedMediaDataUrl;
+                    vidPreview.classList.remove('hidden');
+                    imgPreview.classList.add('hidden');
+                }
+            };
+            reader.readAsDataURL(file);
         }
 
         function clearSelectedMedia() {
             uploadedMediaDataUrl = null;
             uploadedMediaType = null;
+            uploadedFileBase64 = null;
+            uploadedFileName = null;
+            uploadedFileMime = null;
             document.getElementById('mediaFile').value = '';
             document.getElementById('fileLabelText').textContent = 'Upload Photo or Video';
             document.getElementById('mediaPreviewBox').classList.add('hidden');
@@ -1248,7 +1243,7 @@
             return null;
         }
 
-        function handleWishSubmit(event) {
+        async function handleWishSubmit(event) {
             event.preventDefault();
 
             if (isSubmissionClosed || new Date() > SUBMISSION_DEADLINE) {
@@ -1293,12 +1288,53 @@
                 "from-charcoalCard to-[#3B3642] border-fuchsia-300/35"
             ];
             const randomTheme = cardThemes[Math.floor(Math.random() * cardThemes.length)];
+            const category = rawRelationship.includes('Family') ? 'family' : 'friends';
+
+            const submitBtn = document.getElementById('submitWishBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>⏳</span><span>Saving to Google Drive...</span>';
+
+            if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL !== 'PASTE_YOUR_WEB_APP_URL_HERE') {
+                const payload = {
+                    name,
+                    relationship,
+                    category,
+                    trait,
+                    message,
+                    mediaType,
+                    mediaUrl: mediaSrc,
+                    fileBase64: uploadedFileBase64,
+                    fileName: uploadedFileName,
+                    mimeType: uploadedFileMime
+                };
+
+                try {
+                    const response = await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+
+                    if (result.status === 'success') {
+                        if (result.mediaUrl) mediaSrc = result.mediaUrl;
+                        if (result.mediaType) mediaType = result.mediaType;
+                    } else {
+                        throw new Error(result.message || 'Drive save failed');
+                    }
+                } catch (err) {
+                    console.error('Save error:', err);
+                    showToast("❌", "Could not save to Google Drive. Check your Web App URL & permissions.");
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<span>💌</span><span>Add Wish to Birthday Wall</span><span class="emoji-natural">🍒</span>';
+                    return;
+                }
+            }
 
             const newWish = {
                 id: Date.now(),
                 name,
                 relationship,
-                category: rawRelationship.includes('Family') ? 'family' : 'friends',
+                category,
                 trait,
                 message,
                 mediaType,
@@ -1311,11 +1347,14 @@
             wishes.unshift(newWish);
             renderWall();
             triggerHeartShower();
-            showToast("💌", `Thank you, ${name}! Your birthday surprise has been added to the vault!`);
+            showToast("💌", `Thank you, ${name}! Saved safely to Google Drive!`);
 
             document.getElementById('wishForm').reset();
             toggleCustomRelationshipInput();
             clearSelectedMedia();
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>💌</span><span>Add Wish to Birthday Wall</span><span class="emoji-natural">🍒</span>';
         }
 
         function addReaction(id, type) {
@@ -1330,7 +1369,7 @@
             if (!isUnlockedForSatish) return;
             wishes = wishes.filter(w => w.id !== id);
             renderWall();
-            showToast("🌸", "Wish removed from the wall.");
+            showToast("🌸", "Wish hidden from view.");
         }
 
         function filterPosts(filterType, btn) {
@@ -1433,7 +1472,7 @@
                 if (currentFilter === 'all') return true;
                 if (currentFilter === 'family') return post.category === 'family';
                 if (currentFilter === 'friends') return post.category === 'friends';
-                if (currentFilter === 'media') return ['image', 'video', 'youtube', 'external-link'].includes(post.mediaType);
+                if (currentFilter === 'media') return ['image', 'video', 'video-drive', 'youtube', 'external-link'].includes(post.mediaType);
                 return true;
             });
 
@@ -1461,6 +1500,11 @@
                     mediaBlock = `
                         <div class="mb-4 rounded-2xl overflow-hidden bg-black border border-amber-400/30">
                             <video src="${post.mediaSrc}" controls playsinline class="w-full max-h-80"></video>
+                        </div>`;
+                } else if (post.mediaType === 'video-drive') {
+                    mediaBlock = `
+                        <div class="mb-4 rounded-2xl overflow-hidden aspect-video bg-black border border-amber-400/30">
+                            <iframe src="${post.mediaSrc}" class="w-full h-full" allow="autoplay" allowfullscreen></iframe>
                         </div>`;
                 } else if (post.mediaType === 'youtube') {
                     mediaBlock = `
@@ -1496,7 +1540,7 @@
                             </div>
                         </div>
 
-                        <button onclick="deletePost(${post.id})" title="Remove wish" class="opacity-60 hover:opacity-100 text-inkMuted hover:text-amber-300 text-xs p-1 transition cursor-pointer">
+                        <button onclick="deletePost(${post.id})" title="Hide wish" class="opacity-60 hover:opacity-100 text-inkMuted hover:text-amber-300 text-xs p-1 transition cursor-pointer">
                             ✕
                         </button>
                     </div>
@@ -1530,6 +1574,7 @@
             formatDeadlineText();
             updateLockUI();
             renderWall();
+            loadWishesFromGoogleDrive();
             updateCountdownTimer();
             setInterval(updateCountdownTimer, 1000);
             loadYouTubeAPI();
